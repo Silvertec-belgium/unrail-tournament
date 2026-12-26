@@ -9,7 +9,8 @@ const median = l => l.sort((a, b) => a - b)[l.length >> 1];
 // How many pictures a second can this screen show? Nothing is drawn meanwhile
 async function screenHz() {
   const was = BN.on; BN.on = true; const l = await new Promise(r => { const d = []; let a = 0, end = setTimeout(() => r(d), 1500); requestAnimationFrame(function f(n) { if (a) d.push(n - a); a = n; if (d.length > 44) { clearTimeout(end); r(d); } else requestAnimationFrame(f); }); }); BN.on = was;
-  if (l.length < 8) return BN.hz = 60; const h = 1000 / median(l.slice(4)); return BN.hz = [30, 48, 50, 60, 72, 75, 90, 100, 120, 144, 160, 165, 170, 180, 200, 240, 280, 300, 360, 480, 500].find(x => Math.abs(x - h) < x * .035) || Math.round(h);
+  if (l.length < 8) return BN.hz = 60; const s = l.slice(4), m = median([...s]), k = s.filter(x => Math.abs(x - m) < Math.max(1.2, m * .35)), h = 1000 * k.length / k.reduce((a, b) => a + b, 0); // Firefox rounds its clock to a millisecond, so the average counts, without the pictures that came late
+  const z = [30, 48, 50, 60, 72, 75, 90, 100, 120, 144, 160, 165, 170, 180, 200, 240, 280, 300, 360, 480, 500].sort((a, b) => Math.abs(a - h) - Math.abs(b - h))[0]; return BN.hz = Math.abs(z - h) < z * .035 ? z : Math.round(h);
 }
 // Time for one picture: groups of pictures back to back, as in a real match, and the middle group counts
 async function meter(ms, each, dt = .001) {
@@ -22,11 +23,12 @@ const resW = (v, [w, h] = BN.fs || [innerWidth, innerHeight]) => { const D = dev
 const resOf = (v, s = BN.fs || [innerWidth, innerHeight]) => { const p = resW(v, s); return `${Math.round(s[0] * p)}\u00a0×\u00a0${Math.round(s[1] * p)}`; };
 const nearSet = () => { const i = presetIs(); if (i < 4) return GP[i].n; const j = [0, 1, 2, 3].find(i => { const p = presetOf(i); return Object.keys(p).every(k => k === 'scale' || k === 'sharp' || p[k] === GFX[k]); }); return j === undefined ? 'Your own mix' : `${GP[j].n}, resolution ${GFX.scale}%`; };
 
-// Basic test. Too slow: first a lower resolution, and only then a simpler set
+// Basic test. Too slow: first a lower resolution, and only then a simpler set.
+// If the browser hides which card it is, the first set is only a guess. Then every better set gets a try too, and the best one that is fast enough stays
 async function basic(goal = 60, up = !gpu.name || gpu.like) {
-  const lim = 1000 / goal * .95, set = i => Object.assign(GFX, presetOf(i)); let i = gpu.tier, ms = 0; set(i);
+  const lim = 1000 / goal * .95, set = i => Object.assign(GFX, presetOf(i)); let i = gpu.tier, ms = 0, ok = 0; set(i);
   for (let n = 0; n < 18; n++) { gfx(); ms = 0; for (const s of ['square', 'columns', 'wide']) { TOUR.probe = s; await settle(); ms = Math.max(ms, await meter(200)); }
-    if (ms <= lim) { if (up && i < 3 && n === 0 && ms < lim * .25) { i++; up = false; set(i); continue; } break; } up = false;
+    if (ms <= lim) { if (up && i < 3) { ok = ms; set(++i); continue; } break; } if (ok) { set(--i); ms = ok; break; } up = false;
     const lo = [100, 85, 77, 67].filter(v => v < GFX.scale), hit = lo.find(v => ms * (.35 + .65 * resR(v) / resR(GFX.scale)) < lim); if (hit) { GFX.scale = hit; GFX.sharp = 60; } else if (i > 0) { set(--i); GFX.scale = Math.min(GFX.scale, 100); } else if (lo.length) { GFX.scale = lo.at(-1); } else break; }
   BN.ms = ms; return ms;
 }
