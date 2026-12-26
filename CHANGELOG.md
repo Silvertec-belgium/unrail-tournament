@@ -2,6 +2,15 @@
 
 What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/). The newest version is at the top. What comes next stands in the [roadmap](ROADMAP.md).
 
+## 0.54 (26 December 2026)
+
+The arenas stand in alphabetical order.
+
+![The Arenas tab, with Bellmaker, Bilge Nine, Black Pour and Black Tide first](docs/arenas.jpg)
+
+**Changed**
+- When you choose an arena, in Play, Host a match and the Arenas tab, the list goes from A to Z in every mode. When you search, the best match still comes first.
+
 ## 0.53 (26 December 2026)
 
 No more glow around the players, and Escape no longer throws you out of full screen.
