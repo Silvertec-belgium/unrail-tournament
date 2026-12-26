@@ -1,0 +1,59 @@
+name: Report a problem
+description: Something doesn't work, looks wrong, or is not fair. You can add screenshots.
+title: "[Problem] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping to make UNR[AI]L TOURNAMENT better!
+        Everything you post here is public, so leave out private things such as your address, and don't post invite or reply codes.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - The game doesn't start
+        - The game is slow or stutters
+        - Something in an arena is wrong
+        - The bots do something strange
+        - Playing online doesn't work
+        - Sound, music or announcer
+        - Menus, keys or mouse
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: Tell us what you see, and what you expected. One problem per form works best.
+      placeholder: "For example: in Saltwreck I get stuck behind the containers near the blue flag"
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where and when does it happen?
+      description: For example the arena, the mode, instagib or not, and what you did just before.
+      placeholder: "For example: Saltwreck, Capture the flag, normal weapons, after a dodge to the side"
+  - type: input
+    id: version
+    attributes:
+      label: Version of the game
+      description: You find it in the changelog. Also tell us if you play online or from the ZIP.
+      placeholder: "For example: 0.50, from the ZIP"
+  - type: input
+    id: device
+    attributes:
+      label: Your computer and browser
+      description: Only if the game doesn't start, is slow or looks strange.
+      placeholder: "For example: Windows 11, Chrome, GeForce RTX 3060, 2560 x 1440"
+  - type: upload
+    id: photos
+    attributes:
+      label: Screenshots or a short video
+      description: Drag them here, or click to choose them.
+    validations:
+      required: false
+      accept: ".png,.jpg,.jpeg,.gif,.webp,.mp4,.mov"

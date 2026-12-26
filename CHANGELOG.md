@@ -1,0 +1,356 @@
+# Changelog
+
+What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/). The newest version is at the top. What comes next stands in the [roadmap](ROADMAP.md).
+
+## 0.50 (26 December 2026)
+
+The first version on GitHub, to play in the browser or to download. The bots play Deathmatch smarter.
+
+![An instagib match in the arena Stormcrown](docs/match-instagib.jpg)
+
+**Added**
+- The game is on GitHub, split into small files. A visitor downloads about 40 MB first, and each arena only when it is picked.
+- A user guide, this changelog and a roadmap, with forms to report a problem or share an idea.
+
+**Changed**
+- In Deathmatch the bots choose better fights and collect what they need first.
+
+**Fixed**
+- A possible stutter at the first shots of a Deathmatch.
+
+## 0.49 (26 December 2026)
+
+**Added**
+- Bots play as a team in Team deathmatch and Assault too.
+
+## 0.48 (26 December 2026)
+
+**Changed**
+- You dodge by tapping a direction twice. Dodging with Left Shift is gone.
+
+## 0.47 (26 December 2026)
+
+**Added**
+- In Capture the flag the bots work together: they attack, defend and escort the flag.
+
+**Changed**
+- Bots on Noob run at 50% of your speed and on Easy at 70%. From Normal they are as fast as you.
+
+## 0.46 (26 December 2026)
+
+Watch a match instead of playing it.
+
+![Following a player in the arena Lantern Row](docs/spectator.jpg)
+
+**Added**
+- Spectator mode with four views: an automatic camera, free flying, following a player, and through the eyes of a player.
+
+## 0.45 (26 December 2026)
+
+**Added**
+- In the Play menu, the camera flies past the objectives of the Assault arena you picked.
+
+**Fixed**
+- Five faults in the menus.
+
+## 0.44 (26 December 2026)
+
+**Changed**
+- The Tithe Rail has a pale silver beam, so you can tell it from the instagib rifle.
+- The instagib shot is a stream of lava that cools down from yellow to dark red.
+
+## 0.43 (26 December 2026)
+
+**Changed**
+- Instagib shots are orange for everybody.
+
+**Fixed**
+- Bots keep the instagib rifle for the whole match.
+
+## 0.42 (26 December 2026)
+
+The biggest update so far: 24 new arenas, 51 in total.
+
+![A temple in the desert, the arena Sunless King](docs/arena-sunless-king.jpg)
+
+**Added**
+- 24 new arenas, for all four modes.
+
+**Changed**
+- Every arena belongs to one mode and is built for it.
+
+## 0.41 (26 December 2026)
+
+**Added**
+- Humans versus bots: play online with your friends in one team, against a team of bots.
+
+**Fixed**
+- Two faults in online matches.
+
+## 0.40 (26 December 2026)
+
+**Fixed**
+- The game could freeze at the start.
+- Sound that was missing at the start.
+
+## 0.39 (25 December 2026)
+
+**Changed**
+- 24 improvements in the five Assault arenas. For example, the convoy runs on rails, a fuse burns for four seconds, and the blast hurts whoever stands too close.
+
+## 0.38 (25 December 2026)
+
+**Fixed**
+- The announcer calls "Massacre" and "Godlike" once.
+
+## 0.37 (25 December 2026)
+
+**Changed**
+- More and better starting places in all arenas.
+
+**Fixed**
+- A wrong starting place in Fairweather.
+
+## 0.36 (25 December 2026)
+
+**Added**
+- New kinds of objectives in Assault: switches, locks, winches, and a powder keg or charge that you have to carry.
+
+## 0.35 (25 December 2026)
+
+**Added**
+- A short film at the end of an Assault match, for a win and for a loss.
+
+## 0.34 (25 December 2026)
+
+**Changed**
+- The button Play takes you straight into the match.
+
+## 0.33 (25 December 2026)
+
+**Fixed**
+- "Best for my computer" leaves the match before it starts to measure.
+
+## 0.32 (25 December 2026)
+
+**Changed**
+- All tabs of the options have sections that fold open and shut.
+
+**Fixed**
+- The game remembers how much blood you want to see.
+
+## 0.31 (25 December 2026)
+
+**Changed**
+- The full test shows the best settings for 60 FPS and for the full speed of your screen side by side.
+
+## 0.30 (25 December 2026)
+
+**Changed**
+- The HUD options are divided into sections.
+
+## 0.29 (25 December 2026)
+
+**Added**
+- The game asks "Leave the match?" before you lose a running match.
+
+**Fixed**
+- The menu disappeared under "In the match".
+
+## 0.28 (25 December 2026)
+
+**Changed**
+- The performance test uses the full resolution of your screen.
+- The graphics settings are kept for each screen.
+
+## 0.27 (25 December 2026)
+
+Choose the time of day and the weather.
+
+![The arena Gristmoor at dawn, by day, in the snow and in a thunderstorm at night](docs/time-and-weather.jpg)
+
+**Added**
+- Dawn, day, dusk and night, with a clear sky, clouds, rain, a thunderstorm, snow or fog, in all arenas in the open air.
+
+## 0.26 (25 December 2026)
+
+**Added**
+- Choose your own player name.
+
+## 0.25 (25 December 2026)
+
+**Fixed**
+- The performance test tries the lightest settings before it says that a computer is too slow.
+
+## 0.24 (25 December 2026)
+
+**Added**
+- Ammo boxes in every arena.
+- A second Magpie, so you can fire two at once.
+- The Ninepin follows an enemy when you keep your cross on them.
+- The Gaff throws an anchor that you can jump to.
+
+**Changed**
+- There is no reloading any more.
+- 14 to 25% less work for the computer per picture.
+
+## 0.23 (24 December 2026)
+
+**Added**
+- Nine new pieces of music.
+
+## 0.22 (24 December 2026)
+
+**Changed**
+- 24 to 37% less work for the graphics card.
+
+**Fixed**
+- Short freezes in the middle of a fight.
+
+## 0.21 (24 December 2026)
+
+**Added**
+- A new display during the match, for normal weapons and for instagib.
+- A HUD tab in the options, to choose what you see.
+
+## 0.20 (24 December 2026)
+
+**Changed**
+- The flags are bigger and light up the floor and the walls around them.
+
+## 0.19 (24 December 2026)
+
+**Added**
+- Points for each mode, and a Rules button to change the limits.
+- A siren, icons and a glow for the flags.
+
+## 0.18 (24 December 2026)
+
+**Added**
+- First Blood and Head Shot.
+- You see the killing sprees of other players on the screen.
+- Sounds for what happens in the match.
+
+## 0.17 (24 December 2026)
+
+**Changed**
+- Killedtesthe, one of the two announcers, has a real recorded voice. Killtithe has a new voice.
+- New names for fast kills.
+
+## 0.16 (24 December 2026)
+
+**Changed**
+- The instagib rifle fires once every 1.07 seconds.
+- Less echo.
+
+## 0.15 (24 December 2026)
+
+**Changed**
+- A faster instagib rifle without a recharge circle.
+- Lower voices for the announcers.
+
+## 0.14 (24 December 2026)
+
+**Added**
+- Change your settings during a match.
+
+**Changed**
+- The match pauses in the menu when you play alone.
+- Sound is on from the start.
+
+## 0.13 (24 December 2026)
+
+The game got its name.
+
+**Changed**
+- The game is called UNR[AI]L TOURNAMENT. Before this it was called Killtithe.
+- The announcers are called Killtithe and Killedtesthe.
+- A clearer FPS counter.
+
+**Fixed**
+- The menu bar in low windows.
+
+## 0.12 (24 December 2026)
+
+**Added**
+- A basic test and a full test, to find the best settings for your computer.
+- Save your settings to a file, or load them.
+
+**Changed**
+- The options show the real resolution of the picture.
+
+## 0.11 (24 December 2026)
+
+**Added**
+- The arena Fairweather, with weather that changes all the time. The bots fight there behind the menus.
+- See each graphics setting before and after you change it.
+- A setting for rain and snow.
+
+## 0.10 (24 December 2026)
+
+**Changed**
+- All fighters have their own face and hair.
+
+## 0.9 (24 December 2026)
+
+**Changed**
+- Vane, Sable, Ixia and Marrow Kate were built again.
+
+**Fixed**
+- The eyes of the fighters.
+
+## 0.8 (24 December 2026)
+
+**Added**
+- Map packs, and a window to choose an arena with a search field.
+
+## 0.7 (24 December 2026)
+
+**Added**
+- Eight arenas: Gristmoor, Low Line, Hothouse, Palecut, Meridian, Last Curtain, Heartlode and Highmast.
+
+## 0.6.1 (24 December 2026)
+
+**Fixed**
+- You ran about 27% too fast. Your speed no longer depends on the FPS.
+
+## 0.6 (24 December 2026)
+
+**Added**
+- Choose between two announcers, a woman and a man.
+- A complete graphics menu, with FSR 1 to make a smaller picture sharp again.
+
+## 0.5 (23 December 2026)
+
+**Added**
+- Choose your fighter on the start screen.
+- Settings for the sensitivity and speed of the mouse.
+
+**Changed**
+- The background follows the arena you choose.
+- The game is faster.
+
+## 0.4 (23 December 2026)
+
+**Added**
+- Nine announcements for kills.
+
+**Changed**
+- Heavier sounds and music.
+
+**Fixed**
+- The left arm of the fighters.
+
+## 0.3 (23 December 2026)
+
+**Changed**
+- The whole game is one HTML file. You play online with an invite code and a reply code, without a server.
+
+## 0.2 (23 December 2026)
+
+**Changed**
+- The game runs in a browser. This version was never put online.
+
+## 0.1 (23 December 2026)
+
+The first version you could play, as an app for Windows, Mac and Linux.

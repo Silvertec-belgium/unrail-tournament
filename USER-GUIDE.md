@@ -1,0 +1,371 @@
+# User guide
+
+Everything you can do in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/), step by step. For a short version, see the [README](README.md).
+
+**In this guide**
+
+1. [Start](#1-start)
+2. [Move, shoot and all other keys](#2-move-shoot-and-all-other-keys)
+3. [Choose a match](#3-choose-a-match)
+4. [The four modes and instagib](#4-the-four-modes-and-instagib)
+5. [Weapons](#5-weapons)
+6. [Fighters](#6-fighters)
+7. [Bots](#7-bots)
+8. [Announcers, fast kills and killing sprees](#8-announcers-fast-kills-and-killing-sprees)
+9. [Play with friends](#9-play-with-friends)
+10. [Watch a match](#10-watch-a-match)
+11. [Options: keys, mouse, graphics, HUD and sound](#11-options-keys-mouse-graphics-hud-and-sound)
+12. [All 51 arenas](#12-all-51-arenas)
+13. [Something doesn't work?](#13-something-doesnt-work)
+
+> **Adults only.** The game shows graphic blood and dismemberment. You can show less of it in the [options](#sound-and-more).
+
+## 1. Start
+
+There are two ways to play. You don't have to install anything and you don't need an account.
+
+- **In your browser:** open the [game](https://silvertec-belgium.github.io/unrail-tournament/) in a recent version of Chrome, Edge or Firefox. The first visit downloads about 40 MB. After that, each arena is downloaded when you pick it, usually a few MB.
+- **On your own computer:** [download the ZIP](https://github.com/Silvertec-belgium/unrail-tournament/archive/refs/heads/main.zip) (about 230 MB), unzip the whole file, and double-click `index.html` in the folder. Keep the folder together. It works without an internet connection.
+
+You need a keyboard, a mouse and a computer with a graphics card.
+
+When the game is loaded, it says "Click, or press Enter, to start". Browsers only allow sound after a click.
+
+![The start screen, with the modes on the right and the fighters at the bottom](docs/start.jpg)
+
+The start screen has four buttons:
+
+| Button | What it does |
+|---|---|
+| **Play** | Starts a match against bots |
+| **Spectate** | [Watch](#10-watch-a-match) a match between bots |
+| **Host a match** | Start an [online match](#9-play-with-friends) for your friends |
+| **Join a match** | Join the online match of a friend |
+
+The tabs at the top take you to the fighters, the weapons, the arenas and the options. You can open them during a match too, under **Esc**.
+
+## 2. Move, shoot and all other keys
+
+| Key | What it does |
+|---|---|
+| **W A S D** or the arrow keys | Run |
+| **Mouse** | Look around and aim |
+| **Left mouse button** | Main fire |
+| **Right mouse button** | Second fire |
+| **Space** | Jump |
+| **Tap a direction twice** | Dodge: a fast jump to that side, from the ground |
+| **Mouse wheel** | Next or previous weapon |
+| **1** to **9**, **0**, **-** and **=** | Choose a [weapon](#5-weapons) |
+| **Q** | The Gaff |
+| **Tab** | Scoreboard |
+| **Esc** | Menu. Alone, the match pauses. Online, it goes on |
+
+You can change every key in the [options](#keys), and choose between QWERTY, AZERTY and QWERTZ.
+
+## 3. Choose a match
+
+On the right side of the start screen you set up the match:
+
+- **Mode:** Capture the flag, Team deathmatch, Deathmatch or Assault. Every arena belongs to one mode.
+- **Instagib:** on or off, in every mode.
+- **Arena:** click it to open the arena window. Search for a name or a word such as "snow", or show one map pack.
+- **Time of day and weather:** see below.
+- **Bots:** how good they are, from Noob to Godlike.
+- **Rules:** the score that wins, the time limit (5 to 30 minutes), friendly fire, and whether a carried flag lights up what is around it.
+- **Players:** up to 16, or fewer in a small arena. Bots fill all places.
+
+| The arena window, with a search for "snow" | One arena, with its map and viewpoints |
+|---|---|
+| ![Searching for snow gives the arena Winterlock](docs/arena-search.jpg) | ![The page of the arena Winterlock with a map and a view from above](docs/arena-page.jpg) |
+
+### Time of day and weather
+
+In arenas in the open air you can choose dawn, day, dusk or night, with a clear sky, clouds, rain, a thunderstorm, snow or fog. You can also let the game surprise you. Arenas indoors, underground or in space keep their own light.
+
+![The arena Gristmoor at dawn, by day, in the snow and in a thunderstorm at night](docs/time-and-weather.jpg)
+
+## 4. The four modes and instagib
+
+### Capture the flag
+
+![A match of Capture the flag with instagib in the arena Saltwreck](docs/match-capture-the-flag.jpg)
+
+Two teams. Bring the enemy flag home while your own flag is on its stand. That is 1 point for your team. The first team with 3 points wins, or the team that leads when the time is up.
+
+You also collect points for yourself: 7 for a captured flag, 5 for stopping the enemy who carries your flag, and 1 for every kill or returned flag.
+
+### Team deathmatch
+
+![Team deathmatch in the rain in the arena Lantern Row](docs/match-team-deathmatch.jpg)
+
+Red against blue. Every kill is 1 point for you and for your team. The first team with 50 points wins.
+
+### Deathmatch
+
+![First Blood in a Deathmatch in the arena Bellmaker](docs/match-deathmatch.jpg)
+
+Everyone alone. Every kill is 1 point, and killing yourself costs 1. The first player with 30 points wins.
+
+### Assault
+
+![Assault in the snow at the castle Wolfgate](docs/match-assault.jpg)
+
+One team attacks and has to take three objectives, one after the other. The other team defends. Each attack takes 5 minutes at most. Then the sides change. The team that took the most objectives wins, and with a tie the faster one.
+
+When you choose an Assault arena, the menu shows you the objectives before you start.
+
+![The menu flies past the objectives of Wolfgate, here the chains of the gate](docs/assault-menu.jpg)
+
+### Instagib
+
+![Orange instagib shots in the arena Stormcrown](docs/match-instagib.jpg)
+
+Everybody has only one weapon, the **Verdict**. One hit is always deadly, at any distance. It fires once every 1.07 seconds and never runs out of ammo.
+
+## 5. Weapons
+
+You start with the Pilebuck and the Magpie. You find the other weapons and the ammo in the arena. You never have to reload.
+
+![The Weapons tab, with the Magpie on a table](docs/weapons.jpg)
+
+| Key | Weapon | What it is | Main fire | Second fire | Damage |
+|:---:|---|---|---|---|---|
+| 1 | **Pilebuck** | A hand-held pile driver. Always in your bag, never empty. | Hold to build up pressure. It goes off by itself against a body. Aim at the floor to throw yourself up. | A clap of air that throws people back and turns their shots round. | 28, up to 90 fully charged |
+| 2 | **Magpie** | Sidearm that everybody starts with. Find a second one and you fire both, twice as fast. | One shot at a time, straight and careful. | Faster and a lot wilder. | 17 a shot |
+| 3 | **Bellows** | A furnace that spits burning tar. | Clots that stick to walls and floors, wait, and burst when somebody comes near. | Hold for up to four seconds to pump one big clot of ten rounds. It breaks into small ones where it lands. | 40 a clot, up to 100 for the big one |
+| 4 | **Coldlamp** | Freezing beam from a caged glass tube. | An instant beam that pushes whoever it touches. | A slow globe of frost. Hit your own globe with the beam and it shatters over five metres. That takes two rounds more. | 40 the beam, 55 the globe, 165 together |
+| 5 | **Dirge** | Five-pipe sound cannon. | A steady row of sound pulses. | One long note that reaches fifteen metres. Keep it on somebody. | 20 a pulse, about 70 a second with the note |
+| 6 | **Tollgate** | Forked blade thrower. | A spinning blade of light that bounces off six walls. Aim for the head. | A heavier blade that bursts where it hits. | 30 a blade, 105 on the head. 34 for the burst |
+| 7 | **Stitcher** | Fast repeater that hits at once. | A fast, fairly straight row of bullets. | Faster still, and all over the place. | 10 to 14 a bullet |
+| 8 | **Hailpipe** | Four pipes and a hopper of scrap. | Eight hot chips at once, deadly up close. They bounce once. | A lobbed shell that bursts into chips. | 16 a chip, 70 for the shell |
+| 9 | **Ninepin** | Nine-chamber launcher. Keep your cross on somebody for a second and your charges follow them. | A flying charge. Hold to load up to six side by side, and press the other button meanwhile to send them in a tight spiral. | The same, but they roll and bounce and go off after two seconds. | 75 at the centre, 80 for the rolling ones, less further out |
+| 0 | **Tithe Rail** | Long rifle with split magnetic rails. | One instant, dead straight shot. | Hold for the scope. | 45 a hit, 100 on the head |
+| - | **Gaff** | Winch and anchor. In Capture the flag everybody has one. | Throws the anchor. Press again to call it back. | Takes you to where the anchor lies. You lose the flag if you carry it. | None, but deadly for whoever stands on your anchor |
+| = | **Tocsin** | The big bell. One in each arena, one shell, then it is gone. | A slow shell that clears everything within thirteen metres. It can be shot down. | You steer the shell yourself and set it off with a click. Your body stands still meanwhile. | Up to 280 |
+|  | **Verdict** | The instagib rifle. You only get it when instagib is on. | One beam, one hit, one kill, at any distance. | None. It has a single job. | Always deadly |
+
+You have 100 health. In the **Weapons** tab you can look at each weapon from close by and see it fire.
+
+## 6. Fighters
+
+All ten fighters have the same size, speed and hit area. Only their looks and their stories differ. Click **This is your fighter** in the **Fighters** tab, or pick one on the start screen.
+
+![The Fighters tab, with Hallow](docs/fighters.jpg)
+
+| Fighter | | Story |
+|---|---|---|
+| **Hallow** | The breaker | Cut up dead ships in orbit until the company sold his crew. Now he collects what they are owed, one visor at a time. |
+| **Vane** | The deserter | Walked away from her regiment with its best rifle and every one of its secrets. They still send people after her. |
+| **Kosk** | The warden | Ran the prison that was dug into the old temples. Nobody has seen the face behind the helmet in nineteen years. |
+| **Null** | The remnant | The only one who came back through the gate. Breathes through a mask, and does not explain what it filters. |
+| **Sable** | The arsonist | Burned down the shipyard that made her, with the owners inside. She kept the coat, and the scars, and no regrets. |
+| **Brannoch** | The digger | Forty years under the ice mines, and one cave-in that took his jaw. The company sent flowers. He sent back the foreman. |
+| **Ixia** | The thief | Lost her arm to a vault door and built a better one from the vault. The marks on her skin are a map of every place she still has to rob. |
+| **Teodor** | The duellist | Never lost a duel and never forgave the one that ended in a draw. The glass eye is his. The other man has the monocle case. |
+| **Marrow Kate** | The butcher | Ran the best kitchen on the freight lines until the inspectors came. She says that nobody left hungry, and she keeps a string of proof. |
+| **Osei** | The unbeliever | Was a priest for thirty years and then saw what answered. The gold is from the altar. The crack in the mask is from the answer. |
+
+## 7. Bots
+
+| Level | What to expect |
+|---|---|
+| **Noob** | Runs at half your speed, notices you late and misses most shots |
+| **Easy** | Runs at 70% of your speed. Shoots back, but is slow to aim and often misses |
+| **Normal** | An average player. Hits you when you run straight, misses when you dodge |
+| **Hard** | A practised player. Quick, keeps moving and aims ahead of you |
+| **Godlike** | A champion. Fast hands and few mistakes, so keep dodging |
+
+From Normal, the bots are as fast as you. In the team modes they work together: some attack, some defend, and they help whoever carries the flag.
+
+## 8. Announcers, fast kills and killing sprees
+
+Choose between two announcers in the options: **Killtithe**, a woman with a computer voice, and **Killedtesthe**, a man with a real recorded voice.
+
+| Fast kills, each within 4 seconds | | Kills in one life | |
+|---|---|---|---|
+| 2 | Double Kill | 5 | Killing Spree |
+| 3 | Triple Kill | 10 | Rampage |
+| 4 | Mega Kill | 15 | Dominating |
+| 5 | MASSACRE!!! | 20 | Carnage |
+| | | 25 | Godlike |
+
+The first kill of a match is **First Blood**, and a shot to the head is a **Head Shot**.
+
+![The scoreboard of a match in Saltwreck](docs/scoreboard.jpg)
+
+## 9. Play with friends
+
+You can play with up to 16 people. The computers talk straight to each other, without a server and without an account. **Everybody needs the same version of the game**, in the browser or from the ZIP.
+
+**If you host**
+
+1. Click **Host a match**, choose the arena and the rules, and open the lobby.
+2. Click **Copy the invite** and send the code to your friend, in any chat or mail. One invite is for one player.
+3. Your friend sends a reply code back. Paste it and click **Let them in**.
+4. Do the same for every friend, and click **Start match**.
+
+**If you join**
+
+1. Click **Join a match**, paste the invite code and click **Use this invite**.
+2. Click **Copy the reply** and send the code back to the host. Keep the page open: you are in as soon as the host has pasted it.
+
+| Host a match | The lobby |
+|---|---|
+| ![The page to host a match, with the arena, mode and rules](docs/host.jpg) | ![The lobby, with a box for the invite and a box for the reply](docs/lobby.jpg) |
+
+- Bots fill the empty places. In the team modes you can also choose **Humans versus bots**: all people in one team.
+- Until the match starts, everybody can change between playing and watching.
+- At home, everybody has to be on the same network, not on a guest Wi-Fi.
+- Over the internet it works with most home connections. Some company, school and mobile networks block it.
+- Does it not work at home? The host and the player can fill in **My address at home** under **Help with connecting**, before they make the codes.
+
+> Play with people you trust. The computers connect directly, so the other players can find out your internet address (IP address). The codes contain it too, so don't post them in public. There is no protection against cheating.
+
+## 10. Watch a match
+
+Click **Spectate** on the start screen, or **Watch instead** in the lobby. In a match against bots you find **Watch instead** in the menu, and **Take control** to play again.
+
+![Following a fighter through the rain in the arena Lantern Row](docs/spectator.jpg)
+
+| Key | View |
+|---|---|
+| **1** | **Automatic:** the camera looks for the action. **Space** gives another angle |
+| **2** | **Fly free:** fly with W A S D, up with Space and down with Left Shift. The mouse wheel changes the speed |
+| **3** | **Follow a player:** the camera stays behind a player. The mouse buttons choose the next or previous one, and the wheel the distance |
+| **4** | **Through their eyes:** you see what the player sees |
+
+## 11. Options: keys, mouse, graphics, HUD and sound
+
+The game remembers your options in your browser. You can also save them to a file and load them on another computer.
+
+### Keys
+
+Click a key and press the new one. Every action can have two keys, and mouse buttons and the wheel work too.
+
+![The keys in the options](docs/options-keys.jpg)
+
+### Mouse
+
+Sensitivity, speed, smoothing, acceleration and an inverted camera. The page shows how many centimetres you move the mouse for a full turn.
+
+### Graphics
+
+![The graphics options, with the arena behind it to see the difference](docs/options-graphics.jpg)
+
+Choose **Low**, **Medium**, **High** or **Ultra**, or set everything yourself. When you change something, the camera goes to a place where you can see the difference, and you can switch between before and after.
+
+**Best for my computer** finds good settings for you:
+
+| Test | How long | What you get |
+|---|---|---|
+| **Basic test** | A few seconds | The closest ready-made quality |
+| **Full test** | 4 to 5 minutes | The best settings for 60 FPS and for the full speed of your screen, side by side |
+
+The settings are kept for each screen, so a laptop with a second screen can have two.
+
+![The choice between the basic test and the full test](docs/performance-test.jpg)
+
+### HUD
+
+The HUD is what you see on the screen during a match, such as your health, your ammo and the score. Show everything, only the basics or only the crosshair, or choose every part yourself. You can also change the size and the crosshair.
+
+![The HUD options with an example](docs/options-hud.jpg)
+
+### Sound and more
+
+Volume, the announcer, your player name, and how much blood you want to see: **Full** or **Reduced**. Here you also find who recorded the sounds, and the buttons **Save to a file** and **Load settings**.
+
+## 12. All 51 arenas
+
+![The Arenas tab](docs/arenas.jpg)
+
+All arenas are in the map pack "Claude AI". You can run to every flag without jumping. In the **Arenas** tab you can look around in each one before you play.
+
+[Capture the flag (16)](#arenas-for-capture-the-flag) · [Team deathmatch (11)](#arenas-for-team-deathmatch) · [Deathmatch (12)](#arenas-for-deathmatch) · [Assault (12)](#arenas-for-assault)
+
+### Arenas for Capture the flag
+
+| | Arena | Players |
+|---|---|:---:|
+| <img src="docs/arenas/slag.jpg" width="240" alt="Black Pour"> | **Black Pour**<br>The last cast was never finished. One ladle at each end is still pouring, and the channel down the middle of the hall has not cooled in thirty years. | 16 |
+| <img src="docs/arenas/ember.jpg" width="240" alt="Emberline"> | **Emberline**<br>The last freight train stopped halfway across the fire and never moved again. Run through the wagons, over their roofs, or down on the black rock where one wrong jump is the end. | 16 |
+| <img src="docs/arenas/abbey.jpg" width="240" alt="Evensong"> | **Evensong**<br>Two abbeys on either side of one graveyard. The bells of both are still rung every evening, and nobody has ever seen who does it. | 16 |
+| <img src="docs/arenas/fair.jpg" width="240" alt="Fairweather"> | **Fairweather**<br>A weather station that stopped predicting and started deciding. Noon, evening and a night of rain pass over it in four minutes, and then it begins again. | 16 |
+| <img src="docs/arenas/moss.jpg" width="240" alt="Greenvault"> | **Greenvault**<br>Two stepped temples, and the jungle that is winning. The flags stand on top, in plain sight. | 16 |
+| <img src="docs/arenas/mill.jpg" width="240" alt="Gristmoor"> | **Gristmoor**<br>Two windmills glare at each other over a valley of ripe corn. The harvest is ready and nobody has come for it. | 16 |
+| <img src="docs/arenas/lead.jpg" width="240" alt="Leadwater"> | **Leadwater**<br>A listening post on stilts in a marsh. It has rained here since the day it opened, and the men who were sent to listen heard nothing else. | 12 |
+| <img src="docs/arenas/sluice.jpg" width="240" alt="Long Sluice"> | **Long Sluice**<br>A canal city with its canal run dry. Two lock forts, 150 metres from flag to flag, and four lanes between them. | 16 |
+| <img src="docs/arenas/face.jpg" width="240" alt="Long Stare"> | **Long Stare**<br>Two towers on a rock in orbit. There are two ways across, both without cover, and somebody is always at a window. | 16 |
+| <img src="docs/arenas/metro.jpg" width="240" alt="Low Line"> | **Low Line**<br>Two stations of a metro line that is on no map. The lights still work and one train still runs, but it never stops here. | 16 |
+| <img src="docs/arenas/elder.jpg" width="240" alt="Nameless Choir"> | **Nameless Choir**<br>Whoever built this had six of everything and no use for daylight. The stones still hum, all on one note, and it stops when you listen. | 14 |
+| <img src="docs/arenas/rope.jpg" width="240" alt="Ropeway"> | **Ropeway**<br>One gorge, two monasteries dug into opposite corners, and a village that lives from the river between them. Take the cable car if you dare to stand still for that long. | 16 |
+| <img src="docs/arenas/runoff.jpg" width="240" alt="Runoff"> | **Runoff**<br>The plant still cools a reactor that was taken away years ago. The basins glow, the pumps hum, and each flag stands on an island that you can only reach over a bridge. | 14 |
+| <img src="docs/arenas/wreck.jpg" width="240" alt="Saltwreck"> | **Saltwreck**<br>The sea left this harbour and never came back. The lamps still burn. | 16 |
+| <img src="docs/arenas/ring.jpg" width="240" alt="Solstice Ring"> | **Solstice Ring**<br>An old observatory broken off its mountain, kept in the air by newer machines, under a sun that has stopped halfway through its eclipse. Two bases at the open ends of the ring, four ways between them. | 16 |
+| <img src="docs/arenas/dam.jpg" width="240" alt="Winterlock"> | **Winterlock**<br>A dam frozen solid between two stone keeps. Fight on the crest in the wind, among the generators inside the wall, on the open ice, or along the catwalk over the drop. | 16 |
+
+### Arenas for Team deathmatch
+
+| | Arena | Players |
+|---|---|:---:|
+| <img src="docs/arenas/bilge.jpg" width="240" alt="Bilge Nine"> | **Bilge Nine**<br>The lowest deck of a freighter that has not seen a harbour in eleven years. Whatever leaks out of the eight decks above comes together here, and it has begun to glow. | 14 |
+| <img src="docs/arenas/volt.jpg" width="240" alt="Blackstart"> | **Blackstart**<br>A power station that went dark years ago. Tonight somebody started one of the three machines, and the fire under the boiler is burning again. | 16 |
+| <img src="docs/arenas/pens.jpg" width="240" alt="Cold Harbour"> | **Cold Harbour**<br>A pen for two submarines under a metre of concrete. The water was let out years ago and the boats were left standing on their blocks. | 16 |
+| <img src="docs/arenas/gaol.jpg" width="240" alt="Headcount"> | **Headcount**<br>A round prison, built so that one guard in the middle could see every cell. One Tuesday all the doors opened by themselves. | 16 |
+| <img src="docs/arenas/glass.jpg" width="240" alt="Hothouse"> | **Hothouse**<br>Somebody keeps the boilers of this palm house burning in the middle of a winter that will not end. Warm and green inside, blue and white outside, and only a pane of glass between you and whoever is watching. | 16 |
+| <img src="docs/arenas/lantern.jpg" width="240" alt="Lantern Row"> | **Lantern Row**<br>A night market that grew under a monorail nobody ever repaired. Fight between the stalls, across the roofs, or up through the wagon that hangs from the broken line. | 16 |
+| <img src="docs/arenas/quarry.jpg" width="240" alt="Palecut"> | **Palecut**<br>A marble quarry at noon. They cut it down in three great steps, began on a giant, and left before he had his second eye. | 16 |
+| <img src="docs/arenas/root.jpg" width="240" alt="Roothold"> | **Roothold**<br>The ground station of a dead space elevator. The cable still goes up out of sight, the glass has gone, and the forest has moved in. | 16 |
+| <img src="docs/arenas/storm.jpg" width="240" alt="Stormcrown"> | **Stormcrown**<br>Somebody lifted this castle off its hill, and it has hung above the same thunderstorm ever since. The rain falls on it from above and the lightning looks at it from below. | 14 |
+| <img src="docs/arenas/tide.jpg" width="240" alt="Tidegate"> | **Tidegate**<br>A black stone court that the sea took back, built round a gate that still works. Causeways cross the shallows, two covered terraces look down on them, and the gate throws you out on the other side. | 16 |
+| <img src="docs/arenas/vesper.jpg" width="240" alt="Vesper Station"> | **Vesper Station**<br>A stone cloister carried into orbit, garden and all. Steel hoops stand over the court, the sun throws hard black shadows through them, and the landing piers end in nothing. | 16 |
+
+### Arenas for Deathmatch
+
+| | Arena | Players |
+|---|---|:---:|
+| <img src="docs/arenas/bell.jpg" width="240" alt="Bellmaker"> | **Bellmaker**<br>An eight-sided foundry with one bell that is too big for any tower. It still hangs over the pit where it was cast, and the metal below it is still warm. | 8 |
+| <img src="docs/arenas/core.jpg" width="240" alt="Core Temple"> | **Core Temple**<br>Somebody sank a reactor into the floor of a stepped stone hall and roofed it in steel. Two ramps, two open stairs, one gallery, and an open shaft in the middle that you do not want to be pushed into. | 8 |
+| <img src="docs/arenas/stacks.jpg" width="240" alt="Drowned Stacks"> | **Drowned Stacks**<br>A library that let the lake in. The water comes to your knees and slows you down, so the ones who live longest know the galleries. | 16 |
+| <img src="docs/arenas/cold.jpg" width="240" alt="Hookline"> | **Hookline**<br>A slaughterhouse on the night shift. Nobody works here any more, but the rail never stopped, and it still brings something round. | 8 |
+| <img src="docs/arenas/brig.jpg" width="240" alt="Lady Marrow"> | **Lady Marrow**<br>She dropped anchor here a hundred years ago and nobody came to fetch her. The lanterns are lit every night, the sails were never taken in, and there is fresh bread in the galley. | 8 |
+| <img src="docs/arenas/stage.jpg" width="240" alt="Last Curtain"> | **Last Curtain**<br>The theatre closed in the middle of a performance. The lamps are on, half the seats are gone and the paper castle still stands. | 14 |
+| <img src="docs/arenas/dome.jpg" width="240" alt="Meridian"> | **Meridian**<br>The astronomers left, the telescope did not. It still follows something across the slit in the dome, very slowly, and nobody has dared to look through it. | 14 |
+| <img src="docs/arenas/kiln.jpg" width="240" alt="Night Kiln"> | **Night Kiln**<br>A tile works that never stops, on three levels round a single furnace. The fire lights the floor, the arcades stay dark, and the lofts see everything except what is under them. | 12 |
+| <img src="docs/arenas/salt.jpg" width="240" alt="Saltbone"> | **Saltbone**<br>Four chapels cut out of the salt by miners, for the people who never came up again. Even the lamps are made of salt. | 6 |
+| <img src="docs/arenas/clock.jpg" width="240" alt="The Thirteenth Hour"> | **The Thirteenth Hour**<br>Inside a clock tower that counts one hour too many. The works still turn, and the gears are the floor: stand still and you end up somewhere else. | 16 |
+| <img src="docs/arenas/cistern.jpg" width="240" alt="Undertow"> | **Undertow**<br>A brick cistern under a city that has forgotten it. Two floors of arches stand in the dark water, and the drain in the middle still pulls. | 12 |
+| <img src="docs/arenas/roof.jpg" width="240" alt="Updraft"> | **Updraft**<br>Three roofs and a needle, three hundred metres above a city that never turns its lamps off. The air is thin and the gravity has been turned down, so a jump takes you further than you meant. | 8 |
+
+### Arenas for Assault
+
+All Assault arenas are for up to 16 players.
+
+| | Arena | The three objectives |
+|---|---|---|
+| <img src="docs/arenas/rig.jpg" width="240" alt="Black Tide"> | **Black Tide**<br>The drill hit something four kilometres down, and it hit back. | 1. Valves: one on each side of the west yard<br>2. Pump hall: shoot both pressure locks beside the far gate<br>3. Drill: hold the floor under the derrick for 12 seconds |
+| <img src="docs/arenas/seal.jpg" width="240" alt="Break the Seal"> | **Break the Seal**<br>Somebody buried a reactor in this mountain and shut it behind a gate the size of a house. | 1. Cross the bridge: take the ring at the far side. Over the top, or up from the canyon floor<br>2. Break the seal: shoot it until it gives<br>3. Shut down the reactor: throw two switches, one on each side of it, in any order |
+| <img src="docs/arenas/freight.jpg" width="240" alt="Dawn Convoy"> | **Dawn Convoy**<br>Five harvest wagons, each as wide as a street, crossing a salt flat in the last dark before dawn. | 1. Get aboard: take the signal ring in the second wagon<br>2. Break the door locks: shoot two locks: one on the door inside, one on the roof<br>3. Stop the engine: hold the brake at the front for ten seconds |
+| <img src="docs/arenas/silo.jpg" width="240" alt="Dead Hand"> | **Dead Hand**<br>Nobody has answered this telephone for thirty years, and the missile was built to go off by itself when that happens. | 1. Blast door: throw a switch in both generator huts<br>2. Inner lock: carry the charge down the tunnels to the guard hall<br>3. Countdown: hold the console behind the missile for 12 seconds |
+| <img src="docs/arenas/mine.jpg" width="240" alt="Heartlode"> | **Heartlode**<br>The miners dug for silver and found something that was still growing. | 1. Cross the chasm: take the ring on the far side. By the bridge, the ore line, or the ledge below<br>2. Break the crystal: carry the blasting charge from the works to the passage<br>3. Silence the heart: hold the deck in front of the stone for twelve seconds |
+| <img src="docs/arenas/mast.jpg" width="240" alt="Highmast"> | **Highmast**<br>A mooring yard above the weather, and the last airship is about to leave. | 1. Break the customs gate: shoot the shutter in the wall until it gives<br>2. Lower the gangways: turn two winches: one up on the mast, one in the yard<br>3. Stop the engines: along the promenade or through the hold, and keep the engine deck for twelve seconds |
+| <img src="docs/arenas/widow.jpg" width="240" alt="Iron Widow"> | **Iron Widow**<br>The war ended without her. | 1. Quay: turn the winch below each crane<br>2. After deck: shoot both locks beside the armoured door<br>3. Bridge: hold it for 12 seconds |
+| <img src="docs/arenas/fort.jpg" width="240" alt="Lagoon Fort"> | **Lagoon Fort**<br>A white fort is sinking into a warm lagoon. | 1. Breach the wall: carry the powder keg from the beach to the gate. It is heavy, so stay together<br>2. Open the water gate: hold the winch, up on the left gallery<br>3. Take the bell room: hold the floor above the dock for fourteen seconds, under the bell |
+| <img src="docs/arenas/deep.jpg" width="240" alt="Lanternfish"> | **Lanternfish**<br>Three glass houses at the bottom of the sea, joined by glass passages. | 1. Dock: turn a wheel on each side of the boat<br>2. Garden: shoot both locks at the great lamp<br>3. Machine: carry the charge to the last house |
+| <img src="docs/arenas/ward.jpg" width="240" alt="Quiet Ward"> | **Quiet Ward**<br>All patients were moved out in one night, and all staff the night after. | 1. Washroom: hold the drain in the middle for 9 seconds<br>2. Power: pull a switch on both galleries of the ward<br>3. Laboratory: carry the charge down to what grew there |
+| <img src="docs/arenas/tomb.jpg" width="240" alt="Sunless King"> | **Sunless King**<br>He forbade the sun to look at him, so they buried him under a temple and buried the temple under the desert. | 1. Temple door: carry the powder in from the camp<br>2. The way down: pull a stone lever on both galleries<br>3. The coffin: shoot it until the seal breaks |
+| <img src="docs/arenas/keep.jpg" width="240" alt="Wolfgate"> | **Wolfgate**<br>The road up is snowed in, the wolves have the woods, and somebody has lit every fire in the castle. | 1. The gate: two chains, across the bridge<br>2. Portcullis: turn a winch on both walls of the yard<br>3. The pillar: carry the powder into the great hall |
+
+## 13. Something doesn't work?
+
+| Problem | What you can do |
+|---|---|
+| The game is very slow | Open **Options**, **Graphics**. If it says "No graphics card is in use", turn on graphics acceleration in the settings of your browser, under System, and restart the browser. Otherwise run **Best for my computer** |
+| The game says that it needs 3D graphics (WebGL) | Your browser has turned it off or cannot run it. Update your browser, or try Chrome, Edge or Firefox |
+| There is no sound | Click once in the game. Browsers only allow sound after a click. Then look at the volume under **Sound and more** |
+| Double-clicking `index.html` doesn't start the game | Unzip the whole ZIP first, and keep all files in the same folder |
+| Your friend can't join | Check that you both have the same version, and make a new invite. One invite works for one player. See also the tips under [Play with friends](#9-play-with-friends) |
+
+Chrome, Edge and Firefox were tested. Safari, phones and tablets were not.
+
+Is your problem not here? [Report it](https://github.com/Silvertec-belgium/unrail-tournament/issues/new?template=report-a-problem.yml). It helps if you add a screenshot.
