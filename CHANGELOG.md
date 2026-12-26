@@ -4,11 +4,24 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.0.2 (26 December 2026)
+
+Two kill calls have a new name.
+
+![Five fast kills in the arena Fairweather: "Monster Kill!!!" in red in the middle of the screen](docs/call-monster-kill.jpg)
+
+**Changed**
+- Five fast kills are now called **Monster Kill!!!** instead of "MASSACRE!!!".
+- Twenty kills in one life are now called **Unstoppable** instead of "Carnage".
+- Both announcers say the new words. The man never recorded them, so a computer voice speaks these two lines for him, as it already did for "Head shot".
+
+You can still play online together with somebody who has 1.0 or 1.0.1. They see and hear the old words.
+
 ## 1.0.1 (26 December 2026)
 
 The menu shows which version you have.
 
-![The start screen, with "Version 1.0.1" at the top right](docs/start.jpg)
+![The start screen, with the version number at the top right](docs/start.jpg)
 
 **Added**
 - The version number stands at the top right of the menu, so you and your friends can see if you have the same version before you play online. The message about a code from another version also says which version you have.
