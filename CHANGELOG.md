@@ -2,6 +2,19 @@
 
 What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/). The newest version is at the top. What comes next stands in the [roadmap](ROADMAP.md).
 
+A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
+
+## 1.0 (26 December 2026)
+
+The first release: 51 arenas, four modes, ten fighters and thirteen weapons, against bots or online with friends.
+
+![The start screen, with the modes, the arena and the fighters](docs/start.jpg)
+
+**Added**
+- A [release page](https://github.com/Silvertec-belgium/unrail-tournament/releases/tag/v1.0) with a summary of the game and a ZIP to download.
+
+The game itself is the same as 0.54, so you can play online together with somebody who still has that version.
+
 ## 0.54 (26 December 2026)
 
 The arenas stand in alphabetical order.

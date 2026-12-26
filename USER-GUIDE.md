@@ -25,7 +25,7 @@ Everything you can do in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.githu
 There are two ways to play. You don't have to install anything and you don't need an account.
 
 - **In your browser:** open the [game](https://silvertec-belgium.github.io/unrail-tournament/) in a recent version of Chrome, Edge or Firefox. The first visit downloads about 40 MB. After that, each arena is downloaded when you pick it, usually a few MB.
-- **On your own computer:** [download the ZIP](https://github.com/Silvertec-belgium/unrail-tournament/archive/refs/heads/main.zip) (about 230 MB), unzip the whole file, and double-click `index.html` in the folder. Keep the folder together. It works without an internet connection.
+- **On your own computer:** [download the ZIP](https://github.com/Silvertec-belgium/unrail-tournament/archive/refs/heads/main.zip) (about 230 MB), unzip the whole file, and double-click `index.html` in the folder. Keep the folder together. It works without an internet connection. Big versions, such as 1.0, stay available under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases).
 
 You need a keyboard, a mouse and a computer with a graphics card.
 

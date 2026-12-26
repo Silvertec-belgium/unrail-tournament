@@ -42,7 +42,7 @@ body:
     attributes:
       label: Version of the game
       description: You find it in the changelog. Also tell us if you play online or from the ZIP.
-      placeholder: "For example: 0.50, from the ZIP"
+      placeholder: "For example: 1.0, from the ZIP"
   - type: input
     id: device
     attributes:
