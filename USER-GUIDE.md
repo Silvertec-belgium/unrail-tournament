@@ -42,7 +42,7 @@ The start screen has four buttons:
 | **Host a match** | Start an [online match](#9-play-with-friends) for your friends |
 | **Join a match** | Join the online match of a friend |
 
-The tabs at the top take you to the fighters, the weapons, the arenas and the options. You can open them during a match too, under **Esc**.
+The tabs at the top take you to the fighters, the weapons, the arenas and the options. You can open them during a match too, under **Esc**. At the top right you see which version of the game you have.
 
 ## 2. Move, shoot and all other keys
 
@@ -195,7 +195,7 @@ The first kill of a match is **First Blood**, and a shot to the head is a **Head
 
 ## 9. Play with friends
 
-You can play with up to 16 people. The computers talk straight to each other, without a server and without an account. **Everybody needs the same version of the game**, in the browser or from the ZIP.
+You can play with up to 16 people. The computers talk straight to each other, without a server and without an account. **Everybody needs the same version of the game**, in the browser or from the ZIP. You find the version number at the top right of the menu.
 
 **If you host**
 
@@ -391,7 +391,7 @@ All Assault arenas are for up to 16 players.
 | Esc leaves full screen | Your browser is too old for this. Update it. See [Full screen](#full-screen) |
 | There is no sound | Click once in the game. Browsers only allow sound after a click. Then look at the volume under **Sound and more** |
 | Double-clicking `index.html` doesn't start the game | Unzip the whole ZIP first, and keep all files in the same folder |
-| Your friend can't join | Check that you both have the same version, and make a new invite. One invite works for one player. See also the tips under [Play with friends](#9-play-with-friends) |
+| Your friend can't join | Check that you both have the same version number at the top right of the menu, and make a new invite. One invite works for one player. See also the tips under [Play with friends](#9-play-with-friends) |
 
 Chrome, Edge and Firefox were tested. Safari, phones and tablets were not.
 
