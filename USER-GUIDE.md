@@ -141,7 +141,7 @@ You start with the Pilebuck and the Magpie. You find the other weapons and the a
 | 9 | **Ninepin** | Nine-chamber launcher. Keep your cross on somebody for a second and your charges follow them. | A flying charge. Hold to load up to six side by side, and press the other button meanwhile to send them in a tight spiral. | The same, but they roll and bounce and go off after two seconds. | 75 at the centre, 80 for the rolling ones, less further out |
 | 0 | **Tithe Rail** | Long rifle with split magnetic rails. | One instant, dead straight shot. | Hold for the scope. | 45 a hit, 100 on the head |
 | - | **Gaff** | Winch and anchor. In Capture the flag everybody has one. | Throws the anchor. Press again to call it back. | Takes you to where the anchor lies. You lose the flag if you carry it. | None, but deadly for whoever stands on your anchor |
-| = | **Tocsin** | The big bell. One in each arena, one shell, then it is gone. | A slow shell that clears everything within thirteen metres. It can be shot down. | You steer the shell yourself and set it off with a click. Your body stands still meanwhile. | Up to 280 |
+| = | **Tocsin** | The big bell. One in each arena, two in Long Stare. One shell, then it is gone. | A slow shell that clears everything within thirteen metres. It can be shot down. | You steer the shell yourself and set it off with a click. Your body stands still meanwhile. | Up to 280 |
 |  | **Verdict** | The instagib rifle. You only get it when instagib is on. | One beam, one hit, one kill, at any distance. | None. It has a single job. | Always deadly |
 
 You have 100 health. In the **Weapons** tab you can look at each weapon from close by and see it fire.
@@ -301,7 +301,7 @@ All arenas are in the map pack "Claude AI". You can run to every flag without ju
 | <img src="docs/arenas/mill.jpg" width="240" alt="Gristmoor"> | **Gristmoor**<br>Two windmills glare at each other over a valley of ripe corn. The harvest is ready and nobody has come for it. | 16 |
 | <img src="docs/arenas/lead.jpg" width="240" alt="Leadwater"> | **Leadwater**<br>A listening post on stilts in a marsh. It has rained here since the day it opened, and the men who were sent to listen heard nothing else. | 12 |
 | <img src="docs/arenas/sluice.jpg" width="240" alt="Long Sluice"> | **Long Sluice**<br>A canal city with its canal run dry. Two lock forts, 150 metres from flag to flag, and four lanes between them. | 16 |
-| <img src="docs/arenas/face.jpg" width="240" alt="Long Stare"> | **Long Stare**<br>Two towers on a rock in orbit. There are two ways across, both without cover, and somebody is always at a window. | 16 |
+| <img src="docs/arenas/face.jpg" width="240" alt="Long Stare"> | **Long Stare**<br>Two towers on a rock in orbit. Two paths cross in the middle, both without cover, and somebody is always at a window. [Three portals](#the-portals-in-long-stare) go up in each tower. | 16 |
 | <img src="docs/arenas/metro.jpg" width="240" alt="Low Line"> | **Low Line**<br>Two stations of a metro line that is on no map. The lights still work and one train still runs, but it never stops here. | 16 |
 | <img src="docs/arenas/elder.jpg" width="240" alt="Nameless Choir"> | **Nameless Choir**<br>Whoever built this had six of everything and no use for daylight. The stones still hum, all on one note, and it stops when you listen. | 14 |
 | <img src="docs/arenas/rope.jpg" width="240" alt="Ropeway"> | **Ropeway**<br>One gorge, two monasteries dug into opposite corners, and a village that lives from the river between them. Take the cable car if you dare to stand still for that long. | 16 |
@@ -309,6 +309,20 @@ All arenas are in the map pack "Claude AI". You can run to every flag without ju
 | <img src="docs/arenas/wreck.jpg" width="240" alt="Saltwreck"> | **Saltwreck**<br>The sea left this harbour and never came back. The lamps still burn. | 16 |
 | <img src="docs/arenas/ring.jpg" width="240" alt="Solstice Ring"> | **Solstice Ring**<br>An old observatory broken off its mountain, kept in the air by newer machines, under a sun that has stopped halfway through its eclipse. Two bases at the open ends of the ring, four ways between them. | 16 |
 | <img src="docs/arenas/dam.jpg" width="240" alt="Winterlock"> | **Winterlock**<br>A dam frozen solid between two stone keeps. Fight on the crest in the wind, among the generators inside the wall, on the open ice, or along the catwalk over the drop. | 16 |
+
+### The portals in Long Stare
+
+Long Stare plays like Facing Worlds, a famous arena from 1999. The flag stands on the ground, behind the wall that you see when you come in. Each tower has three portals. The bars above a portal count the floors.
+
+| Portal | Where it is | Where it goes | What you find there |
+|:---:|---|---|---|
+| 1 bar | On the left, near the door | First floor | The Tocsin and health |
+| 2 bars | On the right, next to the flag | Second floor | A Tithe Rail, health and a view of the paths |
+| 3 bars | On the back of the wall | The roof | A Tithe Rail and armour |
+
+The portals only go up. To come down, step off the edge: a fall does not hurt you. Inside, above the door, lies the big armour. You only get there with the Gaff.
+
+![The hall of the red tower, with the stand of the flag and two of the three portals](docs/long-stare-portals.jpg)
 
 ### Arenas for Team deathmatch
 
