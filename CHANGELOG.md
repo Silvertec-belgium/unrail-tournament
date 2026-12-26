@@ -6,7 +6,7 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 The arenas stand in alphabetical order.
 
-![The Arenas tab, from Bellmaker and Bilge Nine to Wolfgate](docs/arenas.jpg)
+![The Arenas tab, with Bellmaker, Bilge Nine, Black Pour and Black Tide first](docs/arenas.jpg)
 
 **Changed**
 - When you choose an arena, in Play, Host a match and the Arenas tab, the list goes from A to Z in every mode. When you search, the best match still comes first.
