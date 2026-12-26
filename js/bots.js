@@ -2,7 +2,7 @@
 class Graph {
   constructor(sc) {
     const m = sc.meta; this.p = m.wp.map(q => sc.B(q)); this.room = m.wp.map(q => q[3]); this.n = this.p.length; this.e = this.p.map(() => []); this.bad = new Set(); this.sc = sc;
-    const add = (a, b, t) => this.e[a].push({ b, t, l: t === 2 ? 9 : this.p[a].distanceTo(this.p[b]) * (t === 1 ? 1.4 : 1) + (t === 3 ? 1.5 : 0), id: a * 4096 + b }); for (const [a, b, t] of m.we) { add(a, b, t); if (!t) add(b, a, 0); }
+    const add = (a, b, t) => this.e[a].push({ b, t, l: t === 2 ? 9 : (t === 4 && m.teles ? 3 : this.p[a].distanceTo(this.p[b])) * (t === 1 ? 1.4 : 1) + (t === 3 ? 1.5 : 0), id: a * 4096 + b }); for (const [a, b, t] of m.we) { add(a, b, t); if (!t) add(b, a, 0); }
     for (const q of m.teles || (m.tele ? [m.tele] : [])) add(this.near(sc.B(q.p)), this.near(sc.B(q.to)), 4);
   }
   near(p) { let b = 0, d = 1e9; for (let i = 0; i < this.n; i++) { const q = this.p[i], y = q.y - p.y, k = (q.x - p.x) ** 2 + (q.z - p.z) ** 2 + y * y * (y > .8 ? 14 : 4); if (k < d) { d = k; b = i; } } return b; }
@@ -56,7 +56,7 @@ const BRAIN = {
       // the thief: where somebody last saw them, and the way they will take from there. Without a sighting there is a hint now and then
       if (w && (S.w !== w || S.seen.includes(w) || this.t - S.t > L.tip)) { S.w = w; S.t = this.t; S.p = w.p.clone(); S.way = this.line_(G.path(G.near(w.p), G.near(this.home[E]))); } else if (!w) S.w = S.way = null;
       if (c && this.t - (S.rt ?? -9) > 1) { S.rt = this.t; S.route = this.line_(G.path(G.near(c.p), G.near(H))); } else if (!c) { S.route = null; S.rt = -9; }
-      const job = (j, count, from, reach = 1e9) => { const l = [...left].map(b => [far(b.p, from) - (b.told === j ? j === 'defend' ? 25 : 10 : 0), b]).filter(q => q[0] < reach).sort((x, y) => x[0] - y[0]); for (const [, b] of l.slice(0, Math.max(0, count))) { left.delete(b); this.tell(b, j, L); } };
+      const job = (j, count, from, reach = 1e9) => { const l = [...left].map(b => [far(b.p, from) - (b.told === j ? j === 'defend' ? b.nest ? 70 : 25 : 10 : 0), b]).filter(q => q[0] < reach).sort((x, y) => x[0] - y[0]); for (const [, b] of l.slice(0, Math.max(0, count))) { left.delete(b); this.tell(b, j, L); } };
       const keep = n < 2 ? 0 : Math.max(1, Math.round(n * .28)), s = S.I.length;
       if (mine.st === 'drop') job('return', n > 5 ? 2 : 1, mine.p); if (his.st === 'drop') job('grab', n > 3 ? 2 : 1, his.p);
       if (w) { if (c && n > 3 && L.smart > .2) job('escort', n > 6 ? 2 : 1, c.p); job('chase', c ? n : Math.ceil(n * .6), S.p); } // both flags are gone: the carrier waits with a guard, everybody else gets ours back
@@ -105,6 +105,7 @@ const BRAIN = {
   // what one bot does about it
   flagrun(b, L, at) {
     const G = this.graph, E = other(b.team), mine = this.fl[b.team], his = this.fl[E], H = this.home[b.team], F = this.home[E], S = this.crews?.[b.team] || { I: [] }, d = p => b.p.distanceTo(p), clever = L.smart > .5, home = () => { // a place to guard from: with the flag in view and nobody of ours on it already
+      const n = this.nest_(b, S, L, at); if (n) return n;
       if (!clever) return at(G.p[G.around(H, 16)], 'defend', 2); const l = this.posts(b.team), used = this.all.filter(q => q !== b && !q.dead && q.team === b.team && q.goal?.why === 'defend').map(q => q.goal.p); let p = null, m = -1; for (let i = 0; i < 5; i++) { const q = l[Math.random() * l.length | 0], v = Math.min(12, ...used.map(u => u.distanceTo(q))); if (v > m) { m = v; p = q; } } return { ...at(p, 'defend', 1.2), look: l.look, stay: RND(3, 6) }; };
     if (his.st === 'home') b.miss = 0; else if (d(F) < 14 && his.by !== b) b.miss = 1; // it has seen for itself that the flag is not there
     if (his.by === b) { // we have it
@@ -126,6 +127,12 @@ const BRAIN = {
     // nothing to take here, and nobody told it what to do instead
     if (mine.by && d(mine.by.p) < 30) return { ...at(mine.by.p, 'chase', 3), who: mine.by }; if (c && d(c.p) < 30 && !mine.by) return { ...at(c.p, 'escort', 4), who: c }; if (mine.by && S.p) return { ...at(S.p, 'chase', 3), re: 3 }; const q = b.last; b.last = null; return q ? at(q, 'hunt', 2) : at(G.p[G.around(H, 22)], 'patrol', 3);
   },
+  // where an arena has places to snipe from (nests), every second guard goes up there for a while. When somebody is at the flag, it comes down
+  nest_(b, S, L, at) {
+    const N = this.nests?.[b.team]; if (!N || L.smart < .2) return null; if (S.I.length || (b.nest && this.t > b.nest.t)) { if (b.nest) b.nt = this.t + RND(10, 20); b.nest = null; return null; }
+    if (!b.nest) { if (this.t < (b.nt || 0)) return null; const l = this.all.filter(q => q !== b && !q.dead && q.team === b.team), up = l.filter(q => q.nest), low = l.filter(q => q.duty === 'defend' && !q.nest).length + 1, free = N.filter(p => !up.some(q => q.nest.p === p)); if (up.length >= Math.max(1, low) || !free.length) return null; b.nest = { p: free[Math.random() * free.length | 0], t: this.t + RND(25, 45) }; }
+    return { ...at(b.nest.p, 'defend', 1.1), look: this.home[other(b.team)], stay: RND(4, 8), fast: 1 };
+  },
   // the better ones do not walk in one by one: they meet on the way, another way every time, and go in together. Nobody waits longer than a few seconds
   gather(b, S, H, F, at) {
     const pals = this.all.filter(q => q !== b && !q.dead && q.team === b.team && q.duty === 'attack' && !q.go), d = (q, p) => q.p.distanceTo(p); if (b.go || !pals.length) return null;
@@ -139,7 +146,7 @@ const BRAIN = {
   },
   // --- something worth picking up on the way
   want(b, L) {
-    if (this.insta || !L.smart || Math.random() > .35 + L.smart * .65) return null; let best = null, bd = 1e9; const carry = this.game === 'ctf' && this.fl[b.team === 'A' ? 'B' : 'A'].by === b || this.as.it?.by === b; for (const it of this.items) { if (!it.on || it === b.skip) continue; const d = it.p.distanceTo(b.p); let v = 0; if (it.k === 'hp') v = b.hp < 80 ? (100 - b.hp) * (b.hp < 40 ? .5 + .3 * L.smart : .5) : 0; else if (it.k[0] === 'a') v = b.ar < 60 ? (it.k === 'a100' ? 46 : 26) * L.smart : 0; else if (it.k[0] === '+') { const w = it.k.slice(1); v = b.have.has(w) && this.ammo(b, w) < WS[w].got * .7 ? 16 : 5; if (!this.useful(b, it.k)) v = 0; } else if (it.k !== 'gaff' && this.useful(b, it.k)) v = b.have.has(it.k) ? it.k === 'magpie' || this.ammo(b, it.k) < WS[it.k].got ? 12 : 4 : 14 + GTIER[it.k] * 3; if (carry) v *= .35; else if (this.game === 'ctf' && ['chase', 'return', 'grab', 'guard', 'escort'].includes(b.duty)) v *= .4; else if (this.game === 'tdm' && b.boss && b.heed && b.boss.p.distanceTo(b.p) > 10) v *= b.hp < 50 ? .6 : .2; if (!v || d > v) continue; if (d < bd) { bd = d; best = it; } } return best;
+    if (this.insta || !L.smart || Math.random() > .35 + L.smart * .65) return null; let best = null, bd = 1e9; const carry = this.game === 'ctf' && this.fl[b.team === 'A' ? 'B' : 'A'].by === b || this.as.it?.by === b; for (const it of this.items) { if (!it.on || it.hi || it === b.skip) continue; const d = it.p.distanceTo(b.p); let v = 0; if (it.k === 'hp') v = b.hp < 80 ? (100 - b.hp) * (b.hp < 40 ? .5 + .3 * L.smart : .5) : 0; else if (it.k[0] === 'a') v = b.ar < 60 ? (it.k === 'a100' ? 46 : 26) * L.smart : 0; else if (it.k[0] === '+') { const w = it.k.slice(1); v = b.have.has(w) && this.ammo(b, w) < WS[w].got * .7 ? 16 : 5; if (!this.useful(b, it.k)) v = 0; } else if (it.k !== 'gaff' && this.useful(b, it.k)) v = b.have.has(it.k) ? it.k === 'magpie' || this.ammo(b, it.k) < WS[it.k].got ? 12 : 4 : 14 + GTIER[it.k] * 3; if (carry) v *= .35; else if (this.game === 'ctf' && ['chase', 'return', 'grab', 'guard', 'escort'].includes(b.duty)) v *= .4; else if (this.game === 'tdm' && b.boss && b.heed && b.boss.p.distanceTo(b.p) > 10) v *= b.hp < 50 ? .6 : .2; if (!v || d > v) continue; if (d < bd) { bd = d; best = it; } } return best;
   },
   roles() { // one in four guards, one in four stays with the carrier, the rest attack
     for (const t of 'AB') { const l = this.bots.filter(b => b.team === t); l.forEach((b, i) => { b.duty = b.told = ''; b.boss = null; b.lead = 0; b.role = this.game === 'asl' ? (i % 2 ? 'defend' : 'attack') : i % 4 === 1 ? 'defend' : i % 4 === 3 ? 'escort' : 'attack'; }); } this.crews = null; this.ct = 0;

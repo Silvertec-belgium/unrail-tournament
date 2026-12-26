@@ -2,6 +2,20 @@
 
 What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/). The newest version is at the top. What comes next stands in the [roadmap](ROADMAP.md).
 
+## 0.52 (26 December 2026)
+
+The arena Long Stare is built again, and its portals work.
+
+![The red tower of Long Stare, with the eye over the door](docs/long-stare-tower.jpg)
+
+**Changed**
+- Long Stare now plays much more like Facing Worlds, with stone, shapes and details of its own. Two paths cross on the hill in the middle, with a hole on each side of it.
+- In the towers the flag stands behind a wall, so nobody can see it from outside. Three portals go up: to the first floor with the Tocsin, to the second floor with a Tithe Rail, and to the roof with a Tithe Rail and armour. The way down is off the edge.
+- Bots use the portals too, and some guards watch the paths from the second floor and the roof.
+
+**Fixed**
+- All portals in Long Stare, on every floor, brought you to the ground next to the flag. Now each one goes to its own floor.
+
 ## 0.51 (26 December 2026)
 
 Better graphics settings in Firefox.
