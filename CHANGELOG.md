@@ -2,6 +2,16 @@
 
 What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/). The newest version is at the top. What comes next stands in the [roadmap](ROADMAP.md).
 
+## 0.53 (26 December 2026)
+
+No more glow around the players, and Escape no longer throws you out of full screen.
+
+![Four fighters in the arena Sunless King, before with a red or blue edge of light, and now without](docs/fighters-without-glow.jpg)
+
+**Changed**
+- The red or blue glow around the edges of every fighter is gone. You recognise a team by the colour on the armour and the clothes.
+- In full screen, one press on Escape opens the menu and you stay in full screen. Hold Escape to leave full screen, or use the button in Options, Graphics. This works in Chrome, Edge, Firefox from version 151 and Safari from version 26.4. In older browsers Escape still leaves full screen.
+
 ## 0.52 (26 December 2026)
 
 The arena Long Stare is built again, and its portals work.
