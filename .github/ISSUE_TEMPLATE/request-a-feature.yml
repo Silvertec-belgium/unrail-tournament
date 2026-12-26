@@ -1,0 +1,45 @@
+name: Share an idea
+description: Ask for a new feature, a new arena, or tell us what could look or play better. You can add pictures.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping to make UNR[AI]L TOURNAMENT better!
+        Everything you post here is public, so leave out private things such as your address.
+  - type: textarea
+    id: wish
+    attributes:
+      label: What would you like?
+      description: A new feature, an arena, a weapon, or something that could be easier. One idea per form works best.
+      placeholder: "For example: a Deathmatch arena in an old subway workshop"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is it about?
+      multiple: true
+      options:
+        - Arenas
+        - Modes and rules
+        - Weapons
+        - Fighters
+        - Bots
+        - Playing online
+        - Watching a match
+        - Graphics and speed
+        - Sound, music and announcers
+        - Menus, keys and mouse
+        - Something else
+    validations:
+      required: true
+  - type: upload
+    id: photos
+    attributes:
+      label: Pictures
+      description: Drag them here, or click to choose them. Only use pictures that you made yourself or may share.
+    validations:
+      required: false
+      accept: ".png,.jpg,.jpeg,.gif,.webp,.mp4,.mov"

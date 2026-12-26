@@ -1,14 +1,63 @@
 # UNR[AI]L TOURNAMENT
 
-A free arena shooter that runs in your browser. Deathmatch, Team deathmatch, Capture the flag and Assault, with normal weapons or instagib, against bots or online with friends. This is version 0.50.
+A free arena shooter that runs in your browser. Play against bots or online with friends, in 51 arenas and four modes, with normal weapons or instagib. This is version 0.50.
 
-**Adults only.** The game shows graphic blood and dismemberment.
+### [▶ Play UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/)
+
+[User guide](USER-GUIDE.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Report a problem or share an idea](#report-a-problem-or-share-an-idea)
+
+> **Adults only.** The game shows graphic blood and dismemberment.
+
+[![The start screen of UNR\[AI\]L TOURNAMENT, with the modes, the arena and the fighters](docs/start.jpg)](https://silvertec-belgium.github.io/unrail-tournament/)
+
+## Gallery
+
+**Four modes, with or without instagib**
+
+| Capture the flag | Team deathmatch |
+|---|---|
+| ![Capture the flag with instagib in the arena Saltwreck](docs/match-capture-the-flag.jpg) | ![Team deathmatch in the rain in the arena Lantern Row](docs/match-team-deathmatch.jpg) |
+| **Assault** | **Instagib** |
+| ![Assault in the snow at the castle Wolfgate](docs/match-assault.jpg) | ![Orange instagib shots in the arena Stormcrown](docs/match-instagib.jpg) |
+
+**51 arenas, each built for its own mode**
+
+| Ropeway | Sunless King |
+|---|---|
+| ![A gorge with a river, a wooden bridge and a cable car](docs/arena-ropeway.jpg) | ![A temple in the desert at dusk](docs/arena-sunless-king.jpg) |
+| **Lanternfish** | **Wolfgate** |
+| ![A glass house at the bottom of the sea](docs/arena-lanternfish.jpg) | ![A castle in the snow at night](docs/arena-wolfgate.jpg) |
+| **Stormcrown** | **Last Curtain** |
+| ![A castle that floats above a thunderstorm](docs/arena-stormcrown.jpg) | ![A theatre with red seats and a stage](docs/arena-last-curtain.jpg) |
+
+The user guide shows [all 51 arenas](USER-GUIDE.md#12-all-51-arenas).
+
+**Choose the time of day and the weather**
+
+![The arena Gristmoor at dawn, by day, in the snow and in a thunderstorm at night](docs/time-and-weather.jpg)
+
+**Choose a fighter, look at the weapons, or watch a match**
+
+| Fighters | Weapons |
+|---|---|
+| ![The fighter Hallow in the Fighters tab](docs/fighters.jpg) | ![The Magpie on a table in the Weapons tab](docs/weapons.jpg) |
+| **Watch a match** | **Host a match for your friends** |
+| ![Following a fighter through the rain in the arena Lantern Row](docs/spectator.jpg) | ![The page to host a match, with the arena, mode and rules](docs/host.jpg) |
+
+## What is in it
+
+- 51 arenas: 16 for Capture the flag, 11 for Team deathmatch, 12 for Deathmatch and 12 for Assault
+- 10 fighters and 13 weapons
+- Bots at five levels, from Noob to Godlike, who play as a team
+- Matches with up to 16 players
+- Online matches by invite code, straight from computer to computer, without a server
+- Spectator mode with four views
+- Dawn, day, dusk and night, with sun, clouds, rain, thunderstorms, snow or fog
+- A test that finds the best graphics settings for your computer
 
 ## Play in your browser
 
-**[Play UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/)**
-
-The first visit downloads about 40 MB. After that, each arena is downloaded when you pick it, usually a few MB.
+**[Open the game](https://silvertec-belgium.github.io/unrail-tournament/)**. The first visit downloads about 40 MB. After that, each arena is downloaded when you pick it, usually a few MB.
 
 ## Play on your own computer
 
@@ -20,21 +69,59 @@ Keep the folder together: `index.html` needs the files next to it. You don't hav
 
 ## What you need
 
-- A recent version of Chrome, Edge or Firefox
+- A recent version of Chrome, Edge or Firefox. Safari, phones and tablets have not been tested.
 - A keyboard and a mouse
 - A computer with a graphics card. The game measures your computer at the first start and picks the settings for it.
 
-## What is in it
+## User guide
 
-- 51 arenas, each built for its own mode
-- 10 fighters and 13 weapons
-- Bots at several levels
-- Online matches by invite code, straight from computer to computer, without a server
+This is the short version. The **[full user guide](USER-GUIDE.md)** explains everything with pictures.
+
+| Key | What it does |
+|---|---|
+| **W A S D** or the arrow keys | Run |
+| **Mouse** | Look around and aim |
+| **Left** and **right mouse button** | Main fire and second fire |
+| **Space** | Jump |
+| **Tap a direction twice** | Dodge |
+| **Mouse wheel**, or **1** to **9**, **0**, **-** and **=** | Choose a weapon |
+| **Tab** | Scoreboard |
+| **Esc** | Menu |
+
+You can change all keys, and choose between QWERTY, AZERTY and QWERTZ.
+
+| Mode | How to win |
+|---|---|
+| **Capture the flag** | Bring the enemy flag home while your own flag is on its stand. The first team with 3 flags wins |
+| **Team deathmatch** | Red against blue. The first team with 50 kills wins |
+| **Deathmatch** | Everyone alone. The first player with 30 kills wins |
+| **Assault** | Take three objectives against the clock. Then the sides change |
+
+**Instagib** works in every mode: everybody has the same rifle, and one hit is always deadly.
+
+**Play with friends:** click **Host a match**, send every friend their own invite code, and paste the code that they send back. The user guide explains it [step by step](USER-GUIDE.md#9-play-with-friends).
+
+## Report a problem or share an idea
+
+Everything helps to make the game better, small things too.
+
+| | |
+|---|---|
+| **[Report a problem](https://github.com/Silvertec-belgium/unrail-tournament/issues/new?template=report-a-problem.yml)** | Something doesn't work, looks wrong, or is not fair |
+| **[Share an idea](https://github.com/Silvertec-belgium/unrail-tournament/issues/new?template=request-a-feature.yml)** | A new feature, a new arena, or something that could look or play better |
+
+You need a free GitHub account, and what you post is public. The [roadmap](ROADMAP.md) shows what is planned. You can also [see what others asked](https://github.com/Silvertec-belgium/unrail-tournament/issues?q=is%3Aissue).
+
+## Privacy
+
+The game has no accounts, no cookies and no trackers. Your settings stay in your own browser. When you play online, the computers connect directly, so the other players can find out your internet address (IP address). To make that connection, the game asks a public server of Cloudflare for your address. That happens only when you host or join a match.
 
 ## Credits and licences
 
 The recordings, instruments, voices and other work by others are listed in [CREDITS.txt](CREDITS.txt), with their licences. Some of them require that you keep this list with the game. The licences of the fonts and program libraries are in [licences](licences).
 
 The game itself has no open licence: you can play it, but please ask before you reuse its code or artwork.
+
+The game is provided "as is", without any warranty.
 
 UNR[AI]L TOURNAMENT is an independent game. It is not connected to, or endorsed by, Epic Games. Unreal and Unreal Tournament are trademarks of Epic Games.
