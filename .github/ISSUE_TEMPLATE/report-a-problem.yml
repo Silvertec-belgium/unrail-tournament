@@ -41,8 +41,8 @@ body:
     id: version
     attributes:
       label: Version of the game
-      description: You find it in the changelog. Also tell us if you play online or from the ZIP.
-      placeholder: "For example: 1.0, from the ZIP"
+      description: You find it at the top right of the menu. Also tell us if you play online or from the ZIP.
+      placeholder: "For example: 1.0.1, from the ZIP"
   - type: input
     id: device
     attributes:
