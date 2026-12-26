@@ -1,0 +1,75 @@
+MUSIC AND ANNOUNCER
+All music was composed for UNR[AI]L TOURNAMENT. It is played on recorded instruments: Versilian Studios, VSCO 2 Community Edition (CC0), with an upright piano recorded by Simon Dalzell of Ivy Audio, and Virtuosity Drums (CC0), played by Austin McMahon and recorded at Virtuosity Musical Instruments in Boston. The electric guitars and basses are the Black And Green Guitars and the Black And Blue Basses (CC0) by Karoryfer Samples; recorded by Brian Wood and Drogomir Smolken. The synthesisers and drum machines were calculated for this game.
+Killtithe, the announcer, speaks with a voice of the Kokoro speech model (Apache 2.0).
+Killedtesthe, the announcer, is a real person: spoken and recorded by Antti Saari, edited by TripleSnail for the game Arkhados, and published as "Announcer kill sounds" (opengameart.org/content/announcer-kill-sounds) under Creative Commons Attribution 3.0 (creativecommons.org/licenses/by/3.0). For this game the lines were made drier, clearer and more even in loudness, and shortened. He did not record "Head shot" and the two lines about the lead: those are spoken by the Kokoro speech model.
+
+SOUND EFFECTS
+The fanfare for a captured flag is played on the brass and drums of VSCO 2 Community Edition (CC0). The other signals for flags, objectives and the lead were made for this game from plain waves.
+The rain, the wind and the thunder of the chosen weather were made for this game from noise.
+Every effect was mixed for UNR[AI]L TOURNAMENT from the recordings below. They were cut, layered, filtered and changed in pitch.
+
+Creative Commons Attribution (creativecommons.org/licenses/by/4.0 and creativecommons.org/licenses/by/3.0)
+AderuMoro. https://freesound.org/people/AderuMoro/sounds/213295/. CC BY 4.0
+battlestar10. https://soundbible.com/1666-M1-Garand-Gunfire.html. CC BY 3.0
+bmlake. https://freesound.org/people/bmlake/sounds/251617/. CC BY 3.0
+CGEffex. https://freesound.org/people/CGEffex/sounds/100772/. CC BY 4.0
+creativeheroes. http://freesound.org/people/creativeheroes/sounds/84353/. CC BY 4.0
+DoctorBoomstick. own recordings, from the Fris0uman CC sound pack. CC BY 4.0
+GoodSoundForYou. https://soundbible.com/2120-9mm-Gunshot.html#. CC BY 3.0
+MATRIXXX_. https://freesound.org/people/MATRIXXX_/sounds/473846/. CC BY 4.0
+Mike Koenig. https://soundbible.com/1998-Gun-Fire.html. CC BY 3.0
+OnlyTheGhosts. https://www.freesound.org/people/OnlyTheGhosts/sounds/251431/. CC BY 4.0
+Simon_Lacelle. http://freesound.org/people/Simon_Lacelle/sounds/67352/. CC BY 4.0
+Snapper4298. http://freesound.org/people/Snapper4298/sounds/178186/. CC BY 4.0
+thanvannispen. http://freesound.org/people/thanvannispen/sounds/9432/. CC BY 4.0
+thanvannispen. https://www.freesound.org/people/thanvannispen/sounds/9429/. CC BY 4.0
+tim.kahn. https://freesound.org/people/tim.kahn/sounds/631835/. CC BY 4.0
+toxicwafflezz. http://www.freesound.org/people/toxicwafflezz/sounds/150839/. CC BY 3.0
+WEL. https://soundbible.com/1575-High-Definition-Machine-Gun.html. CC BY 3.0
+
+Given to everyone (CC0)
+adharca. https://freesound.org/people/adharca/sounds/278173/. CC0
+ani_music. https://www.freesound.org/people/ani_music/sounds/167916/. CC0
+davidou. https://www.freesound.org/people/davidou/sounds/88495/. CC0
+franzzle. http://freesound.org/people/franzzle/sounds/184843/. CC0
+Hanbaal. https://freesound.org/people/Hanbaal/sounds/178872/. CC0
+j1987. https://freesound.org/people/j1987/sounds/140727/. CC0 1.0
+JohnsonBrandEditing. http://freesound.org/people/JohnsonBrandEditing/sounds/173944/. CC0
+Julien Matthey. https://www.freesound.org/people/Julien%20Matthey/sounds/268344/. CC0
+Legnalegna55. https://freesound.org/people/Legnalegna55/sounds/547344/. CC0 1.0
+LeMudCrab. https://freesound.org/people/LeMudCrab/sounds/163458/. CC0
+magnuswaker. https://freesound.org/people/magnuswaker/sounds/522091/. CC0
+magnuswaker. https://freesound.org/people/magnuswaker/sounds/530117/. CC0
+magnuswaker. https://freesound.org/people/magnuswaker/sounds/528263/. CC0
+micahlg. https://freesound.org/people/micahlg/sounds/413184/. CC0 1.0
+micahlg. https://freesound.org/people/micahlg/sounds/413183/. CC0 1.0
+micahlg. https://freesound.org/people/micahlg/sounds/413181/. CC0 1.0
+micahlg. https://freesound.org/people/micahlg/sounds/413185/. CC0 1.0
+morganpurkis. https://freesound.org/people/morganpurkis/sounds/391847/. CC0
+Mortifreshman. http://freesound.org/people/Mortifreshman/sounds/246518/. CC0
+MrPokephile. https://freesound.org/people/MrPokephile/sounds/155973/. CC0 1.0
+Paul368. https://www.freesound.org/people/Paul368/sounds/200966/. CC0
+PaulMorek. https://freesound.org/people/PaulMorek/sounds/196725/. CC0
+RazzDaSpazz. http://freesound.org/people/RazzDaSpazz/sounds/155174/. CC0
+Reitanna. https://freesound.org/people/Reitanna/sounds/344004/. CC0 1.0
+Rolly-SFX. https://freesound.org/people/Rolly-SFX/sounds/528708/. CC0 1.0
+shastrocks. https://www.freesound.org/people/shastrocks/sounds/182119/. CC0
+tcrocker68. https://www.freesound.org/people/tcrocker68/sounds/235592/. CC0
+tcrocker68. https://www.freesound.org/people/tcrocker68/sounds/235595/. CC0
+thecluegeek. https://www.freesound.org/people/thecluegeek/sounds/141364/. CC0
+unfa. https://freesound.org/people/unfa/sounds/352143/. CC0 1.0
+vabadus. http://freesound.org/people/vabadus/sounds/151067/. CC0
+wadaltmon. https://www.freesound.org/people/wadaltmon/sounds/263513/. CC0
+CaptSubtle, Melon
+Kenney (kenney.nl), Impact Sounds
+Metal interactions
+NazdyNate, Electromagnetic Sounds
+Organic Wooshes
+rubberduck, 100 CC0 SFX 2
+rubberduck, 100 CC0 metal and wood SFX
+rubberduck, 25 CC0 bang SFX
+rubberduck, 25 CC0 mud SFX
+rubberduck, 40 CC0 water, splash and slime SFX
+rubberduck, 75 CC0 breaking, falling and hit SFX
+
+Several of these reached us through the C-Dogs SDL sounds, the Fris0uman CDDA sound packs and the CC0 Public Domain Sounds collection by lavenderdotpet.

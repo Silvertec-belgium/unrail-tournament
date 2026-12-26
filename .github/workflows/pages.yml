@@ -1,0 +1,72 @@
+# Puts the game online after every change on main, and then plays it: the online version and the ZIP download, in Chrome, Edge and Firefox
+name: Browser version
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', '.github/ISSUE_TEMPLATE/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - name: Collect the game
+        run: mkdir _site && cp -r index.html js data licences CREDITS.txt _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
+  check:
+    needs: deploy
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, edge, firefox]
+        from: [online, zip]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github
+      - name: Get the game
+        id: game
+        run: |
+          if [ "${{ matrix.from }}" = zip ]; then
+            curl -sSfL -o /tmp/game.zip "https://github.com/${{ github.repository }}/archive/${{ github.sha }}.zip"
+            ls -l /tmp/game.zip && mkdir /tmp/game && unzip -q /tmp/game.zip -d /tmp/game
+            echo "url=file://$(ls -d /tmp/game/*)/index.html" >> "$GITHUB_OUTPUT"
+          else
+            U="${{ needs.deploy.outputs.page_url }}"
+            for f in index.html js/ui.js data/pk/m_moss.glb.js data/tex/bark_c.jpg.js; do curl -sSf --compressed -o /dev/null -w "$f %{http_code} %{size_download} bytes sent\n" "$U$f"; done
+            echo "url=$U" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Play it
+        env:
+          WINDOW: '1'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          npm install --no-save --silent puppeteer-core@26
+          case ${{ matrix.browser }} in chrome) X=google-chrome;; edge) X=microsoft-edge;; firefox) X=firefox;; esac
+          xvfb-run -a node .github/check.js ${{ matrix.browser }} "$(which $X)" "${{ steps.game.outputs.url }}" picture.png
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.browser }}-${{ matrix.from }}
+          path: picture.png
+          if-no-files-found: ignore
+          retention-days: 7
