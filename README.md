@@ -1,6 +1,6 @@
 # UNR[AI]L TOURNAMENT
 
-A free arena shooter that runs in your browser. Play against bots or online with friends, in 51 arenas and four modes, with normal weapons or instagib. This is version 0.54.
+A free arena shooter that runs in your browser. Play against bots or online with friends, in 51 arenas and four modes, with normal weapons or instagib. This is version 1.0.
 
 ### [▶ Play UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/)
 
@@ -61,11 +61,11 @@ The user guide shows [all 51 arenas](USER-GUIDE.md#12-all-51-arenas).
 
 ## Play on your own computer
 
-1. **[Download the game as a ZIP](https://github.com/Silvertec-belgium/unrail-tournament/archive/refs/heads/main.zip)** (about 230 MB).
+1. **[Download the game as a ZIP](https://github.com/Silvertec-belgium/unrail-tournament/archive/refs/heads/main.zip)** (about 230 MB). This is always the newest version, the same as in the browser.
 2. Unzip the whole file.
 3. Open the folder and double-click `index.html`.
 
-Keep the folder together: `index.html` needs the files next to it. You don't have to install anything, and the game works without an internet connection.
+Keep the folder together: `index.html` needs the files next to it. You don't have to install anything, and the game works without an internet connection. Every big version, such as 1.0, also has its own page with a download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases).
 
 ## What you need
 
