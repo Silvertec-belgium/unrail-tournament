@@ -58,7 +58,7 @@ The tabs at the top take you to the fighters, the weapons, the arenas and the op
 | **1** to **9**, **0**, **-** and **=** | Choose a [weapon](#5-weapons) |
 | **Q** | The Gaff |
 | **Tab** | Scoreboard |
-| **Esc** | Menu. Alone, the match pauses. Online, it goes on |
+| **Esc** | Menu. Alone, the match pauses. Online, it goes on. In [full screen](#full-screen), hold it to leave full screen |
 
 You can change every key in the [options](#keys), and choose between QWERTY, AZERTY and QWERTZ.
 
@@ -271,6 +271,12 @@ To see which card Firefox uses, type `about:support` in the address bar and look
 
 ![The choice between the basic test and the full test](docs/performance-test.jpg)
 
+### Full screen
+
+Click **Full screen** in **Options**, **Graphics**. One press on **Esc** then opens the menu, and you stay in full screen. To leave full screen, hold **Esc** for about two seconds, or click **Leave full screen** in the same place.
+
+This needs a recent browser: Chrome, Edge, Firefox from version 151 or Safari from version 26.4. In an older one, **Esc** opens the menu and also leaves full screen.
+
 ### HUD
 
 The HUD is what you see on the screen during a match, such as your health, your ammo and the score. Show everything, only the basics or only the crosshair, or choose every part yourself. You can also change the size and the crosshair.
@@ -382,6 +388,7 @@ All Assault arenas are for up to 16 players.
 |---|---|
 | The game is very slow | Open **Options**, **Graphics**. If it says "No graphics card is in use", turn on graphics acceleration in the settings of your browser, under System, and restart the browser. Otherwise run **Best for my computer** |
 | The game says that it needs 3D graphics (WebGL) | Your browser has turned it off or cannot run it. Update your browser, or try Chrome, Edge or Firefox |
+| Esc leaves full screen | Your browser is too old for this. Update it. See [Full screen](#full-screen) |
 | There is no sound | Click once in the game. Browsers only allow sound after a click. Then look at the volume under **Sound and more** |
 | Double-clicking `index.html` doesn't start the game | Unzip the whole ZIP first, and keep all files in the same folder |
 | Your friend can't join | Check that you both have the same version, and make a new invite. One invite works for one player. See also the tips under [Play with friends](#9-play-with-friends) |

@@ -1,10 +1,11 @@
 // Fighters, severed parts, blood and beams.
 const FIGHT = ['hallow', 'vane', 'kosk', 'null', 'sable', 'brannoch', 'ixia', 'teodor', 'kate', 'osei'], bank = {}, guns = {};
-function rim(m, c, k) { const f = m.onBeforeCompile; m.onBeforeCompile = s => { f(s); s.uniforms.rc = { value: new T.Color(c) }; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 rc;').replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance+=rc*pow(1.-abs(dot(normalize(vViewPosition),normalize(vNormal))),3.5)*${k.toFixed(3)}+diffuseColor.rgb*${(k * .4).toFixed(3)};`); }; m.customProgramCacheKey = () => 'rim' + k; return m; }
+// Fighters stand a little lighter than the arena around them, in their own colours, so that nobody disappears in a dark corner. No light round their edges
+function lift(m, k) { const f = m.onBeforeCompile; m.onBeforeCompile = s => { f(s); s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*${k.toFixed(3)};`); }; m.customProgramCacheKey = () => 'lift' + k; return m; }
 async function loadFighter(id, lo) { const k = id + (lo ? '_lo' : ''); return bank[k] ||= glb(`pk/${k}.glb`, g => simpler(g, k)); }
-let RIMK = .5;
+const LIFT = .2, LIFT_NEAR = .02; // in a match, and on the Fighters page
 async function loadGun(id) { return guns[id] ||= glb(`pk/w_${id}.glb`, g => simpler(g, 'w_' + id)); }
-const matBank = {}; function mats(id, team, r = 0) { return matBank[id + team + r] ||= (() => { const m = fmats(id, team); if (r) for (const k in m) if (!/glow|hot|eye|lens/.test(k)) rim(m[k], TEAM[team], r); return m; })(); }
+const matBank = {}; function mats(id, team, r = 0) { return matBank[id + team + r] ||= (() => { const m = fmats(id, team); if (r) for (const k in m) if (!/glow|hot|eye|lens/.test(k)) lift(m[k], r); return m; })(); }
 function dress(root, m) { root.traverse(o => { if (o.isMesh) { const n = o.userData.mn ||= o.material.name; o.material = m[n] || o.material; o.frustumCulled = false; o.castShadow = true; } }); }
 // Turns the bone's own axes back into the model's: barrel forward, sights up
 function grip(o) { let q = new T.Quaternion(); o.traverse(m => { if (m.isSkinnedMesh) { const i = m.skeleton.bones.findIndex(b => b.name === 'weapon'); if (i >= 0) m.skeleton.boneInverses[i].decompose(V(), q, V()); } }); return q; }
@@ -12,12 +13,12 @@ const DIE = ['dief', 'dieb', 'dies'], clipBank = {};
 function clipsOf(k, l) { return clipBank[k] ||= l.filter(c => !['fp', 'aim', 'reload'].includes(c.name)); }
 class Actor {
   constructor(id, team, lo = 1, weapon = 'verdict') {
-    const g = bank[id + (lo ? '_lo' : '')].v; this.id = id; this.team = team; this.o = T.cloneSkinned(g.scene); share(this.o); this.lo = lo; this.m = mats(id, team, lo ? RIMK : .05); dress(this.o, this.m); this.mx = new T.AnimationMixer(this.o); this.a = {}; for (const c of clipsOf(id + (lo ? '_lo' : ''), g.animations)) { const a = this.a[c.name] = this.mx.clipAction(c); a.play(); a.weight = 0; if (c.name !== 'idle') a.timeScale = 0; } this.a.idle.weight = 1; this.w = { idle: 1, run: 0, runb: 0, runl: 0, runr: 0, air: 0, land: 0 }; this.ph = Math.random(); this.lt = 9; this.dt = 0;
+    const g = bank[id + (lo ? '_lo' : '')].v; this.id = id; this.team = team; this.o = T.cloneSkinned(g.scene); share(this.o); this.lo = lo; this.m = mats(id, team, lo ? LIFT : LIFT_NEAR); dress(this.o, this.m); this.mx = new T.AnimationMixer(this.o); this.a = {}; for (const c of clipsOf(id + (lo ? '_lo' : ''), g.animations)) { const a = this.a[c.name] = this.mx.clipAction(c); a.play(); a.weight = 0; if (c.name !== 'idle') a.timeScale = 0; } this.a.idle.weight = 1; this.w = { idle: 1, run: 0, runb: 0, runl: 0, runr: 0, air: 0, land: 0 }; this.ph = Math.random(); this.lt = 9; this.dt = 0;
     if (lo) { this.o.updateMatrixWorld(true); this.o.traverse(m => { if (m.isSkinnedMesh) { m.boundingSphere = new T.Sphere(V(0, .9, 0), 2.6).applyMatrix4(this.o.matrixWorld).applyMatrix4(new T.Matrix4().copy(m.matrixWorld).invert()); m.frustumCulled = true; } }); lighten(this.o, g); } // skipped outside the picture; large enough for a fall
     this.bone = this.o.getObjectByName('weapon'); this.gun = null; if (weapon) this.arm(weapon);
   }
   arm(id) { if (this.gun) this.bone.remove(this.gun); this.gun = guns[id].v.scene.clone(); this.gid = id; dress(this.gun, gunMats(id, this.team)); this.gun.traverse(m => { m.frustumCulled = true; }); if (this.lo) lighten(this.gun, guns[id].v); this.gun.quaternion.copy(grip(this.o)); this.bone.add(this.gun); }
-  tint(team) { if (team === this.team) return; this.team = team; this.m = mats(this.id, team, this.lo ? RIMK : .05); this.o.traverse(o => { if (o.isMesh && !this.within(o)) o.material = this.m[o.userData.mn] || o.material; }); if (this.gid) this.arm(this.gid); }
+  tint(team) { if (team === this.team) return; this.team = team; this.m = mats(this.id, team, this.lo ? LIFT : LIFT_NEAR); this.o.traverse(o => { if (o.isMesh && !this.within(o)) o.material = this.m[o.userData.mn] || o.material; }); if (this.gid) this.arm(this.gid); }
   within(o) { for (let q = o; q; q = q.parent) if (q === this.gun) return true; return false; }
   // still pictures on the Fighters page
   pose(k, dt) { this.move(dt, { air: k === 'air', f: k === 'run' ? 8 : 0, s: 0 }); }
