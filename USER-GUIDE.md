@@ -68,7 +68,7 @@ On the right side of the start screen you set up the match:
 
 - **Mode:** Capture the flag, Team deathmatch, Deathmatch or Assault. Every arena belongs to one mode.
 - **Instagib:** on or off, in every mode.
-- **Arena:** click it to open the arena window. Search for a name or a word such as "snow", or show one map pack.
+- **Arena:** click it to open the arena window. The arenas stand in alphabetical order. Search for a name or a word such as "snow", or show one map pack.
 - **Time of day and weather:** see below.
 - **Bots:** how good they are, from Noob to Godlike.
 - **Rules:** the score that wins, the time limit (5 to 30 minutes), friendly fire, and whether a carried flag lights up what is around it.
