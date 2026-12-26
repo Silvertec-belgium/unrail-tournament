@@ -2,6 +2,19 @@
 
 What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/). The newest version is at the top. What comes next stands in the [roadmap](ROADMAP.md).
 
+## 0.51 (26 December 2026)
+
+Better graphics settings in Firefox.
+
+![The graphics options in Firefox: "NVIDIA graphics card. Firefox hides the exact model to protect your privacy. The game measures the speed instead."](docs/options-graphics-firefox.jpg)
+
+**Changed**
+- In Firefox, Options, Graphics no longer names a card that you don't have, such as a GTX 980 for an RTX 4090. It says that Firefox hides the exact model.
+
+**Fixed**
+- In Firefox, strong graphics cards could start on High or Medium although Ultra was fast enough. The first start and the basic test of "Best for my computer" now try the better settings too, and keep the best one that is fast enough. If you already have settings, run the test once.
+- "Best for my computer" measures the speed of your screen better. It showed 160 FPS for a 165 Hz screen, and in Firefox 190 for a 180 Hz screen.
+
 ## 0.50 (26 December 2026)
 
 The first version on GitHub, to play in the browser or to download. The bots play Deathmatch smarter.

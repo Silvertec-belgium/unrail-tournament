@@ -52,7 +52,7 @@ const GR = [
   ['lim', 'Limit', [0, 30, 60, 90, 120, 144, 240], v => v ? v + ' FPS' : 'None', 'The most frames per second. A limit keeps a laptop cooler and quieter. The browser never goes above what your screen can show.', 'nothing'],
   ['fps', 'Show frames per second (FPS)', [0, 1], OO, 'Shows the FPS in the corner during the match, and the lowest FPS of the last five seconds. A low second number means that the game stutters.', 'nothing']];
 const gword = (r, v) => typeof r[3] === 'function' ? r[3](v) : r[3][r[2].indexOf(v)];
-// Which card is this? Browsers give its name. Firefox names a similar card instead of the exact one, and Safari only says Apple
+// Which card is this? Browsers give its name. Firefox hides the exact one: every NVIDIA card since 2014 is a "GTX 980, or similar" there, also an RTX 4090. So that name is never shown. Safari only says Apple
 function cardOf(gl) {
   let s = ''; try { const e = gl.getExtension('WEBGL_debug_renderer_info'); s = String(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || ''); } catch { } return readCard(s);
 }
@@ -66,7 +66,7 @@ function readCard(s) {
   else if (maker === 'Apple') t = /m\d+ (pro|max|ultra)/i.test(n) ? 3 : /m[3-9]/i.test(n) ? 2 : /m[12]/i.test(n) ? 2 : 1; else if (maker) t = 1;
   return { name: soft ? 'none' : n && n.length > 2 ? n : '', maker, like, soft, chip, tier: t, raw: s };
 }
-const WINDOWS = /windows/i.test(navigator.userAgent), cardText = c => c.soft ? ['No graphics card is in use', 'The browser draws the game with the normal processor now, and that is very slow. Turn on graphics acceleration in the browser\'s own settings, under System, and restart the browser.'] : [c.name ? c.name + (c.like ? ' or a similar card' : '') : 'Your browser does not give the name', c.chip ? 'This is the small graphics chip inside the processor. ' + (WINDOWS ? 'Does your computer also have an NVIDIA or AMD card? Then the browser is not using it. In Windows, open Settings, System, Display, Graphics. Add your browser there, choose High performance and restart the browser.' : 'If your computer also has a separate graphics card, tell your system to use that one for the browser.') : ''];
+const WINDOWS = /windows/i.test(navigator.userAgent), cardText = c => c.soft ? ['No graphics card is in use', 'The browser draws the game with the normal processor now, and that is very slow. Turn on graphics acceleration in the browser\'s own settings, under System, and restart the browser.'] : [c.like && c.maker ? c.maker + (c.maker === 'NVIDIA' ? ' graphics card' : ' graphics') : c.name && !c.like ? c.name : 'Your browser does not give the name', (c.like ? 'Firefox hides the exact model to protect your privacy. The game measures the speed instead. ' : '') + (c.chip ? 'This is the small graphics chip inside the processor. ' + (WINDOWS ? 'Does your computer also have an NVIDIA or AMD card? Then the browser is not using it. In Windows, open Settings, System, Display, Graphics. Add your browser there, choose High performance and restart the browser.' : 'If your computer also has a separate graphics card, tell your system to use that one for the browser.') : '')];
 
 // Smooth surfaces write how much they mirror into the spare fourth channel of the picture: 1 is dull, lower mirrors more. Smoke and glow drawn over them push it back to 1
 T.ShaderChunk.opaque_fragment += `

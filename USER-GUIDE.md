@@ -261,7 +261,13 @@ Choose **Low**, **Medium**, **High** or **Ultra**, or set everything yourself. W
 | **Basic test** | A few seconds | The closest ready-made quality |
 | **Full test** | 4 to 5 minutes | The best settings for 60 FPS and for the full speed of your screen, side by side |
 
-The settings are kept for each screen, so a laptop with a second screen can have two.
+The settings are kept for each screen, so a laptop with a second screen can have two. Each browser also keeps its own settings.
+
+**Using Firefox?** Firefox hides the exact model of your graphics card to protect your privacy, so the game shows only the make. That is normal, and your card is still used. The tests measure the real speed, so they work the same.
+
+![The graphics options in Firefox, with the make of the card and the explanation](docs/options-graphics-firefox.jpg)
+
+To see which card Firefox uses, type `about:support` in the address bar and look for **GPU #1** under **Graphics**.
 
 ![The choice between the basic test and the full test](docs/performance-test.jpg)
 
