@@ -112,9 +112,29 @@ Everyone alone. Every kill is 1 point, and killing yourself costs 1. The first p
 
 One team attacks and has to take three objectives, one after the other. The other team defends. Each attack takes 5 minutes at most. Then the sides change. The team that took the most objectives wins, and with a tie the faster one.
 
-When you choose an Assault arena, the menu shows you the objectives before you start.
+When you choose an Assault arena, the menu shows you the objectives before you start. A red fighter does each one, and below the buttons you read what the attackers and the defenders have to do. Click an objective to jump to it.
 
-![The menu flies past the objectives of Wolfgate, here the chains of the gate](docs/assault-menu.jpg)
+![The menu shows the second objective of Heartlode: a red fighter sets the charge at the crystal. Below it: "Carry the charge to the crystal, stand 5 seconds" and "Shoot the carrier, or step into the ring too"](docs/assault-menu.jpg)
+
+There are four kinds of objectives:
+
+| What you see | Attack | Defend |
+|---|---|---|
+| **A gold ring** | Stand in it until the time is full. | Step into the ring too, or shoot them. |
+| **Switches, winches, valves or levers** | Stand next to each one for a few seconds, in any order. | Shoot them away from it. |
+| **A lock, chain, door or coffin** | Shoot it until it breaks. | Shoot them before they can aim. |
+| **A charge, a keg or powder** | Run through it to pick it up, carry it to the target and stand in the ring there for 5 seconds. Then get away, because it explodes 4 seconds later. | Shoot the carrier, or step into the ring too. |
+
+**More about the charge**
+
+![A dropped charge in Heartlode, in a gold ring in front of the crystal](docs/assault-charge.jpg)
+
+- You walk slower while you carry it.
+- If the carrier is shot, the charge stays on that exact spot, in a gold ring. Any attacker can pick it up there. Defenders can't take it away.
+- If it falls out of the arena, or lands where nobody can walk to, it goes back to where it lay before.
+- While a defender stands in the ring at the target, the attackers can't set it. When the defender is gone, they go on where they were.
+- If the carrier leaves the ring, setting it starts again from zero.
+- At the wall of Lagoon Fort, 2.5 seconds in the ring are enough.
 
 ### Instagib
 
