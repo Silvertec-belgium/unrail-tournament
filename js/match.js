@@ -14,7 +14,7 @@ const GOAL = { ctf: 3, tdm: 50, dm: 30, asl: 1 }, LAW = { min: 10, ff: false, gl
 const POINT = { kill: 1, carrier: 4, ret: 1, cap: 7, self: -1 }, FLAGLIT = { power: 70, far: 17, fall: 1.05, A: 0xff0c06, B: 0x0c48ff }, NOBODY = { id: '', n: 'Somebody', team: 'C', k: 0, sc: 0, none: 1 }, POWDER = { ...NOBODY, id: 'powder', n: 'The blast' };
 const BACK = { hp: 20, a50: 30, a100: 60, tocsin: 100, box: 20 };
 const SIGHT = 60; // how far away an opponent has to be before a starting place in plain view of them is good enough
-const QUICK = 4, FAST = [, , ['Double Kill', 'double'], ['Triple Kill', 'triple'], ['Mega Kill', 'mega'], ['Monster Kill!!!', 'monster']], SPREE = [, ['Killing Spree', 'spree'], ['Rampage', 'rampage'], ['Dominating', 'dominating'], ['Unstoppable', 'unstoppable'], ['Godlike', 'godlike']]; // kills shortly after each other, and kills in one life. Each step is called once: after the fifth quick kill, and after the 25th in one life, there is nothing left to call until it starts again
+const QUICK = 4, FAST = [, , ['Double Kill', 'double'], ['Triple Kill', 'triple'], ['Mega Kill', 'mega'], ['MASSACRE!!!', 'massacre']], SPREE = [, ['Killing Spree', 'spree'], ['Rampage', 'rampage'], ['Dominating', 'dominating'], ['Carnage', 'carnage'], ['Godlike', 'godlike']]; // kills shortly after each other, and kills in one life. Each step is called once: after the fifth quick kill, and after the 25th in one life, there is nothing left to call until it starts again
 const back = k => BACK[k[0] === '+' ? 'box' : k] || 25, fast = n => FAST[n] || null, spree = n => n && n % 5 === 0 && SPREE[n / 5] || null;
 const other = t => t === 'A' ? 'B' : 'A';
 class Match {

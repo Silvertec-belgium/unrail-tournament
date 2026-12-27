@@ -179,21 +179,21 @@ From Normal, the bots are as fast as you. In the team modes they work together: 
 
 ## 8. Announcers, fast kills and killing sprees
 
-Choose between two announcers in the options: **Killtithe**, a woman with a computer voice, and **Killedtesthe**, a man with a real recorded voice. A few of his lines, such as Monster Kill and Unstoppable, are spoken by a computer voice, because the speaker never recorded them.
+Choose between two announcers in the options: **Killtithe**, a woman with a computer voice, and **Killedtesthe**, a man with a real recorded voice.
 
 | Fast kills, each within 4 seconds | | Kills in one life | |
 |---|---|---|---|
 | 2 | Double Kill | 5 | Killing Spree |
 | 3 | Triple Kill | 10 | Rampage |
 | 4 | Mega Kill | 15 | Dominating |
-| 5 | Monster Kill!!! | 20 | Unstoppable |
+| 5 | MASSACRE!!! | 20 | Carnage |
 | | | 25 | Godlike |
 
 The first kill of a match is **First Blood**, and a shot to the head is a **Head Shot**.
 
 | Five fast kills | Twenty kills in one life |
 |---|---|
-| ![The words "Monster Kill!!!" in red, with "5 quick kills" below](docs/call-monster-kill.jpg) | ![The words "Unstoppable" with "20 kills without dying" below](docs/call-unstoppable.jpg) |
+| ![The words "MASSACRE!!!" in red, with "5 quick kills" below](docs/call-massacre.jpg) | ![The words "Carnage" with "20 kills without dying" below](docs/call-carnage.jpg) |
 
 ![The scoreboard of a match in Saltwreck](docs/scoreboard.jpg)
 

@@ -4,6 +4,18 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.0.3 (27 December 2026)
+
+The two old kill calls are back.
+
+![Five fast kills in the arena Fairweather: "MASSACRE!!!" in red in the middle of the screen](docs/call-massacre.jpg)
+
+**Changed**
+- Five fast kills are called **MASSACRE!!!** again, and twenty kills in one life **Carnage**. Version 1.0.2 had changed them to "Monster Kill!!!" and "Unstoppable".
+- Both announcers have their earlier recordings of these two calls back.
+
+You can still play online together with somebody who has 1.0, 1.0.1 or 1.0.2.
+
 ## 1.0.2 (26 December 2026)
 
 Two kill calls have a new name.
