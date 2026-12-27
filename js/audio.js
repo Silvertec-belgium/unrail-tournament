@@ -24,7 +24,7 @@ const audio = (() => {
   // a fighter's own voice: k is 'die' or 'ow'
   const voice = (id, k, v, o = {}) => play(k + (WOMEN.includes(id) ? '_f' : '_m'), v, { room: .22, ...o, rate: (PITCH[id] || 1) * (o.rate || 1), mask: MASK.includes(id) });
   // the announcer. Two lines at once are spoken one after the other. Only quick kills (q) break in: the next step takes the place of the one before, so that the voice never runs behind
-  const SAY = ['double', 'triple', 'mega', 'massacre', 'spree', 'rampage', 'dominating', 'carnage', 'godlike', 'first', 'head', 'lead', 'lost', 'iam']; let spoken = [], man = false; const said = k => (man ? 'say_m_' : 'say_') + k;
+  const SAY = ['double', 'triple', 'mega', 'massacre', 'spree', 'rampage', 'dominating', 'carnage', 'godlike', 'first', 'head', 'lead', 'lost', 'iam']; let spoken = [], man = true; const said = k => (man ? 'say_m_' : 'say_') + k;
   const quiet = (l, n) => { try { if (l.t > n) l.s.stop(); else { l.g.gain.setTargetAtTime(0, n, .012); l.s.stop(n + .07); } } catch { } };
   function tell(k, q = 0) { // gives back how many seconds from now the line is over, 0 if it is not spoken
     if (!on || hush || !ac || !buf[said(k)]?.b) return 0; const n = ac.currentTime; spoken = spoken.filter(l => l.end > n); const old = spoken[spoken.length - 1]; if (old?.k === k) return old.end - n;

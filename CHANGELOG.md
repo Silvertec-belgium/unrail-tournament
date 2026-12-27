@@ -4,6 +4,21 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.0.4 (27 December 2026)
+
+The man is now the standard announcer.
+
+![The two announcers in the options, with Killedtesthe chosen](docs/options-announcer.jpg)
+
+**Changed**
+- **Killedtesthe**, the man with the real recorded voice, calls your matches from the start. Until now that was Killtithe.
+- This is also so if you already played an earlier version, because the game could not see if you had chosen Killtithe yourself. Do you want her back? Choose her once under **Options**, **Sound and more**, **Announcer**, and the game remembers it.
+
+**Added**
+- The [user guide](USER-GUIDE.md#windows-set-your-browser-to-high-performance) and the readme explain how to set your browser to "High performance" in Windows, so that the game uses your strongest graphics card.
+
+You can still play online together with somebody who has 1.0 or any version since.
+
 ## 1.0.3 (27 December 2026)
 
 The two old kill calls are back.

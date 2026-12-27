@@ -1,6 +1,6 @@
 # UNR[AI]L TOURNAMENT
 
-A free arena shooter that runs in your browser. Play against bots or online with friends, in 51 arenas and four modes, with normal weapons or instagib. This is version 1.0.3.
+A free arena shooter that runs in your browser. Play against bots or online with friends, in 51 arenas and four modes, with normal weapons or instagib. This is version 1.0.4.
 
 ### [▶ Play UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/)
 
@@ -72,6 +72,17 @@ Keep the folder together: `index.html` needs the files next to it. You don't hav
 - A recent version of Chrome, Edge or Firefox. Safari, phones and tablets have not been tested.
 - A keyboard and a mouse
 - A computer with a graphics card. The game measures your computer at the first start and picks the settings for it.
+
+### Windows: set your browser to "High performance"
+
+Many computers, laptops above all, have two graphics chips: a small one inside the processor and a strong NVIDIA or AMD card. Windows can give your browser the small one, and then the game is slow. To change that:
+
+1. Open **Settings**, **System**, **Display**, **Graphics**. In Windows 10 the last one is called **Graphics settings**.
+2. Find your browser in the list, or add it as a **desktop app**.
+3. Choose **High performance** for it.
+4. Close all windows of the browser and start it again.
+
+Do this for every browser you play in. The user guide shows [every step, and where to find your browser](USER-GUIDE.md#windows-set-your-browser-to-high-performance).
 
 ## User guide
 
