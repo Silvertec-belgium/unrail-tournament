@@ -42,7 +42,7 @@ body:
     attributes:
       label: Version of the game
       description: You find it at the top right of the menu. Also tell us if you play online or from the ZIP.
-      placeholder: "For example: 1.0.4, from the ZIP"
+      placeholder: "For example: 1.0.5, from the ZIP"
   - type: input
     id: device
     attributes:

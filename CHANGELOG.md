@@ -4,6 +4,30 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.0.5 (27 December 2026)
+
+Assault is clearer and fairer, above all when there is a charge to carry.
+
+![A dropped charge in the arena Heartlode, in a gold ring in front of the crystal](docs/assault-charge.jpg)
+
+**The charge, the keg and the powder** (in Dead Hand, Heartlode, Lagoon Fort, Lanternfish, Quiet Ward, Sunless King and Wolfgate)
+- If the carrier is shot, the charge **stays exactly where it fell**, and a teammate can pick it up there. It no longer goes back to its start after 25 seconds.
+- It lies in a **gold ring**, so you can see from far away where it is.
+- If it falls out of the arena, or lands where nobody can walk to, it goes back to **where it lay before**. Until now it always went back to its start.
+- A **defender in the ring** at the target stops the attackers from setting it. The bots do this too.
+- Setting it takes **5 seconds** instead of 2.5. In Lagoon Fort it stays 2.5 seconds.
+- With bots on both sides, the attackers used to need about 20 seconds. Now it is about a minute and a half on average.
+
+**The objectives in the Play menu**
+
+![The Play menu shows a red fighter who sets the charge at the crystal in Heartlode](docs/assault-menu.jpg)
+
+- A **red fighter does every objective** in front of the camera, in all 12 Assault arenas. You see where the charge lies and where it goes, and every switch and lock.
+- Below the buttons you now read in a few words **what to do**, for attack and for defend.
+- In a low window, the general description of the mode makes way, so that everything fits.
+
+You can still play online together with somebody who has 1.0 or any version since. The rules for the charge are those of the player who hosts.
+
 ## 1.0.4 (27 December 2026)
 
 The man is now the standard announcer.
