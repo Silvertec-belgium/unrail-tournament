@@ -1,7 +1,7 @@
 // Lines between the pages of the players (WebRTC), straight from computer to computer. At home they stay on your own network.
 // The first line of a new player is made by hand: the host gives an invite, the player gives a reply. All other lines are arranged over that one.
 // Channels: "s" positions, where a late one may be lost; "e" shots and hits, all of them and in order; "h" talk with the lobby.
-const ICE = { iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }] }, CARD = 'KT9-'; // stun: tells a computer its own address on the internet; only needed for players outside your home
+const ICE = { iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }] }, CARD = 'KT10-'; // stun: tells a computer its own address on the internet; only needed for players outside your home
 // plain letters, digits, + and /: chat programs turn _ and * into italics and bold
 const b64 = { on: a => btoa(String.fromCharCode(...a)).replace(/=+$/, ''), off: s => Uint8Array.from(atob(s), c => c.charCodeAt(0)) };
 const card = { // a connection description as one short piece of text

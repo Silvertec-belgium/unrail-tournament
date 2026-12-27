@@ -11,16 +11,16 @@ const HOWTO = (() => {
   return {
     seal: [['Stand in the ring for 7 seconds', ring], ['Shoot the big round door', aim], ['Stand 2.5 seconds at each switch', off('switches')]],
     freight: [['Stand in the ring for 7 seconds', ring], ['Shoot both locks: door and roof', aim], ['Stand in the ring for 10 seconds', ring]],
-    fort: [['Carry the keg to the wall, stand 2.5 seconds', car], ['Stand 7 seconds at the winch', ring], ['Stand 14 seconds under the bell', ring]],
+    fort: [['Carry the keg to the wall, stand 8 seconds', car], ['Stand 7 seconds at the winch', ring], ['Stand 14 seconds under the bell', ring]],
     mast: [['Shoot the big wooden shutter', aim], ['Stand 5 seconds at each winch', off('winches')], ['Stand 12 seconds between the engines', ring]],
-    mine: [['Stand in the ring for 7 seconds', ring], ['Carry the charge to the crystal, stand 5 seconds', car], ['Stand 12 seconds in front of the heart', ring]],
-    silo: [['Stand 4 seconds at the switch in each hut', off('switches')], ['Carry the charge to the door, stand 5 seconds', car], ['Stand 12 seconds behind the missile', ring]],
+    mine: [['Stand in the ring for 7 seconds', ring], ['Carry the charge to the crystal, stand 8 seconds', car], ['Stand 12 seconds in front of the heart', ring]],
+    silo: [['Stand 8 seconds at the switch in each hut', off('switches')], ['Carry the charge to the door, stand 8 seconds', car], ['Stand 12 seconds behind the missile', ring]],
     rig: [['Stand 4 seconds at each valve', off('valves')], ['Shoot both locks beside the gate', aim], ['Stand 12 seconds under the tower', ring]],
-    tomb: [['Carry the powder to the door, stand 5 seconds', car], ['Stand 4 seconds at each lever', off('levers')], ['Shoot the golden coffin', aim]],
-    keep: [['Shoot both chains off the gate', aim], ['Stand 5 seconds at each winch', off('winches')], ['Carry the powder to the pillar, stand 5 seconds', car]],
-    ward: [['Stand in the ring for 9 seconds', ring], ['Stand 4 seconds at each switch', off('switches')], ['Carry the charge to the thing, stand 5 seconds', car]],
-    deep: [['Stand 4 seconds at each wheel', off('wheels')], ['Shoot both locks at the great lamp', aim], ['Carry the charge to the machine, stand 5 seconds', car]],
-    widow: [['Stand 4 seconds at each winch', off('winches')], ['Shoot both locks beside the door', aim], ['Stand in the ring for 12 seconds', ring]],
+    tomb: [['Carry the powder to the door, stand 8 seconds', car], ['Stand 4 seconds at each lever', off('levers')], ['Shoot the golden coffin', aim]],
+    keep: [['Shoot both chains off the gate', aim], ['Stand 5 seconds at each winch', off('winches')], ['Carry the powder to the pillar, stand 8 seconds', car]],
+    ward: [['Stand in the ring for 9 seconds', ring], ['Stand 4 seconds at each switch', off('switches')], ['Carry the charge to the thing, stand 8 seconds', car]],
+    deep: [['Stand 8 seconds at each wheel', off('wheels')], ['Shoot both locks at the great lamp', aim], ['Carry the charge to the machine, stand 8 seconds', car]],
+    widow: [['Stand 8 seconds at each winch', off('winches')], ['Shoot both locks beside the door', aim], ['Stand in the ring for 12 seconds', ring]],
   };
 })();
 const FL = { all: null, on: null, u: 0, k: 0, go: 0, stop: false, s: null, map: '' };
@@ -63,7 +63,7 @@ function flight(dt) {
   if (sc.f) { // the fighter who does it
     const F = flightMix(sc.f, u * 4), G = flightMix(sc.f, u * 4 + .2), o = b.p.clone(); b.p.copy(B3(F)); b.v.copy(B3(G)).sub(b.p).multiplyScalar(20); b.v.y = 0; b.yaw = F[3]; b.g = true; b.air = 0; b.so = 0; m.show(b, dt);
     if (s.stage === sc.o) {
-      if (it && sc.c) { it.by = null; const [a, z] = sc.c; if (u < a) it.st = 'home'; else if (u < z) { it.st = 'carry'; it.by = b; it.p.copy(b.p); } else { it.st = 'set'; it.p.copy(m.obj().p); } }
+      if (it && sc.c) { it.by = null; const [a, z] = sc.c; if (u < a) it.st = 'home'; else if (u < sc.v[0][0]) { it.st = 'carry'; it.by = b; it.p.copy(b.p); } else if (u < z) { it.st = 'in'; it.p.copy(m.obj().p); } else { it.st = 'set'; it.p.copy(m.obj().p); } }
       s.v = m.obj().pts.map(() => 0); for (const [a, i, d] of sc.v || []) s.v[i] = Math.max(0, Math.min(1, (u - a) / d)); if (it) s.v[0] = Math.min(.999, s.v[0]); m.obj().pts.forEach((q, i) => { const e = m.brks[i]; if (s.v[i] >= 1 && e && !e.dead) m.gone(i); }); s.busy = it && s.v[0] > 0 ? 1 : 0; s.fuse = 0; m.sum_();
       if (sc.gun && (FL.gun -= dt) <= 0) { const i = (sc.v || []).findIndex(([a, , d]) => u >= a && u < a + d); if (i >= 0) { FL.gun = .34; const q = m.obj().pts[sc.v[i][1]].p.clone(), r = () => (Math.random() - .5) * .5, e = b.a.gun.getWorldPosition(b.p.clone()), d = q.add(V(r(), r(), r())).clone().sub(e), l = m.wall(e, d.clone().normalize(), d.length() + 2), h = e.clone().addScaledVector(d.normalize(), l); m.fx.beam(e, h); m.fx.sparks(h, 0xffb060, 16, 6, .4); } }
     } else if (sc.c && FL.boom !== sc) { FL.boom = sc; const p = m.stages[sc.o].p.clone(); p.y += 1; m.fx.blast(p, 0xff9030, 7); m.fx.sparks(p, 0xffb060, 60, 14, 1); }

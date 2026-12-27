@@ -4,6 +4,67 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.1 (27 December 2026)
+
+A big version about fair matches: better places for weapons, health and players, teams you can tell apart, and Assault rounds in which the defenders have a chance.
+
+![Five fighters in blue and the same five in red](docs/team-colours.jpg)
+
+**Teams you can tell apart**
+- The outfits of all ten fighters now have **much more red or blue**: on the chest, the shoulders, the legs, the coat or the cape. There is still no glow.
+
+**Weapons, health and armour**
+
+| Small vials | The big health pack |
+|---|---|
+| ![Three small green vials in a row in the arena Palecut](docs/item-vials.jpg) | ![The big health pack on a walkway in the arena Hothouse](docs/item-big-health-pack.jpg) |
+
+- **Weapons stay where they are.** You can take each weapon once in every life, and it is still there for the next player. Only the Tocsin goes away, for 100 seconds.
+- New: **small vials** that give 5 health, and **a big health pack** in 33 arenas that gives 100. Both can take you above 100, up to 199.
+- Everything comes back after its own time, as in the classic arena shooters: health after 20 seconds, armour and ammo after 30, heavy armour after 60 and the big health pack after 100.
+- All weapons, ammo, health and armour have **new places in all 51 arenas**. In the team modes both sides are about equally close to them, and the best things lie where you have to take a risk. In Assault they lie around each objective.
+
+**Where you start**
+- Core Temple, Drowned Stacks, Night Kiln, The Thirteenth Hour and Tidegate have more starting places out of sight. In these arenas people used to appear in plain view.
+- At 11 objectives in the Assault arenas, the defenders have more places behind cover. Lagoon Fort had only 8 at its first objective and now has 15.
+
+**Assault**
+
+![Two red fighters set the powder keg at the sea wall of Lagoon Fort](docs/match-assault-powder.jpg)
+
+- **The charge stays in the ring.** Once you have carried it there, it is put down, and nobody has to carry it any more. Stay in the ring with your team for **8 seconds** in total. Two are faster than one, and three are as fast as it gets.
+- If you die in the ring, the time is kept. It runs back only when there is no attacker left in the ring, and slowly.
+- The first objectives went too fast. The switches in Dead Hand, Iron Widow and Lanternfish now take **8 seconds** instead of 4, and seven locks, doors and chains are stronger.
+- Defenders come back after 3.5 seconds instead of 5, and attackers after 3 seconds instead of 2.4.
+- The attackers still win more often than the defenders. This stays [first on the roadmap](https://github.com/Silvertec-belgium/unrail-tournament/issues/1).
+
+**The films at the end of an Assault round**
+
+![The stone king breaks and falls onto his coffin in Sunless King](docs/assault-end-film.jpg)
+
+- **Black Tide:** the tower tips over, breaks the flare, and slides into the sea.
+- **Sunless King:** the king breaks at the waist and lands on his coffin.
+- **Wolfgate:** the gate and all the stones come down together with the keep.
+- **Dead Hand:** the arms that hold the missile fold away, and the roof closes above it.
+- In Dawn Convoy, Heartlode, Iron Widow, Lanternfish and Quiet Ward, things no longer float in the air or burn on after they are gone.
+
+**You can't run through things any more**
+- In 15 arenas you could run or shoot through rocks, trees, machines or walls. Now they are **solid**, or they are out of the way where a path goes through. In Vesper Station you now have to go around the rock in the middle. The bots know the way too.
+
+**The HUD options**
+
+![The HUD options: some parts are only for Capture the flag or for Assault](docs/options-hud.jpg)
+
+- You now see which parts belong to **every match** and which only to normal weapons, instagib, Capture the flag or Assault.
+- When you click a part, such as your health, the example switches to a match that shows it. Until now it sometimes seemed to do nothing.
+- **The basics** keeps the clock and the score.
+- The text about your last kill stands lower, so that it is no longer in the way.
+
+**Announcer**
+- Killtithe, the woman, now says **"Mayhem!"** at the start of a match, just like Killedtesthe.
+
+**Playing online:** everybody in the match needs version 1.1. Someone with an older version gets a message about it.
+
 ## 1.0.5 (27 December 2026)
 
 Assault is clearer and fairer, above all when there is a charge to carry.

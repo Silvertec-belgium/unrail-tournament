@@ -1,6 +1,6 @@
 # UNR[AI]L TOURNAMENT
 
-A free arena shooter that runs in your browser. Play against bots or online with friends, in 51 arenas and four modes, with normal weapons or instagib. This is version 1.0.5.
+A free arena shooter that runs in your browser. Play against bots or online with friends, in 51 arenas and four modes, with normal weapons or instagib. This is version 1.1.
 
 ### [▶ Play UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/)
 
@@ -16,9 +16,9 @@ A free arena shooter that runs in your browser. Play against bots or online with
 
 | Capture the flag | Team deathmatch |
 |---|---|
-| ![Capture the flag with instagib in the arena Saltwreck](docs/match-capture-the-flag.jpg) | ![Team deathmatch in the rain in the arena Lantern Row](docs/match-team-deathmatch.jpg) |
+| ![Capture the flag in the arena Fairweather: the blue flag on its stand](docs/match-flag-taken.jpg) | ![Team deathmatch in the rain in the arena Lantern Row](docs/match-team-deathmatch.jpg) |
 | **Assault** | **Instagib** |
-| ![Assault in the snow at the castle Wolfgate](docs/match-assault.jpg) | ![Orange instagib shots in the arena Stormcrown](docs/match-instagib.jpg) |
+| ![Two red fighters set the powder keg at the sea wall of Lagoon Fort](docs/match-assault-powder.jpg) | ![Orange instagib shots in the arena Stormcrown](docs/match-instagib.jpg) |
 
 **51 arenas, each built for its own mode**
 
@@ -65,7 +65,7 @@ The user guide shows [all 51 arenas](USER-GUIDE.md#12-all-51-arenas).
 2. Unzip the whole file.
 3. Open the folder and double-click `index.html`.
 
-Keep the folder together: `index.html` needs the files next to it. You don't have to install anything, and the game works without an internet connection. Every big version, such as 1.0, also has its own page with a download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases).
+Keep the folder together: `index.html` needs the files next to it. You don't have to install anything, and the game works without an internet connection. Every big version, such as 1.1, also has its own page with a download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases).
 
 ## What you need
 
