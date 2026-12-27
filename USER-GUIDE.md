@@ -27,7 +27,7 @@ There are two ways to play. You don't have to install anything and you don't nee
 - **In your browser:** open the [game](https://silvertec-belgium.github.io/unrail-tournament/) in a recent version of Chrome, Edge or Firefox. The first visit downloads about 40 MB. After that, each arena is downloaded when you pick it, usually a few MB.
 - **On your own computer:** [download the ZIP](https://github.com/Silvertec-belgium/unrail-tournament/archive/refs/heads/main.zip) (about 230 MB), unzip the whole file, and double-click `index.html` in the folder. Keep the folder together. It works without an internet connection. Big versions, such as 1.0, stay available under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases).
 
-You need a keyboard, a mouse and a computer with a graphics card.
+You need a keyboard, a mouse and a computer with a graphics card. Do you play on Windows? Then first [set your browser to "High performance"](#windows-set-your-browser-to-high-performance), so that it uses your strongest graphics card.
 
 When the game is loaded, it says "Click, or press Enter, to start". Browsers only allow sound after a click.
 
@@ -179,7 +179,9 @@ From Normal, the bots are as fast as you. In the team modes they work together: 
 
 ## 8. Announcers, fast kills and killing sprees
 
-Choose between two announcers in the options: **Killtithe**, a woman with a computer voice, and **Killedtesthe**, a man with a real recorded voice.
+Choose between two announcers in the options: **Killtithe**, a woman with a computer voice, and **Killedtesthe**, a man with a real recorded voice. Killedtesthe is the standard announcer. To change it, open **Options**, **Sound and more**, **Announcer**, and click one to hear the voice.
+
+![The two announcers in the options, with Killedtesthe chosen](docs/options-announcer.jpg)
 
 | Fast kills, each within 4 seconds | | Kills in one life | |
 |---|---|---|---|
@@ -274,6 +276,28 @@ The settings are kept for each screen, so a laptop with a second screen can have
 To see which card Firefox uses, type `about:support` in the address bar and look for **GPU #1** under **Graphics**.
 
 ![The choice between the basic test and the full test](docs/performance-test.jpg)
+
+### Windows: set your browser to "High performance"
+
+Many computers, laptops above all, have two graphics chips: a small one inside the processor, and a strong NVIDIA or AMD card. To save power, Windows can give your browser the small one. The game is then much slower than it has to be. You can tell Windows to use the strong card:
+
+1. Open the Windows **Settings** and go to **System**, **Display**, **Graphics**. In Windows 10, **Graphics settings** is at the bottom of the **Display** page.
+2. Look for your browser in the list of apps. Is it not there? Add it as a **desktop app**: click **Add desktop app**, or choose **Desktop app** and click **Browse**. Then pick the file of your browser from the table below.
+3. Click your browser in the list, and click **Options** if you see that button.
+4. Choose **High performance**, and click **Save** if you see that button.
+5. Close all windows of the browser and start it again.
+
+| Browser | Where the file usually is |
+|---|---|
+| **Chrome** | `C:\Program Files\Google\Chrome\Application\chrome.exe` |
+| **Edge** | `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe` |
+| **Firefox** | `C:\Program Files\Mozilla Firefox\firefox.exe` |
+
+Do this for every browser you play in. The names of the buttons can differ a little between versions of Windows.
+
+**Did it work?** Open **Options**, **Graphics** in the game. Your graphics card is at the top. If it still says "This is the small graphics chip inside the processor", the browser is not using the strong card yet. If it did work, run **Best for my computer** once more, because your settings were made for the slower chip.
+
+On a laptop, the strong card uses more power, so plug in the charger. Does your computer have only one graphics chip? Then this changes nothing.
 
 ### Full screen
 
@@ -390,7 +414,7 @@ All Assault arenas are for up to 16 players.
 
 | Problem | What you can do |
 |---|---|
-| The game is very slow | Open **Options**, **Graphics**. If it says "No graphics card is in use", turn on graphics acceleration in the settings of your browser, under System, and restart the browser. Otherwise run **Best for my computer** |
+| The game is very slow | Open **Options**, **Graphics**. If it says "No graphics card is in use", turn on graphics acceleration in the settings of your browser, under System, and restart the browser. On Windows, also [set your browser to "High performance"](#windows-set-your-browser-to-high-performance). Then run **Best for my computer** |
 | The game says that it needs 3D graphics (WebGL) | Your browser has turned it off or cannot run it. Update your browser, or try Chrome, Edge or Firefox |
 | Esc leaves full screen | Your browser is too old for this. Update it. See [Full screen](#full-screen) |
 | There is no sound | Click once in the game. Browsers only allow sound after a click. Then look at the volume under **Sound and more** |
