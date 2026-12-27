@@ -88,7 +88,7 @@ In arenas in the open air you can choose dawn, day, dusk or night, with a clear 
 
 ### Capture the flag
 
-![A match of Capture the flag with instagib in the arena Saltwreck](docs/match-capture-the-flag.jpg)
+![A match of Capture the flag in the arena Fairweather: the blue flag on its stand](docs/match-flag-taken.jpg)
 
 Two teams. Bring the enemy flag home while your own flag is on its stand. That is 1 point for your team. The first team with 3 points wins, or the team that leads when the time is up.
 
@@ -108,13 +108,13 @@ Everyone alone. Every kill is 1 point, and killing yourself costs 1. The first p
 
 ### Assault
 
-![Assault in the snow at the castle Wolfgate](docs/match-assault.jpg)
+![Two red fighters set the powder keg at the sea wall of Lagoon Fort](docs/match-assault-powder.jpg)
 
 One team attacks and has to take three objectives, one after the other. The other team defends. Each attack takes 5 minutes at most. Then the sides change. The team that took the most objectives wins, and with a tie the faster one.
 
 When you choose an Assault arena, the menu shows you the objectives before you start. A red fighter does each one, and below the buttons you read what the attackers and the defenders have to do. Click an objective to jump to it.
 
-![The menu shows the second objective of Heartlode: a red fighter sets the charge at the crystal. Below it: "Carry the charge to the crystal, stand 5 seconds" and "Shoot the carrier, or step into the ring too"](docs/assault-menu.jpg)
+![The menu shows the second objective of Heartlode: a red fighter sets the charge at the crystal. Below it: "Carry the charge to the crystal, stand 8 seconds" and "Shoot the carrier, or step into the ring too"](docs/assault-menu.jpg)
 
 There are four kinds of objectives:
 
@@ -123,7 +123,7 @@ There are four kinds of objectives:
 | **A gold ring** | Stand in it until the time is full. | Step into the ring too, or shoot them. |
 | **Switches, winches, valves or levers** | Stand next to each one for a few seconds, in any order. | Shoot them away from it. |
 | **A lock, chain, door or coffin** | Shoot it until it breaks. | Shoot them before they can aim. |
-| **A charge, a keg or powder** | Run through it to pick it up, carry it to the target and stand in the ring there for 5 seconds. Then get away, because it explodes 4 seconds later. | Shoot the carrier, or step into the ring too. |
+| **A charge, a keg or powder** | Run through it to pick it up, and carry it to the ring at the target. It is put down there. Stay in the ring with your team for 8 seconds, then get away, because it explodes 4 seconds later. | Shoot the carrier, or step into the ring too. |
 
 **More about the charge**
 
@@ -132,9 +132,16 @@ There are four kinds of objectives:
 - You walk slower while you carry it.
 - If the carrier is shot, the charge stays on that exact spot, in a gold ring. Any attacker can pick it up there. Defenders can't take it away.
 - If it falls out of the arena, or lands where nobody can walk to, it goes back to where it lay before.
-- While a defender stands in the ring at the target, the attackers can't set it. When the defender is gone, they go on where they were.
-- If the carrier leaves the ring, setting it starts again from zero.
-- At the wall of Lagoon Fort, 2.5 seconds in the ring are enough.
+- Once it is in the ring at the target, it stays there. Nobody has to carry it any more, and the defenders can't take it away.
+- Every attacker in the ring helps. Two are faster than one, and three are as fast as it gets.
+- If an attacker dies or steps out, the time is kept. Only when there is no attacker in the ring does it run back, and slowly.
+- A defender in the ring stops one attacker. Two attackers go on in spite of one defender.
+
+### The film at the end of a round
+
+After each round of Assault you see a short film of how it ended. Alone, you can skip it with **Space** or a click.
+
+![The stone king breaks and falls onto his coffin in Sunless King](docs/assault-end-film.jpg)
 
 ### Instagib
 
@@ -161,16 +168,42 @@ You start with the Pilebuck and the Magpie. You find the other weapons and the a
 | 9 | **Ninepin** | Nine-chamber launcher. Keep your cross on somebody for a second and your charges follow them. | A flying charge. Hold to load up to six side by side, and press the other button meanwhile to send them in a tight spiral. | The same, but they roll and bounce and go off after two seconds. | 75 at the centre, 80 for the rolling ones, less further out |
 | 0 | **Tithe Rail** | Long rifle with split magnetic rails. | One instant, dead straight shot. | Hold for the scope. | 45 a hit, 100 on the head |
 | - | **Gaff** | Winch and anchor. In Capture the flag everybody has one. | Throws the anchor. Press again to call it back. | Takes you to where the anchor lies. You lose the flag if you carry it. | None, but deadly for whoever stands on your anchor |
-| = | **Tocsin** | The big bell. One in each arena, two in Long Stare. One shell, then it is gone. | A slow shell that clears everything within thirteen metres. It can be shot down. | You steer the shell yourself and set it off with a click. Your body stands still meanwhile. | Up to 280 |
+| = | **Tocsin** | The big bell. One in each arena, two in Long Stare and none in Assault. One shell, then it is gone. | A slow shell that clears everything within thirteen metres. It can be shot down. | You steer the shell yourself and set it off with a click. Your body stands still meanwhile. | Up to 280 |
 |  | **Verdict** | The instagib rifle. You only get it when instagib is on. | One beam, one hit, one kill, at any distance. | None. It has a single job. | Always deadly |
 
-You have 100 health. In the **Weapons** tab you can look at each weapon from close by and see it fire.
+In the **Weapons** tab you can look at each weapon from close by and see it fire.
+
+A weapon that you pick up stays there for the others. You can take each weapon once in every life. After that you find ammo for it.
+
+### Health, armour and ammo
+
+You start with 100 health and no armour. Run over something to pick it up. It comes back on the same spot after a while.
+
+| What | What it does | Comes back after |
+|---|---|---|
+| **Health** | 20 health, up to 100 | 20 seconds |
+| **Small vial** | 5 health, up to 199 | 30 seconds |
+| **Big health pack** | 100 health, up to 199. One in 33 arenas | 100 seconds |
+| **Armour** | 50 armour, up to 100 | 30 seconds |
+| **Heavy armour** | 150 armour. One in each arena, three in Long Stare | 60 seconds |
+| **Ammo** | Rounds for one weapon | 30 seconds |
+| **The Tocsin** | The big bell, with one shell | 100 seconds |
+
+| Small vials | The big health pack |
+|---|---|
+| ![Three small green vials in a row in the arena Palecut](docs/item-vials.jpg) | ![The big health pack on a walkway in the arena Hothouse](docs/item-big-health-pack.jpg) |
+
+The heavy armour, the big health pack and the Tocsin lie in places that are hard to defend. Remember when somebody took them, and be there when they come back.
 
 ## 6. Fighters
 
 All ten fighters have the same size, speed and hit area. Only their looks and their stories differ. Click **This is your fighter** in the **Fighters** tab, or pick one on the start screen.
 
 ![The Fighters tab, with Hallow](docs/fighters.jpg)
+
+In the team modes, everybody wears the colour of the team:
+
+![Five fighters in blue and the same five in red](docs/team-colours.jpg)
 
 | Fighter | | Story |
 |---|---|---|
@@ -211,7 +244,7 @@ Choose between two announcers in the options: **Killtithe**, a woman with a comp
 | 5 | MASSACRE!!! | 20 | Carnage |
 | | | 25 | Godlike |
 
-The first kill of a match is **First Blood**, and a shot to the head is a **Head Shot**.
+At the start of a match the announcer says "Mayhem!". The first kill of a match is **First Blood**, and a shot to the head is a **Head Shot**.
 
 | Five fast kills | Twenty kills in one life |
 |---|---|
@@ -329,7 +362,9 @@ This needs a recent browser: Chrome, Edge, Firefox from version 151 or Safari fr
 
 The HUD is what you see on the screen during a match, such as your health, your ammo and the score. Show everything, only the basics or only the crosshair, or choose every part yourself. You can also change the size and the crosshair.
 
-![The HUD options with an example](docs/options-hud.jpg)
+Some parts belong to one kind of match: your health to normal weapons, for example, and the flag line to Capture the flag. The page says which. When you click a part, the example switches to a match that shows it.
+
+![The HUD options: some parts are only for Capture the flag or for Assault](docs/options-hud.jpg)
 
 ### Sound and more
 
