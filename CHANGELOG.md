@@ -4,6 +4,31 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.3 (28 December 2026)
+
+**One link for all your friends, and a list of public matches.** You no longer have to copy codes back and forth. The [user guide](USER-GUIDE.md#9-play-online) explains how it works.
+
+![The list of public matches, with the mode, weapons, arena and number of players](docs/join.jpg)
+
+**Join**
+- **A list of public matches:** with the mode, normal weapons or instagib, the arena and the number of players. Choose a mode, only instagib, or search. Click **Join** and you are in.
+- **An invite link** opens a page with the match and the arena. Choose your name and fighter, and click **Join** or **Watch**.
+
+![The page that opens with an invite link, with the arena, the match and a button to join](docs/invitation.jpg)
+
+**Host**
+- **Choose who can join:** public, public with a code, or private.
+- **One link for everybody.** It works as long as the match is there, also when another player becomes the host.
+- **Ask me first** lets you decide about everybody who wants to join.
+- You can **remove** a player, and make a new link so that the old one stops.
+
+**Invite server**
+- A small [server](server/README.md) keeps the list and brings players together. The match, the voices and the chat still go straight from computer to computer.
+- You can set up your own server for free, and save several in the options.
+- If the server doesn't answer, you can still connect by hand, as before.
+
+To use the links and the list, everybody needs version 1.3.
+
 ## 1.2.1 (28 December 2026)
 
 **You see that an arena is loading.** Until now the picture stood still for a moment, as if the browser had stopped.

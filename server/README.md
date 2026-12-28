@@ -7,7 +7,7 @@ This small program helps players of [UNR\[AI\]L TOURNAMENT](https://silvertec-be
 
 After that, the computers of the players talk straight to each other. The match, the voices and the chat never go over this server.
 
-**You don't need this to play.** The game gets its own server in the next version, after 1.2.1. Until then, players join with an invite and a reply. Set up your own if you want to be independent of it, for example for a club.
+**You don't need this to play.** The game comes with a standard server. Set up your own if you want to be independent of it, for example for a club.
 
 ## What it knows
 
@@ -27,13 +27,14 @@ It runs on the free plan of [Cloudflare](https://dash.cloudflare.com/sign-up). Y
 **From the browser**
 
 1. Make a fork of this repository on GitHub.
-2. Open **Workers & Pages** at Cloudflare, click **Create application** and choose **GitHub**. Select your fork.
+2. Open **Workers & Pages** at Cloudflare, click **Create application**, **From Git repository** and **Connect GitHub**. Select your fork.
 3. Fill in:
    - **Project name:** `unrail`
    - **Build command:** leave it empty
    - **Deploy command:** `npx wrangler deploy`
-   - **Root directory** (under the advanced settings): `server`
-4. Click **Save and Deploy**.
+   - **Enable Preview builds:** off
+   - **Path** (under the advanced settings): `/server`
+4. Click **Deploy**.
 5. Afterwards, go to **Settings**, **Build**, **Build watch paths** and set the include path to `server/*`. Then only a change to the server restarts it, not every change to the game.
 
 **Or from your own computer**, with [Node.js](https://nodejs.org):

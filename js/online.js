@@ -1,10 +1,10 @@
-// Playing with other people. The page of whoever hosts also runs the lobby (hub.js); all other lines go straight from page to page (link.js). There is no server.
+// Playing with other people. The page of whoever hosts also runs the lobby (hub.js); all other lines go straight from page to page (link.js). An invite server only helps to find each other (meet.js).
 // Every player moves and hurts only their own fighter. The host's page also runs the bots, the score, the flags and the clock. If the host leaves, somebody else takes over.
 const num = (v, a = -1e4, b = 1e4, d = 0) => { v = +v; return isFinite(v) ? Math.max(a, Math.min(b, v)) : d; }, txt = (s, n = 18) => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff<>]/g, '').trim().slice(0, n).replace(/[\ud800-\udbff]$/, '').trim();
 const SEATS = 8, RATE = 1 / 30, SCORE = .1, SLOW = 2, R2 = v => Math.round(v * 100) / 100, R3 = v => Math.round(v * 1000) / 1000, D3 = d => [R2(d.x), R2(d.y), R2(d.z)], N3 = d => [R3(d.x), R3(d.y), R3(d.z)], VEC = a => Array.isArray(a) ? V(num(a[0]), num(a[1]), num(a[2])) : V();
 const word = n => { const A = 'abcdefghijkmnpqrstuvwxyz23456789', r = crypto.getRandomValues(new Uint8Array(n)); let s = ''; for (const v of r) s += A[v & 31]; return s; };
 const NET = {
-  state: 'wait', me: '', game: null, hub: null, boss: '', links: null, wait: null, sit: false, nick: '', home: '', early: {}, on: () => { }, say: () => { }, link: () => { },
+  state: 'wait', me: '', game: null, hub: null, boss: '', links: null, wait: null, sit: false, nick: '', home: '', early: {}, outs: new Set(), on: () => { }, say: () => { }, link: () => { },
   start() { this.state = window.RTCPeerConnection ? 'on' : 'none'; this.me = 'p' + word(9); beat(2000, () => this.pulse()); this.on(); addEventListener('pagehide', () => this.links?.stop()); addEventListener('beforeunload', e => { if (this.game?.P.length > 1) e.preventDefault(); }); },
   // every two seconds, also while the window is hidden
   pulse() { const l = this.links; if (!l) return; l.pings(); l.nudge(); if (this.state === 'lost' && performance.now() - this.since > 25000) this.drop('The connection to the match was lost'); },
@@ -14,7 +14,7 @@ const NET = {
   toMe(o) { const s = JSON.stringify(o); queueMicrotask(() => this.hub && this.got(JSON.parse(s))); },
   to(id) { return o => { const l = this.links?.L.get(id); if (l?.ok && !(o.t === 's' && l.h.bufferedAmount > 65536)) this.links.out(l, 'h', o); }; },
   talk(id, m) { // what comes in over a lobby line
-    if (this.hub) { if (m.t !== 'hi') return this.hub.got(id, m); if (!this.hub.hi(id, m, this.to(id))) setTimeout(() => this.links?.drop(id), 1500); return; }
+    if (this.hub) { if (this.outs.has(id)) return; if (m.t !== 'hi') return this.hub.got(id, m); if (!this.hub.hi(id, m, this.to(id))) setTimeout(() => this.links?.drop(id), 1500); return; }
     if (id === this.boss) return this.got(m); if (m.t === 'hi') this.early[id] = m; // they already know that the host is gone, we do not yet
   },
   up(id) { if (this.hub) return this.link('up', id); if (id === this.boss) this.put(this.hello(this.game ? !!this.game.m : undefined)); },
@@ -26,12 +26,13 @@ const NET = {
   },
   got(m) {
     const g = this.game; switch (m.t) {
-      case 's': return g?.state(m); case 'e': return g?.news(m); case 'say': return void (g && TALK.got(m)); case 'typ': return void (g && TALK.typing(m)); case 'sig': return void (g && m.d && typeof m.d === 'object' && this.links.got(m.i, m.d));
+      case 's': return g?.state(m); case 'e': return g?.news(m); case 'say': return void (g && TALK.got(m)); case 'srv': return MEET.got(m); case 'typ': return void (g && TALK.typing(m)); case 'sig': return void (g && m.d && typeof m.d === 'object' && this.links.got(m.i, m.d));
       case 'room': { this.state = 'on'; const first = !g; if (first) { this.game = new Game(); this.wait = null; VOX.enter(); } this.game.take(m); TALK.room(first); if (first) this.link('in'); break; }
-      case 'no': if (m.why === 'fast') this.say('Not so fast. That message was not sent.'); else if (m.why === 'team') this.say('That team is full'); else if (g) this.say(m.why === 'seats' ? 'There are enough spectators' : 'All places for players are taken'); else if (!g) { this.shut(); this.link('full', m.why); } break;
+      case 'no': if (m.why === 'out') return this.drop('The host removed you from the match'); if (m.why === 'fast') this.say('Not so fast. That message was not sent.'); else if (m.why === 'team') this.say('That team is full'); else if (g) this.say(m.why === 'seats' ? 'There are enough spectators' : 'All places for players are taken'); else if (!g) { this.shut(); this.link('full', m.why); } break;
     } this.on();
   },
-  open(cfg) { this.quit(); this.lines(); this.boss = this.me; this.hub = new HUB(this.me, cfg); this.hub.hi(this.me, this.hello(false), o => this.toMe(o)); }, // host a match
+  open(cfg) { this.quit(); this.outs.clear(); this.lines(); this.boss = this.me; this.hub = new HUB(this.me, cfg); this.hub.hi(this.me, this.hello(false), o => this.toMe(o)); }, // host a match
+  kick(id) { const c = this.hub?.who.get(id); if (!c || id === this.me) return; c.send?.({ t: 'no', why: 'out' }); this.outs.add(id); this.hub.gone(id); setTimeout(() => this.links?.drop(id), 400); }, // the host removes a player
   invite() { return this.links.invite(this.nick, this.home); }, // text for one player
   async answer(s) { // the host pastes the reply of a player
     const o = card.read(s, 'r'); if (o.err) return o; if (!this.links || !this.hub) return { err: 'late' }; if (this.hub.players() >= this.hub.room && this.hub.watchers() >= SEATS) return { err: 'size' }; try { return await this.links.accept(o) ? o : { err: 'late' }; } catch (e) { console.warn(e); return { err: 'cut' }; }
