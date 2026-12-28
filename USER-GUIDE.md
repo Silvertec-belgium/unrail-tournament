@@ -579,3 +579,5 @@ All Assault arenas are for up to 16 players.
 Chrome, Edge and Firefox were tested. Safari, phones and tablets were not.
 
 Is your problem not here? [Report it](https://github.com/Silvertec-belgium/unrail-tournament/issues/new?template=report-a-problem.yml). It helps if you add a screenshot.
+
+Do you know how an arena could look or play better? [Tell us which one, what to change and why](https://github.com/Silvertec-belgium/unrail-tournament/issues/new?template=improve-an-arena.yml). You can add photos as an example.

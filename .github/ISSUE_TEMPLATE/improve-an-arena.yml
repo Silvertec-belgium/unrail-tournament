@@ -1,0 +1,61 @@
+name: Improve an arena
+description: Tell us what could be better in an arena, and why. You can add photos as an example.
+title: "[Arena] "
+labels: ["arena"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping to make the arenas better!
+        **Please use one form for each arena.** Then every arena can be improved and closed on its own.
+        Everything you post here is public, photos too, so leave out private things such as your address.
+  - type: input
+    id: arena
+    attributes:
+      label: Which arena is it?
+      description: The name as you see it in the Arenas tab of the game.
+      placeholder: "For example: Saltwreck"
+    validations:
+      required: true
+  - type: input
+    id: pack
+    attributes:
+      label: Which map pack is it from?
+      description: Leave this empty if you don't know.
+      placeholder: "For example: Claude AI"
+  - type: input
+    id: place
+    attributes:
+      label: Where in the arena?
+      description: Leave this empty if it is about the whole arena.
+      placeholder: "For example: the red base, on the stairs to the flag"
+  - type: textarea
+    id: what
+    attributes:
+      label: What should be improved?
+      description: Tell us how it is now, and how you would like it to be.
+      placeholder: "For example: the stairs are too narrow for two players. Make them twice as wide"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why should it be improved?
+      description: For example because it is unfair, you get stuck, you can't reach the flag, it is too dark, or it doesn't look real.
+      placeholder: "For example: one defender can block the only way to the flag, so nobody can score"
+    validations:
+      required: true
+  - type: upload
+    id: photos
+    attributes:
+      label: Photos or screenshots
+      description: A screenshot of the place, or a real photo that shows how it could look. Drag them here, or click to choose them. Only use pictures that you made yourself or may share.
+    validations:
+      required: false
+      accept: ".png,.jpg,.jpeg,.gif,.webp,.mp4,.mov"
+  - type: input
+    id: version
+    attributes:
+      label: Mode and version of the game
+      description: You find the version at the top right of the menu. It shows us if the arena has changed since then.
+      placeholder: "For example: Capture the flag, version 1.3"
