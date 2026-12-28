@@ -124,7 +124,7 @@ When you choose an Assault arena, the menu shows you the objectives before you s
 
 There are four kinds of objectives:
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;What you see&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Attack | Defend |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;What&nbsp;you&nbsp;see&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Attack | Defend |
 |---|---|---|
 | <img src="docs/objectives/ring.jpg" width="240" alt="A fighter stands in a gold ring that slowly fills up"><br>**A gold ring** | Stand in it until the time is full. | Step into the ring too, or shoot them. |
 | <img src="docs/objectives/switch.jpg" width="240" alt="A fighter stands next to a valve"><br>**Switches, winches, valves or levers** | Stand next to each one for a few seconds, in any order. | Shoot them away from it. |
