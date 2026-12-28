@@ -13,6 +13,12 @@ const HUB = (() => {
     team(c, m) { const w = m.w === 'B' ? 'B' : 'A'; if (c.watch || c.team === w || versus(this.cfg)) return; if (this.count(w, c) >= Math.ceil(this.cfg.size / 2)) return c.send?.({ t: 'no', why: 'team' }); c.team = w; this.tell(); },
     arena(c, m) { if (c.arena === !!m.in) return; c.arena = !!m.in; if (c.arena && this.host === c.id) this.beat = Date.now() + 8000; if (!c.arena && this.on && this.host === c.id && [...this.who.values()].some(o => o !== c && o.arena)) this.next(c); this.tell(); },
     beat(c) { if (this.host === c.id) this.beat = Math.max(this.beat, Date.now()); },
+    // a line of text: to everybody, or only to your own team. Who gets it is decided here, and the name is the one the lobby knows
+    say(c, m) {
+      const s = str(m.s, 100), now = Date.now(); if (!s) return; c.said = (c.said || []).filter(t => now - t < 5000); if (c.said.length >= 4) return c.send?.({ t: 'no', why: 'fast' }); c.said.push(now);
+      const mine = this.ring(c), a = m.a || !this.on || !mine ? 1 : 0; for (const o of this.who.values()) if (a || this.ring(o) === mine) o.send?.({ t: 'say', i: c.id, a, s });
+    },
+    typ(c, m) { const mine = this.ring(c); if (this.on && mine) for (const o of this.who.values()) if (o !== c && this.ring(o) === mine) o.send?.({ t: 'typ', i: c.id, on: m.on ? 1 : 0 }); },
     sig(c, m) { const o = this.who.get(m.to); if (o && o !== c && m.d && typeof m.d === 'object') o.send?.({ t: 'sig', i: c.id, d: m.d }); },
     s(c, m) { if (!nums(m.s, 12)) return; const o = { t: 's', i: c.id, n: m.n, s: m.s }; if (this.host === c.id) { o.r = m.r; if (Array.isArray(m.b) && m.b.length <= 16 && m.b.every(b => nums(b, 12))) o.b = m.b; if (m.h && typeof m.h === 'object') o.h = m.h; } this.pass(c, m, o); },
     e(c, m) { if (Array.isArray(m.e) && m.e.length < 200) this.pass(c, m, { t: 'e', i: c.id, e: m.e }); }
@@ -25,6 +31,7 @@ const HUB = (() => {
       for (const p of was?.P || []) this.who.set(p.id, { id: p.id, no: ++this.no, name: p.nm, f: p.f, team: p.tm, watch: !!p.w, want: p.nx, arena: p.a, send: null, till: Date.now() + 20000, quota: 300 }); this.timer = setInterval(() => this.second(), 1000);
     }
     stop() { clearInterval(this.timer); this.who.clear(); }
+    ring(c) { return circle({ on: this.on, m: this.cfg.m }, { w: c.watch, tm: c.team }); }
     get room() { const c = this.cfg; return !versus(c) ? c.size : c.bt ? c.size - c.bt : c.size >> 1; } // how many people fit in
     fit() { const c = this.cfg, n = this.players(); if (!versus(c)) c.size = Math.max(c.size, n + n % 2); else { if (c.bt) c.bt = Math.max(1, Math.min(c.bt, 16 - n, 14)); c.size = Math.min(16, Math.max(c.size, c.bt ? c.bt + Math.max(2, n) : n * 2)); } } // nobody who is in falls out because of a change
     count(t, but) { let n = 0; for (const c of this.who.values()) if (c !== but && !c.watch && c.team === t) n++; return n; }

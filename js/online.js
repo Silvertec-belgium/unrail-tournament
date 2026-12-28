@@ -26,9 +26,9 @@ const NET = {
   },
   got(m) {
     const g = this.game; switch (m.t) {
-      case 's': return g?.state(m); case 'e': return g?.news(m); case 'sig': return void (g && m.d && typeof m.d === 'object' && this.links.got(m.i, m.d));
-      case 'room': { this.state = 'on'; const first = !g; if (first) { this.game = new Game(); this.wait = null; } this.game.take(m); if (first) this.link('in'); break; }
-      case 'no': if (m.why === 'team') this.say('That team is full'); else if (g) this.say(m.why === 'seats' ? 'There are enough spectators' : 'All places for players are taken'); else if (!g) { this.shut(); this.link('full', m.why); } break;
+      case 's': return g?.state(m); case 'e': return g?.news(m); case 'say': return void (g && TALK.got(m)); case 'typ': return void (g && TALK.typing(m)); case 'sig': return void (g && m.d && typeof m.d === 'object' && this.links.got(m.i, m.d));
+      case 'room': { this.state = 'on'; const first = !g; if (first) { this.game = new Game(); this.wait = null; VOX.enter(); } this.game.take(m); TALK.room(first); if (first) this.link('in'); break; }
+      case 'no': if (m.why === 'fast') this.say('Not so fast. That message was not sent.'); else if (m.why === 'team') this.say('That team is full'); else if (g) this.say(m.why === 'seats' ? 'There are enough spectators' : 'All places for players are taken'); else if (!g) { this.shut(); this.link('full', m.why); } break;
     } this.on();
   },
   open(cfg) { this.quit(); this.lines(); this.boss = this.me; this.hub = new HUB(this.me, cfg); this.hub.hi(this.me, this.hello(false), o => this.toMe(o)); }, // host a match
@@ -41,7 +41,7 @@ const NET = {
   },
   shut() { const l = this.links; this.links = null; this.hub?.stop(); this.hub = null; this.boss = ''; this.wait = null; this.early = {}; l?.stop(); if (this.state === 'lost') this.state = 'on'; },
   quit() { if (this.game || this.links) this.drop(); },
-  drop(why) { const g = this.game; this.game = null; g?.stop(); this.shut(); if (why) this.say(why); this.on(); }
+  drop(why) { const g = this.game; this.game = null; g?.stop(); this.shut(); if (g) TALK.leave(); VOX.leave(); if (why) this.say(why); this.on(); }
 };
 class Game {
   constructor() { this.cfg = null; this.host = false; this.boss = ''; this.P = []; this.q = []; this.acc = this.acc2 = 0; this.m = null; this.first = 0; this.no = 0; this.tm = 'A'; this.seen = {}; }
