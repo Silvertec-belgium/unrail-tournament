@@ -1,5 +1,5 @@
 // Lines between the pages of the players (WebRTC), straight from computer to computer. At home they stay on your own network.
-// The first line of a new player is made by hand: the host gives an invite, the player gives a reply. All other lines are arranged over that one.
+// The first line of a new player needs an invite from the host and a reply from the player: an invite server passes them on (meet.js), or people do it by hand. All other lines are arranged over that one.
 // Channels: "s" positions, where a late one may be lost; "e" shots and hits, all of them and in order; "h" talk with the lobby. Voices come on top of that (voice.js).
 const ICE = { iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }] }, CARD = 'KT11-'; // stun: tells a computer its own address on the internet; only needed for players outside your home
 // plain letters, digits, + and /: chat programs turn _ and * into italics and bold
@@ -36,7 +36,7 @@ class Links {
   // now and then a browser is not ready to make a connection yet, and half a second later it is
   async invite(nm, home, n = 3) { for (;;) try { return await this.invite1(nm, home); } catch (e) { if (--n < 1) throw e; await new Promise(r => setTimeout(r, 500)); } }
   async reply(o, nm, home, n = 3) { for (;;) try { return await this.reply1(o, nm, home); } catch (e) { if (--n < 1) throw e; await new Promise(r => setTimeout(r, 500)); } }
-  async invite1(nm, home) { const k = word(8), l = this.blank(''); l.hand = 1; if (this.open.size > 14) { const [q, old] = this.open.entries().next().value; this.open.delete(q); old.pc.close(); } l.pc = new RTCPeerConnection(ICE); this.wire(l); this.open.set(k, l); try { await l.pc.setLocalDescription(); } catch (e) { this.open.delete(k); this.shut(l); throw e; } await gathered(l.pc); return card.write({ t: 'i', k, i: this.me, nm }, l.pc.localDescription.sdp, home); }
+  async invite1(nm, home) { const k = word(8), l = this.blank(''); l.hand = 1; if (this.open.size > 34) { const [q, old] = this.open.entries().next().value; this.open.delete(q); old.pc.close(); } l.pc = new RTCPeerConnection(ICE); this.wire(l); this.open.set(k, l); try { await l.pc.setLocalDescription(); } catch (e) { this.open.delete(k); this.shut(l); throw e; } await gathered(l.pc); return card.write({ t: 'i', k, i: this.me, nm }, l.pc.localDescription.sdp, home); }
   async reply1(o, nm, home) { this.drop(o.i); const l = this.blank(o.i); l.hand = 1; l.far = card.far(o); l.pc = new RTCPeerConnection(ICE); this.wire(l); this.L.set(o.i, l); await l.pc.setRemoteDescription({ type: 'offer', sdp: card.sdp(o) }); await l.pc.setLocalDescription(); await gathered(l.pc); return card.write({ t: 'r', k: o.k, i: this.me, nm }, l.pc.localDescription.sdp, home); }
   async accept(o) { const l = this.open.get(o.k); if (!l) return false; this.open.delete(o.k); this.drop(o.i); l.id = o.i; l.at = performance.now(); l.mine = 1; l.far = card.far(o); this.L.set(o.i, l); await l.pc.setRemoteDescription({ type: 'answer', sdp: card.sdp(o) }); return true; }
   // people need time to copy and paste, and a browser stops trying after some seconds: so keep trying until the other side is there

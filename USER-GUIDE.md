@@ -12,7 +12,7 @@ Everything you can do in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.githu
 6. [Fighters](#6-fighters)
 7. [Bots](#7-bots)
 8. [Announcers, fast kills and killing sprees](#8-announcers-fast-kills-and-killing-sprees)
-9. [Play with friends](#9-play-with-friends)
+9. [Play online](#9-play-online)
 10. [Talk and chat](#10-talk-and-chat)
 11. [Watch a match](#11-watch-a-match)
 12. [Options: keys, mouse, graphics, HUD, sound and voice](#12-options-keys-mouse-graphics-hud-sound-and-voice)
@@ -40,7 +40,7 @@ The start screen has four buttons:
 |---|---|
 | **Play** | Starts a match against bots |
 | **Spectate** | [Watch](#11-watch-a-match) a match between bots |
-| **Host a match** | Start an [online match](#9-play-with-friends) for your friends |
+| **Host a match** | Start an [online match](#9-play-online), for friends or for everybody |
 | **Join a match** | Join the online match of a friend |
 
 The tabs at the top take you to the fighters, the weapons, the arenas and the options. You can open them during a match too, under **Esc**. At the top right you see which version of the game you have.
@@ -258,33 +258,68 @@ At the start of a match the announcer says "Mayhem!". The first kill of a match 
 
 ![The scoreboard of an online match in Fairweather, with a number for each teammate](docs/scoreboard.jpg)
 
-## 9. Play with friends
+## 9. Play online
 
-You can play with up to 16 people. The computers talk straight to each other, without a server and without an account. **Everybody needs the same version of the game**, in the browser or from the ZIP. You find the version number at the top right of the menu.
+You can play with up to 16 people, without an account. **Everybody needs the same version of the game**, in the browser or from the ZIP. You find the version number at the top right of the menu.
 
-**If you host**
+### Join a match
 
-1. Click **Host a match**, choose the arena and the rules, and open the lobby.
-2. Click **Copy an invite** and send the code to your friend, in any chat or mail. One invite is for one player.
-3. Your friend sends a reply code back. Paste it and click **Let them in**.
-4. Do the same for every friend, and click **Start match**.
+Click **Join a match**. You see all public matches: the mode, normal weapons or instagib, the arena, and how many players there are. Choose a mode, only instagib, or search by name.
 
-**If you join**
+![The list of public matches, with the mode, weapons, arena and number of players](docs/join.jpg)
 
-1. Click **Join a match**, paste the invite code and click **Use this invite**.
-2. Click **Copy the reply** and send the code back to the host. Keep the page open: you are in as soon as the host has pasted it.
+- Click **Join** and you are in, also when the match has already started.
+- **A lock** means that the match asks for a code. You get it from the host.
+- Is a match full? Then you can **Watch**.
+
+**Did you get an invite link?** Open it, choose your name and fighter, and click **Join**. If you play from the ZIP, paste the link under **Got an invite?**.
+
+![The page that opens with an invite link, with the arena, the match and a button to join](docs/invitation.jpg)
+
+### Host a match
+
+1. Click **Host a match** and choose who can join:
+
+   | | In the public list? | Who can join |
+   |---|---|---|
+   | **Public** | Yes | Everybody |
+   | **Public with a code** | Yes, with a lock | Whoever knows your code, or has your link |
+   | **Private** | No | Only whoever has your link |
+
+2. Choose the arena and the rules, and open the lobby.
+3. Click **Copy the link** and send it to your friends. It is the same link for everybody.
+4. Click **Start match**. Players can still join later.
 
 | Host a match | The lobby |
 |---|---|
-| ![The page to host a match, with the arena, mode and rules](docs/host.jpg) | ![The lobby, with a bar to let friends in, the two teams and the chat](docs/lobby.jpg) |
+| ![The page to host a match: public, public with a code or private](docs/host.jpg) | ![The lobby, with the invite link, the two teams and the chat](docs/lobby.jpg) |
 
+- **Ask me first:** you decide about everybody who wants to join. During the match you see the question under **Players** in the menu.
+- **Change:** make your match public or private, also while you are in the lobby.
+- **Remove:** takes a player out of the match. They can't come back into it with the same browser.
+- **New link:** the old link stops working. Whoever is in stays in.
+- If you leave, another player becomes the host, and the link keeps working.
 - Bots fill the empty places. In the team modes you can also choose **Humans versus bots**: all people in one team.
 - Until the match starts, everybody can change between playing and watching.
+
+### Your own invite server
+
+The game comes with a standard server for the list and the links. You don't have to do anything for it. If you want to be independent, you can [set up your own](server/README.md), also for free.
+
+Add it under **Options**, **Sound and more**, **Invite server**. The game tests the address and remembers it. The server you choose there is used for the matches you host. Under **Join** you see the public matches of all your servers.
+
+![The invite servers in the options: the standard server and your own](docs/options-servers.jpg)
+
+If a link uses a server that you don't know, the game first shows you its address. It contacts that server only when you agree.
+
+### Does it not work?
+
 - At home, everybody has to be on the same network, not on a guest Wi-Fi.
 - Over the internet it works with most home connections. Some company, school and mobile networks block it.
-- Does it not work at home? The host and the player can fill in **My address at home** under **Help with connecting**, before they make the codes.
+- **Without the server:** if it doesn't answer, you can still let friends in by hand. In the lobby, click **Connect by hand** and **Copy an invite**. Your friend pastes that code under **Got an invite?** and sends you the reply code back. Paste it and click **Let them in**. One code is for one player.
+- Does that not work at home either? The host and the player can fill in **My address at home** under **Help with connecting**, before they make the codes.
 
-> Play with people you trust. The computers connect directly, so the other players can find out your internet address (IP address). The codes contain it too, so don't post them in public. There is no protection against cheating.
+> The computers of the players connect directly, so the other players can find out your internet address (IP address). In a public match these are people you don't know. If you don't want that, play a private match with people you trust. There is no protection against cheating.
 
 ## 10. Talk and chat
 
@@ -539,7 +574,7 @@ All Assault arenas are for up to 16 players.
 | Double-clicking `index.html` doesn't start the game | Unzip the whole ZIP first, and keep all files in the same folder |
 | Nobody hears you | Look at your microphone at the top left of the match. Is it crossed out? Press **V**. If the menu says that your browser blocks the microphone, click the icon in front of the address of the page and allow it. Then test it under **Options**, **Voice and chat**, **Microphone** |
 | A player says "no voice" | There is no direct line between your two computers, for example because of a company network. You can still chat |
-| Your friend can't join | Check that you both have the same version number at the top right of the menu, and make a new invite. One invite works for one player. See also the tips under [Play with friends](#9-play-with-friends) |
+| Your friend can't join | Check that you both have the same version number at the top right of the menu, and that the match is not full. If a link doesn't work any more, ask the host for the new one. See also the tips under [Play online](#does-it-not-work) |
 
 Chrome, Edge and Firefox were tested. Safari, phones and tablets were not.
 
