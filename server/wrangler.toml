@@ -1,0 +1,29 @@
+# The settings of the invite server. Nothing in here is secret.
+name = "unrail"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+
+[[durable_objects.bindings]]
+name = "LIST"
+class_name = "List"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Lobby", "List"]
+
+# Limits for one visitor in a minute: new lobbies, and visits to the list or to a lobby
+[[ratelimits]]
+name = "HOSTS"
+namespace_id = "4101"
+simple = { limit = 12, period = 60 }
+
+[[ratelimits]]
+name = "VISITS"
+namespace_id = "4102"
+simple = { limit = 60, period = 60 }
