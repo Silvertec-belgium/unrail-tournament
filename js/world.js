@@ -181,6 +181,17 @@ function prune(meta, all, S, B) { // the bots' paths that now run into those thi
   const free = (i, j) => { const n = Math.ceil(W[i].distanceTo(W[j]) / .25), p = V(); let y = null; for (let k = 0; k <= n; k++) { p.lerpVectors(W[i], W[j], k / n); if (!near(p, 0, 1.4, .5)) { y = null; continue; } ray.origin.set(p.x, p.y + .75, p.z); const h = all.raycastFirst(ray, T.DoubleSide); if (h && h.distance < 1.6) { if (y !== null && h.point.y - y > .5) return false; y = p.y = h.point.y; } if (near(p, 1.02, 1.4, .38)) return false; } return true; };
   let E = meta.we.filter(e => e[2] || free(e[0], e[1])); const up = W.map((_, i) => i), root = i => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }, n = {}; for (const e of E) up[root(e[0])] = root(e[1]); W.forEach((_, i) => { const r = root(i); n[r] = (n[r] || 0) + 1; }); E = E.filter(e => n[root(e[0])] > 8); const id = new Map(); for (const e of E) for (const i of [e[0], e[1]]) id.set(i, 0); const keep = [...id.keys()].sort((x, y) => x - y); keep.forEach((v, i) => id.set(v, i)); meta.cut = [meta.wp.length - keep.length, meta.we.length - E.length]; meta.wp = keep.map(i => meta.wp[i]); meta.we = E.map(e => [id.get(e[0]), id.get(e[1]), ...e.slice(2)]);
 }
+// The long stops while an arena loads, cut into short ones. All of it is work for the graphics card that the first picture would otherwise wait for
+const turn = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
+// Its pictures go to the graphics card a few at a time, and the page gets a turn in between
+async function feed(sc, ren) { const L = new Set(), add = t => { if (t?.isTexture && !t.isRenderTargetTexture && t.image && t.version > 0) L.add(t); }; sc.traverse(o => { for (const m of [].concat(o.material || [])) { for (const k in m) add(m[k]); for (const k in m.uniforms) add(m.uniforms[k].value); } }); let t = performance.now(); for (const x of L) { ren.initTexture(x); if (performance.now() - t > 8) { await turn(); t = performance.now(); } } }
+// The programs for its mirror picture are made side by side. on puts the arena in the state in which that picture is taken, and gives back how to undo it
+async function ahead(sc, ren, on) {
+  const rt = new T.WebGLCubeRenderTarget(4, { type: T.HalfFloatType }), was = ren.getRenderTarget(), tm = ren.toneMapping, l = [], off = on(); try { ren.toneMapping = T.NoToneMapping; ren.setRenderTarget(rt); l.push(...ren.compile(sc, new T.PerspectiveCamera())); } catch (e) { console.warn(e); } finally { ren.setRenderTarget(was); ren.toneMapping = tm; off(); rt.dispose(); }
+  for (const end = performance.now() + 30000; performance.now() < end && !l.every(m => { const p = ren.properties.get(m).currentProgram; return !p || p.isReady(); });) await new Promise(r => setTimeout(r, 15));
+}
+// Another arena may be on the screen meanwhile, and that one keeps its own fog
+const shown = sc => { if (typeof scene !== 'undefined' && scene?.use && scene !== sc) scene.use(); };
 async function loadWorld(k, ren) {
   const w = WORLD[k], [g, meta] = await Promise.all([glb(`pk/m_${k}.glb`), asset(`m_${k}.json`).then(u => fetch(u)).then(r => r.json())]), B = p => V(p[0], p[2], -p[1]); w.dir = meta.sun ? B(meta.sun).normalize() : V(.3, 1, .2).normalize(); SUND[k] = w.dir.toArray();
   const pic = (f, d) => new Promise(r => { const t = TL.load(f, () => r(t), undefined, () => r(d)); t.flipY = false; t.channel = 1; t.anisotropy = 4; t.minFilter = T.LinearFilter; t.generateMipmaps = false; }), none = new T.DataTexture(new Uint8Array(4), 1, 1); none.needsUpdate = true; const [lm, sm] = await Promise.all([pic(`m_${k}_lm.webp`, none), meta.sun ? pic(`m_${k}_sun.webp`, none) : none]), [ev, la] = meta.sun2 ? await Promise.all([pic(`m_${k}_eve.webp`, none), pic(`m_${k}_lamp.webp`, none)]) : []; if (ev) WX.em = [];
@@ -203,8 +214,9 @@ async function loadWorld(k, ren) {
   if (k === 'moss') sc.add(water(-.62, 46.6, 32, ren), flakes(260, [50, 16, 50], 0xf0e8a8, .018, .12), ...(meta.shafts || []).map(([a, b]) => shaft(B(a), B(b), .7, 2.6, 0xffe2a0, .07)));
   if (k === 'ember') { const m = energy(`vec3 p=vec3(q.xz*.10,t*.03);float f=fbm(p+fbm(p*2.+vec3(0.,0.,t*.02))*1.4);float cr=smoothstep(.30,.45,f);float vein=exp(-abs(f-.44)*46.);float g=.75+.5*fbm(q.xzz*.9+t*.05);c=mix(vec3(.95,.15,.012)*g,vec3(.030,.012,.012)*g,cr)+vec3(1.5,.34,.04)*vein*.75;o=1.;`); m.transparent = false; m.blending = T.NormalBlending; m.depthWrite = true; const l = new T.Mesh(new T.PlaneGeometry(420, 320).rotateX(-PI / 2), m); l.position.y = -5; sc.add(l, ash(700, [60, 26, 60], 0xff6a20, .035)); }
   if (k === 'sluice') sc.add(ash(420, [60, 24, 40], 0xffd8a0, .022)); if (k === 'vesper') sc.add(ash(200, [60, 24, 50], 0xbfd8ff, .016));
+  if (!sc.wx) { shown(sc); await feed(sc, ren); await ahead(sc, ren, () => { const c = sun.castShadow; sun.castShadow = false; return () => { sun.castShadow = c; }; }); sc.use(); }
   if (sc.wx) wxEnv(sc, ren, B, meta); else { const pm = new T.PMREMGenerator(ren), cr = new T.WebGLCubeRenderTarget(128, { type: T.HalfFloatType }), cc = new T.CubeCamera(.1, 400, cr), cs = sun.castShadow; sun.castShadow = false; cc.position.copy(B(meta.probe || [0, 0, 5])); sc.add(cc); const tm = ren.toneMapping; ren.toneMapping = T.NoToneMapping; cc.update(ren, sc); ren.toneMapping = tm; const et = pm.fromCubemap(cr.texture); sc.environment = et.texture; sc.own.push(et); cr.dispose(); sc.remove(cc); sun.castShadow = cs; }
-  stillOf(sc); return sc;
+  stillOf(sc); shown(sc); return sc;
 }
 
 // Every arena has its own building materials, light colour and weather: no two share a wall, a trim and a lamp

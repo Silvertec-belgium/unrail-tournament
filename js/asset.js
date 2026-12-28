@@ -8,7 +8,7 @@ const asset = (() => {
   const piece = async f => { const q = FILES[f]; if (!q) throw new Error('No such piece: ' + f); const [v, n] = q.split(' '); if (!left) since = performance.now(); left += +n; try { for (let i = 0; ; i++) try { return await once(f, v); } catch (e) { if (i > 3 || location.protocol === 'file:') throw e; await new Promise(r => setTimeout(r, 600 * 2 ** i)); } } finally { left -= n; } }; // a bad connection gets five chances
   const get = f => done[f] ||= (async () => { const [zipped, data] = await piece(f), type = MIME[f.split('.').pop()]; let b = new Blob([bytes(data)], { type }); if (zipped) b = new Blob([await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()], { type }); return URL.createObjectURL(b); })().catch(e => { delete done[f]; throw e; });
   // the loading texts say how much is still on its way, but only when that takes longer than a moment
-  setInterval(() => { const s = left && performance.now() - since > 900 ? `${left < 1e6 ? 'less than 1' : Math.round(left / 1e6)} MB to go` : ''; for (const i of ['lt', 'pload', 'mwait']) { const e = document.getElementById(i); if (e && (e.dataset.mb || '') !== s) e.dataset.mb = s; } }, 250);
+  setInterval(() => { const s = left && performance.now() - since > 900 ? `${left < 1e6 ? 'less than 1' : Math.round(left / 1e6)} MB to go` : ''; for (const e of document.querySelectorAll('#lt,.ldt')) if ((e.dataset.mb || '') !== s) e.dataset.mb = s; }, 250);
   return get;
 })();
 const picture = (e, f) => { e.dataset.f = f; asset(f).then(u => { if (e.dataset.f === f) e.src = u; }, console.warn); };
