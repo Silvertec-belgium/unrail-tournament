@@ -1,0 +1,13 @@
+{
+  "name": "unrail",
+  "private": true,
+  "type": "module",
+  "description": "The invite server of UNR[AI]L TOURNAMENT",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
