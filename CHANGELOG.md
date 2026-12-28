@@ -4,6 +4,42 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.2 (28 December 2026)
+
+**Talk to your team, chat with everybody.** Online matches now have voice and chat, in the match and in the lobby. The [user guide](USER-GUIDE.md#10-talk-and-chat) explains how it works.
+
+![A match in which two teammates talk, one is typing, and you type a line to your team](docs/talk.jpg)
+
+**Voice**
+- Your microphone is always on, but it sends only when you speak. **V** turns it off and on. You can also choose to hold a key while you talk.
+- In a match only your team hears you, in the lobby everybody. A Deathmatch has no voices.
+- You see who is talking in one short line at the top left, also when the whole team talks at once.
+- The sound of the game gets softer while somebody talks to you.
+
+**Chat**
+- **T** types to your team and **Enter** to everybody. You can keep looking around and shooting while you type.
+- **The message wheel:** hold **C** and choose one of eight sentences. They change with the mode, and in Assault they name the objective.
+- **Your own messages:** put a sentence on a key, for every mode or for one mode. It can fill in your health or your weapon.
+
+![The message wheel in Capture the flag, with eight sentences around the crosshair](docs/message-wheel.jpg)
+
+**You decide what you hear and read**
+- Set the volume of every teammate, or mute their voice, their chat or both. You can do this in the menu, in the lobby, and with **Tab** and a number.
+- Three switches turn off your microphone, all voices or all chat at once.
+- **Options** has a new page **Voice and chat**, and the HUD page has a new part for what you see on the screen.
+
+![The menu during a match, with the volume and the mute buttons of every player](docs/players-menu.jpg)
+
+**The lobby**
+- It is a lot more compact: one bar to let friends in, the two teams, and the chat beside them.
+
+![The lobby, with a bar to let friends in, the two teams and the chat](docs/lobby.jpg)
+
+**Also**
+- The menu during a match shows its explanation under the buttons again.
+
+**Playing online:** everybody in the match needs version 1.2. Someone with an older version gets a message about it. Voice was tested with several players on one computer, not yet between real computers over the internet. Does something not work? [Tell us](https://github.com/Silvertec-belgium/unrail-tournament/issues/new?template=report-a-problem.yml).
+
 ## 1.1 (27 December 2026)
 
 A big version about fair matches: better places for weapons, health and players, teams you can tell apart, and Assault rounds in which the defenders have a chance.

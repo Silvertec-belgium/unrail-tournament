@@ -1,7 +1,7 @@
 // Lines between the pages of the players (WebRTC), straight from computer to computer. At home they stay on your own network.
 // The first line of a new player is made by hand: the host gives an invite, the player gives a reply. All other lines are arranged over that one.
-// Channels: "s" positions, where a late one may be lost; "e" shots and hits, all of them and in order; "h" talk with the lobby.
-const ICE = { iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }] }, CARD = 'KT10-'; // stun: tells a computer its own address on the internet; only needed for players outside your home
+// Channels: "s" positions, where a late one may be lost; "e" shots and hits, all of them and in order; "h" talk with the lobby. Voices come on top of that (voice.js).
+const ICE = { iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }] }, CARD = 'KT11-'; // stun: tells a computer its own address on the internet; only needed for players outside your home
 // plain letters, digits, + and /: chat programs turn _ and * into italics and bold
 const b64 = { on: a => btoa(String.fromCharCode(...a)).replace(/=+$/, ''), off: s => Uint8Array.from(atob(s), c => c.charCodeAt(0)) };
 const card = { // a connection description as one short piece of text
@@ -27,8 +27,8 @@ class Links {
   blank(id) { return { id, pc: null, ok: false, ms: 0, tries: this.tr[id] || 0, ice: [], at: performance.now() }; }
   wire(l) {
     const pc = l.pc, chan = (k, id, o) => {
-      const c = l[k] = pc.createDataChannel(k, { negotiated: true, id, ...o }); c.onopen = () => { if (l.ok || l.dead || !['s', 'e', 'h'].every(q => l[q].readyState === 'open') || this.L.get(l.id) !== l) return; l.ok = true; l.at = performance.now(); this.tr[l.id] = 0; this.ping(l); this.up(l.id); }; c.onclose = () => this.lost(l);
-      c.onmessage = e => { if (typeof e.data !== 'string' || e.data.length > 65536 || this.L.get(l.id) !== l) return; l.at = performance.now(); let m; try { m = JSON.parse(e.data); } catch { return; } if (!m || typeof m !== 'object') return; if (k === 'h') return m.t === 'bye' ? this.lost(l) : this.hub(l.id, m); if (m.t === 'p') return void this.out(l, 's', { t: 'q', n: m.n }); if (m.t === 'q') { const d = performance.now() - num(m.n, 0, 1e12); if (d >= 0 && d < 5000) l.ms = l.ms ? l.ms * .7 + d * .3 : Math.max(.1, d); return; } if (m.t === 's' || m.t === 'e') { m.i = l.id; this.hear(m); } };
+      const c = l[k] = pc.createDataChannel(k, { negotiated: true, id, ...o }); c.onopen = () => { if (l.ok || l.dead || !['s', 'e', 'h'].every(q => l[q].readyState === 'open') || this.L.get(l.id) !== l) return; l.ok = true; l.at = performance.now(); this.tr[l.id] = 0; this.ping(l); this.up(l.id); if (this.L.get(l.id) === l) VOX.join(l); }; c.onclose = () => this.lost(l);
+      c.onmessage = e => { if (typeof e.data !== 'string' || e.data.length > 65536 || this.L.get(l.id) !== l) return; l.at = performance.now(); let m; try { m = JSON.parse(e.data); } catch { return; } if (!m || typeof m !== 'object') return; if (k === 'h') return m.t === 'bye' ? this.lost(l) : m.t === 'vx' ? VOX.got(l, m) : this.hub(l.id, m); if (m.t === 'p') return void this.out(l, 's', { t: 'q', n: m.n }); if (m.t === 'q') { const d = performance.now() - num(m.n, 0, 1e12); if (d >= 0 && d < 5000) l.ms = l.ms ? l.ms * .7 + d * .3 : Math.max(.1, d); return; } if (m.t === 's' || m.t === 'e') { m.i = l.id; this.hear(m); } };
     }; chan('s', 1, { ordered: false, maxRetransmits: 0 }); chan('e', 2); chan('h', 3);
     pc.onconnectionstatechange = () => { if (pc.connectionState === 'closed' || (pc.connectionState === 'failed' && (l.ok || !l.hand))) this.lost(l); };
   }

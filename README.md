@@ -1,6 +1,6 @@
 # UNR[AI]L TOURNAMENT
 
-A free arena shooter that runs in your browser. Play against bots or online with friends, in 51 arenas and four modes, with normal weapons or instagib. This is version 1.1.
+A free arena shooter that runs in your browser. Play against bots or online with friends, in 51 arenas and four modes, with normal weapons or instagib. This is version 1.2.
 
 ### [▶ Play UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/)
 
@@ -30,7 +30,7 @@ A free arena shooter that runs in your browser. Play against bots or online with
 | **Stormcrown** | **Last Curtain** |
 | ![A castle that floats above a thunderstorm](docs/arena-stormcrown.jpg) | ![A theatre with red seats and a stage](docs/arena-last-curtain.jpg) |
 
-The user guide shows [all 51 arenas](USER-GUIDE.md#12-all-51-arenas).
+The user guide shows [all 51 arenas](USER-GUIDE.md#13-all-51-arenas).
 
 **Choose the time of day and the weather**
 
@@ -43,6 +43,8 @@ The user guide shows [all 51 arenas](USER-GUIDE.md#12-all-51-arenas).
 | ![The fighter Hallow in the Fighters tab](docs/fighters.jpg) | ![The Magpie on a table in the Weapons tab](docs/weapons.jpg) |
 | **Watch a match** | **Host a match for your friends** |
 | ![Following a fighter through the rain in the arena Lantern Row](docs/spectator.jpg) | ![The page to host a match, with the arena, mode and rules](docs/host.jpg) |
+| **Talk and chat with your team** | **The lobby** |
+| ![A match in which two teammates talk, one is typing, and you type a line to your team](docs/talk.jpg) | ![The lobby, with a bar to let friends in, the two teams and the chat](docs/lobby.jpg) |
 
 ## What is in it
 
@@ -51,6 +53,7 @@ The user guide shows [all 51 arenas](USER-GUIDE.md#12-all-51-arenas).
 - Bots at five levels, from Noob to Godlike, who play as a team
 - Matches with up to 16 players
 - Online matches by invite code, straight from computer to computer, without a server
+- Team voice and chat, in the match and in the lobby, with a mute button for every player
 - Spectator mode with four views
 - Dawn, day, dusk and night, with sun, clouds, rain, thunderstorms, snow or fog
 - A test that finds the best graphics settings for your computer
@@ -65,7 +68,7 @@ The user guide shows [all 51 arenas](USER-GUIDE.md#12-all-51-arenas).
 2. Unzip the whole file.
 3. Open the folder and double-click `index.html`.
 
-Keep the folder together: `index.html` needs the files next to it. You don't have to install anything, and the game works without an internet connection. Every big version, such as 1.1, also has its own page with a download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases).
+Keep the folder together: `index.html` needs the files next to it. You don't have to install anything, and the game works without an internet connection. Every big version, such as 1.2, also has its own page with a download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases).
 
 ## What you need
 
@@ -97,6 +100,8 @@ This is the short version. The **[full user guide](USER-GUIDE.md)** explains eve
 | **Tap a direction twice** | Dodge |
 | **Mouse wheel**, or **1** to **9**, **0**, **-** and **=** | Choose a weapon |
 | **Tab** | Scoreboard |
+| **V** | Microphone off and on, in an online match |
+| **T**, **Enter** and **C** | Type to your team, type to everybody, and ready-made messages |
 | **Esc** | Menu |
 
 You can change all keys, and choose between QWERTY, AZERTY and QWERTZ.
@@ -112,6 +117,8 @@ You can change all keys, and choose between QWERTY, AZERTY and QWERTZ.
 
 **Play with friends:** click **Host a match**, send every friend their own invite code, and paste the code that they send back. The user guide explains it [step by step](USER-GUIDE.md#9-play-with-friends).
 
+**Talk and chat:** in a match your team hears you, and in the lobby everybody does. You can mute every player, turn voice or chat off completely, and put your own messages on keys. See [Talk and chat](USER-GUIDE.md#10-talk-and-chat).
+
 ## Report a problem or share an idea
 
 Everything helps to make the game better, small things too.
@@ -126,6 +133,8 @@ You need a free GitHub account, and what you post is public. The [roadmap](ROADM
 ## Privacy
 
 The game has no accounts, no cookies and no trackers. Your settings stay in your own browser. When you play online, the computers connect directly, so the other players can find out your internet address (IP address). To make that connection, the game asks a public server of Cloudflare for your address. That happens only when you host or join a match.
+
+The game uses your microphone only after you click **Turn on** and allow it in your browser. Your voice goes straight to the computers of your team, or of everybody in the lobby. Voices and chat are not recorded, and they don't pass through a server.
 
 ## Credits and licences
 

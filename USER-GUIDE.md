@@ -13,10 +13,11 @@ Everything you can do in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.githu
 7. [Bots](#7-bots)
 8. [Announcers, fast kills and killing sprees](#8-announcers-fast-kills-and-killing-sprees)
 9. [Play with friends](#9-play-with-friends)
-10. [Watch a match](#10-watch-a-match)
-11. [Options: keys, mouse, graphics, HUD and sound](#11-options-keys-mouse-graphics-hud-and-sound)
-12. [All 51 arenas](#12-all-51-arenas)
-13. [Something doesn't work?](#13-something-doesnt-work)
+10. [Talk and chat](#10-talk-and-chat)
+11. [Watch a match](#11-watch-a-match)
+12. [Options: keys, mouse, graphics, HUD, sound and voice](#12-options-keys-mouse-graphics-hud-sound-and-voice)
+13. [All 51 arenas](#13-all-51-arenas)
+14. [Something doesn't work?](#14-something-doesnt-work)
 
 > **Adults only.** The game shows graphic blood and dismemberment. You can show less of it in the [options](#sound-and-more).
 
@@ -38,7 +39,7 @@ The start screen has four buttons:
 | Button | What it does |
 |---|---|
 | **Play** | Starts a match against bots |
-| **Spectate** | [Watch](#10-watch-a-match) a match between bots |
+| **Spectate** | [Watch](#11-watch-a-match) a match between bots |
 | **Host a match** | Start an [online match](#9-play-with-friends) for your friends |
 | **Join a match** | Join the online match of a friend |
 
@@ -58,6 +59,7 @@ The tabs at the top take you to the fighters, the weapons, the arenas and the op
 | **1** to **9**, **0**, **-** and **=** | Choose a [weapon](#5-weapons) |
 | **Q** | The Gaff |
 | **Tab** | Scoreboard |
+| **T**, **Enter**, **V** and **C** | [Talk and chat](#10-talk-and-chat) in an online match |
 | **Esc** | Menu. Alone, the match pauses. Online, it goes on. In [full screen](#full-screen), hold it to leave full screen |
 
 You can change every key in the [options](#keys), and choose between QWERTY, AZERTY and QWERTZ.
@@ -250,7 +252,7 @@ At the start of a match the announcer says "Mayhem!". The first kill of a match 
 |---|---|
 | ![The words "MASSACRE!!!" in red, with "5 quick kills" below](docs/call-massacre.jpg) | ![The words "Carnage" with "20 kills without dying" below](docs/call-carnage.jpg) |
 
-![The scoreboard of a match in Saltwreck](docs/scoreboard.jpg)
+![The scoreboard of an online match in Fairweather, with a number for each teammate](docs/scoreboard.jpg)
 
 ## 9. Play with friends
 
@@ -259,7 +261,7 @@ You can play with up to 16 people. The computers talk straight to each other, wi
 **If you host**
 
 1. Click **Host a match**, choose the arena and the rules, and open the lobby.
-2. Click **Copy the invite** and send the code to your friend, in any chat or mail. One invite is for one player.
+2. Click **Copy an invite** and send the code to your friend, in any chat or mail. One invite is for one player.
 3. Your friend sends a reply code back. Paste it and click **Let them in**.
 4. Do the same for every friend, and click **Start match**.
 
@@ -270,7 +272,7 @@ You can play with up to 16 people. The computers talk straight to each other, wi
 
 | Host a match | The lobby |
 |---|---|
-| ![The page to host a match, with the arena, mode and rules](docs/host.jpg) | ![The lobby, with a box for the invite and a box for the reply](docs/lobby.jpg) |
+| ![The page to host a match, with the arena, mode and rules](docs/host.jpg) | ![The lobby, with a bar to let friends in, the two teams and the chat](docs/lobby.jpg) |
 
 - Bots fill the empty places. In the team modes you can also choose **Humans versus bots**: all people in one team.
 - Until the match starts, everybody can change between playing and watching.
@@ -280,7 +282,51 @@ You can play with up to 16 people. The computers talk straight to each other, wi
 
 > Play with people you trust. The computers connect directly, so the other players can find out your internet address (IP address). The codes contain it too, so don't post them in public. There is no protection against cheating.
 
-## 10. Watch a match
+## 10. Talk and chat
+
+Online you can talk with your team, and type to your team or to everybody. In the lobby everybody hears and reads everybody. There is no video.
+
+![A match in which two teammates talk, one is typing, and you type a line to your team](docs/talk.jpg)
+
+| Key | What it does |
+|---|---|
+| **V** | Turns your microphone off and on |
+| **T** | Type to your team |
+| **Enter** | Type to everybody |
+| **C** | The message wheel: ready-made sentences |
+| **Tab** and a number | Mutes a teammate, voice and chat together. The same number undoes it |
+
+### Your voice
+
+- **The first time**, the lobby asks if you want to talk. Your browser then asks if the game may use your microphone. You can also only listen.
+- **Your microphone is always on**, but it sends only when you speak. **V** turns it off and on. Do you prefer to hold a key while you talk? You can choose that in the [options](#voice-and-chat).
+- **In a match only your own team hears you.** The other team and the spectators get nothing. A Deathmatch has no voices, only chat.
+- **Spectators** hear only each other. With **T** they type to the other spectators, and with **Enter** to everybody.
+- At the top left you see your microphone, and who is talking. If more than three people talk, you see the first three and a number. A small mark stands above the head of a teammate who talks.
+- The sound of the game gets softer while somebody talks to you.
+
+### Typing
+
+Press **T** or **Enter**, type, and press **Enter** again. **Tab** switches between your team and everybody, and **Esc** stops. Your fighter stands still while you type, but you can still look around and shoot. Your teammates see "typing" above your head.
+
+### Messages without typing
+
+![The message wheel in Capture the flag, with eight sentences around the crosshair](docs/message-wheel.jpg)
+
+- **The message wheel:** hold **C**, move the mouse to a sentence and let go. Or hold **C** and press a number. The sentences follow the mode. In Assault they name the objective of that moment, such as "Go for the sea wall".
+- **Your own messages:** one key sends one sentence. A few are ready: **G** tells your team how much health you have, **B** says "Good game!" to everybody. In the [options](#voice-and-chat) you make your own, for every mode or for one mode.
+
+### Too loud, or too much?
+
+Open the menu with **Esc**. There you see all players. For each teammate you set the volume, or turn off the voice, the chat, or both. For the other team there is only chat. The three switches at the top work for everybody at once: your microphone, all voices and all chat. The lobby has the same buttons.
+
+![The menu during a match, with the volume and the mute buttons of every player](docs/players-menu.jpg)
+
+What you mute stays muted until you leave the match.
+
+> Voices go straight from computer to computer, just like the rest of the game. Nothing is recorded, and there is no server.
+
+## 11. Watch a match
 
 Click **Spectate** on the start screen, or **Watch instead** in the lobby. In a match against bots you find **Watch instead** in the menu, and **Take control** to play again.
 
@@ -293,7 +339,7 @@ Click **Spectate** on the start screen, or **Watch instead** in the lobby. In a 
 | **3** | **Follow a player:** the camera stays behind a player. The mouse buttons choose the next or previous one, and the wheel the distance |
 | **4** | **Through their eyes:** you see what the player sees |
 
-## 11. Options: keys, mouse, graphics, HUD and sound
+## 12. Options: keys, mouse, graphics, HUD, sound and voice
 
 The game remembers your options in your browser. You can also save them to a file and load them on another computer.
 
@@ -360,7 +406,7 @@ This needs a recent browser: Chrome, Edge, Firefox from version 151 or Safari fr
 
 ### HUD
 
-The HUD is what you see on the screen during a match, such as your health, your ammo and the score. Show everything, only the basics or only the crosshair, or choose every part yourself. You can also change the size and the crosshair.
+The HUD is what you see on the screen during a match, such as your health, your ammo and the score. Show everything, only the basics or only the crosshair, or choose every part yourself. You can also change the size and the crosshair. Under **Voice and chat** you choose what you see of voices and chat, and how big the chat text is.
 
 Some parts belong to one kind of match: your health to normal weapons, for example, and the flag line to Capture the flag. The page says which. When you click a part, the example switches to a match that shows it.
 
@@ -370,7 +416,20 @@ Some parts belong to one kind of match: your health to normal weapons, for examp
 
 Volume, the announcer, your player name, and how much blood you want to see: **Full** or **Reduced**. Here you also find who recorded the sounds, and the buttons **Save to a file** and **Load settings**.
 
-## 12. All 51 arenas
+### Voice and chat
+
+![The page Voice and chat in the options, with your own messages open](docs/options-voice.jpg)
+
+The two big switches turn off all voices or all chat. Below them you find:
+
+- **Microphone:** on or off when you join a match, send when you speak or while you hold a key, which microphone, and from which loudness it sends. Say something and look at the bar: green is sent, grey stays with you. **Hear myself** plays your own voice back.
+- **Voices of others:** how loud they are, and if the sound of the game gets softer when somebody talks.
+- **Chat:** messages from everybody, or only from your team.
+- **Message wheel:** click a sentence to change it, for each mode. **Team** or **All** says who gets it.
+- **Your own messages:** click the square to choose a key, and type a sentence. **my health** and **my weapon** are filled in when you send it.
+- **Keys for talking:** other keys for **V**, **T**, **Enter** and **C**.
+
+## 13. All 51 arenas
 
 ![The Arenas tab](docs/arenas.jpg)
 
@@ -465,7 +524,7 @@ All Assault arenas are for up to 16 players.
 | <img src="docs/arenas/tomb.jpg" width="240" alt="Sunless King"> | **Sunless King**<br>He forbade the sun to look at him, so they buried him under a temple and buried the temple under the desert. | 1. Temple door: carry the powder in from the camp<br>2. The way down: pull a stone lever on both galleries<br>3. The coffin: shoot it until the seal breaks |
 | <img src="docs/arenas/keep.jpg" width="240" alt="Wolfgate"> | **Wolfgate**<br>The road up is snowed in, the wolves have the woods, and somebody has lit every fire in the castle. | 1. The gate: two chains, across the bridge<br>2. Portcullis: turn a winch on both walls of the yard<br>3. The pillar: carry the powder into the great hall |
 
-## 13. Something doesn't work?
+## 14. Something doesn't work?
 
 | Problem | What you can do |
 |---|---|
@@ -474,6 +533,8 @@ All Assault arenas are for up to 16 players.
 | Esc leaves full screen | Your browser is too old for this. Update it. See [Full screen](#full-screen) |
 | There is no sound | Click once in the game. Browsers only allow sound after a click. Then look at the volume under **Sound and more** |
 | Double-clicking `index.html` doesn't start the game | Unzip the whole ZIP first, and keep all files in the same folder |
+| Nobody hears you | Look at your microphone at the top left of the match. Is it crossed out? Press **V**. If the menu says that your browser blocks the microphone, click the icon in front of the address of the page and allow it. Then test it under **Options**, **Voice and chat**, **Microphone** |
+| A player says "no voice" | There is no direct line between your two computers, for example because of a company network. You can still chat |
 | Your friend can't join | Check that you both have the same version number at the top right of the menu, and make a new invite. One invite works for one player. See also the tips under [Play with friends](#9-play-with-friends) |
 
 Chrome, Edge and Firefox were tested. Safari, phones and tablets were not.
