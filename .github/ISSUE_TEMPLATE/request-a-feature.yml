@@ -8,6 +8,7 @@ body:
       value: |
         Thanks for helping to make UNR[AI]L TOURNAMENT better!
         Everything you post here is public, so leave out private things such as your address.
+        Would you like an arena that is already in the game to look or play better? Then use [Improve an arena](https://github.com/Silvertec-belgium/unrail-tournament/issues/new?template=improve-an-arena.yml).
   - type: textarea
     id: wish
     attributes:
@@ -22,7 +23,7 @@ body:
       label: What is it about?
       multiple: true
       options:
-        - Arenas
+        - New arenas
         - Modes and rules
         - Weapons
         - Fighters

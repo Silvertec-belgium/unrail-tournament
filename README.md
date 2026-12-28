@@ -128,7 +128,8 @@ Everything helps to make the game better, small things too.
 | | |
 |---|---|
 | **[Report a problem](https://github.com/Silvertec-belgium/unrail-tournament/issues/new?template=report-a-problem.yml)** | Something doesn't work, looks wrong, or is not fair |
-| **[Share an idea](https://github.com/Silvertec-belgium/unrail-tournament/issues/new?template=request-a-feature.yml)** | A new feature, a new arena, or something that could look or play better |
+| **[Improve an arena](https://github.com/Silvertec-belgium/unrail-tournament/issues/new?template=improve-an-arena.yml)** | An arena could look or play better. Tell us which one, what to change and why, and add photos if you like |
+| **[Share an idea](https://github.com/Silvertec-belgium/unrail-tournament/issues/new?template=request-a-feature.yml)** | A new feature, a new arena, or something else that could be better |
 
 You need a free GitHub account, and what you post is public. The [roadmap](ROADMAP.md) shows what is planned. You can also [see what others asked](https://github.com/Silvertec-belgium/unrail-tournament/issues?q=is%3Aissue).
 
