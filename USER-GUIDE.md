@@ -124,7 +124,7 @@ When you choose an Assault arena, the menu shows you the objectives before you s
 
 There are four kinds of objectives:
 
-| What you see | Attack | Defend |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;What you see&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Attack | Defend |
 |---|---|---|
 | <img src="docs/objectives/ring.jpg" width="240" alt="A fighter stands in a gold ring that slowly fills up"><br>**A gold ring** | Stand in it until the time is full. | Step into the ring too, or shoot them. |
 | <img src="docs/objectives/switch.jpg" width="240" alt="A fighter stands next to a valve"><br>**Switches, winches, valves or levers** | Stand next to each one for a few seconds, in any order. | Shoot them away from it. |
@@ -161,7 +161,7 @@ You start with the Pilebuck and the Magpie. You find the other weapons and the a
 
 ![The Weapons tab, with the Magpie on a table](docs/weapons.jpg)
 
-| Key | Weapon | Main fire | Second fire | Damage |
+| Key | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Weapon&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Main fire | Second fire | Damage |
 |:---:|---|---|---|---|
 | 1 | <img src="docs/weapons/pilebuck.jpg" width="240" alt="Pilebuck"><br>**Pilebuck**<br>A hand-held pile driver. Always in your bag, never empty. | Hold to build up pressure. It goes off by itself against a body. Aim at the floor to throw yourself up. | A clap of air that throws people back and turns their shots round. | 28, up to 90 fully charged |
 | 2 | <img src="docs/weapons/magpie.jpg" width="240" alt="Magpie"><br>**Magpie**<br>Sidearm that everybody starts with. Find a second one and you fire both, twice as fast. | One shot at a time, straight and careful. | Faster and a lot wilder. | 17 a shot |
@@ -185,15 +185,15 @@ A weapon that you pick up stays there for the others. You can take each weapon o
 
 You start with 100 health and no armour. Run over something to pick it up. It comes back on the same spot after a while.
 
-| | What | What it does | Comes back after |
-|---|---|---|---|
-| <img src="docs/items/health.jpg" width="200" alt="Health"> | **Health** | 20 health, up to 100 | 20 seconds |
-| <img src="docs/items/small-vial.jpg" width="200" alt="Small vial"> | **Small vial** | 5 health, up to 199 | 30 seconds |
-| <img src="docs/items/big-health-pack.jpg" width="200" alt="Big health pack"> | **Big health pack** | 100 health, up to 199. One in 33 arenas | 100 seconds |
-| <img src="docs/items/armour.jpg" width="200" alt="Armour"> | **Armour** | 50 armour, up to 100 | 30 seconds |
-| <img src="docs/items/heavy-armour.jpg" width="200" alt="Heavy armour"> | **Heavy armour** | 150 armour. One in each arena, three in Long Stare | 60 seconds |
-| <img src="docs/items/ammo.jpg" width="200" alt="Ammo"> | **Ammo** | Rounds for one weapon | 30 seconds |
-| <img src="docs/items/tocsin.jpg" width="200" alt="The Tocsin"> | **The Tocsin** | The big bell, with one shell | 100 seconds |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;What&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What it does | Comes back after |
+|---|---|---|
+| <img src="docs/items/health.jpg" width="200" alt="Health"><br>**Health** | 20 health, up to 100 | 20 seconds |
+| <img src="docs/items/small-vial.jpg" width="200" alt="Small vial"><br>**Small vial** | 5 health, up to 199 | 30 seconds |
+| <img src="docs/items/big-health-pack.jpg" width="200" alt="Big health pack"><br>**Big health pack** | 100 health, up to 199. One in 33 arenas | 100 seconds |
+| <img src="docs/items/armour.jpg" width="200" alt="Armour"><br>**Armour** | 50 armour, up to 100 | 30 seconds |
+| <img src="docs/items/heavy-armour.jpg" width="200" alt="Heavy armour"><br>**Heavy armour** | 150 armour. One in each arena, three in Long Stare | 60 seconds |
+| <img src="docs/items/ammo.jpg" width="200" alt="Ammo"><br>**Ammo** | Rounds for one weapon | 30 seconds |
+| <img src="docs/items/tocsin.jpg" width="200" alt="The Tocsin"><br>**The Tocsin** | The big bell, with one shell | 100 seconds |
 
 | Small vials | The big health pack |
 |---|---|
@@ -213,18 +213,18 @@ In the team modes, everybody wears the colour of the team:
 
 Below you see them in their own clothes, as in Deathmatch. Each one holds a weapon that suits the story, but in a match everybody starts with the same weapons.
 
-| | Fighter | Story |
-|---|---|---|
-| <img src="docs/fighters/hallow.jpg" width="200" alt="Hallow"> | **Hallow**<br>The breaker | Cut up dead ships in orbit until the company sold his crew. Now he collects what they are owed, one visor at a time. |
-| <img src="docs/fighters/vane.jpg" width="200" alt="Vane"> | **Vane**<br>The deserter | Walked away from her regiment with its best rifle and every one of its secrets. They still send people after her. |
-| <img src="docs/fighters/kosk.jpg" width="200" alt="Kosk"> | **Kosk**<br>The warden | Ran the prison that was dug into the old temples. Nobody has seen the face behind the helmet in nineteen years. |
-| <img src="docs/fighters/null.jpg" width="200" alt="Null"> | **Null**<br>The remnant | The only one who came back through the gate. Breathes through a mask, and does not explain what it filters. |
-| <img src="docs/fighters/sable.jpg" width="200" alt="Sable"> | **Sable**<br>The arsonist | Burned down the shipyard that made her, with the owners inside. She kept the coat, and the scars, and no regrets. |
-| <img src="docs/fighters/brannoch.jpg" width="200" alt="Brannoch"> | **Brannoch**<br>The digger | Forty years under the ice mines, and one cave-in that took his jaw. The company sent flowers. He sent back the foreman. |
-| <img src="docs/fighters/ixia.jpg" width="200" alt="Ixia"> | **Ixia**<br>The thief | Lost her arm to a vault door and built a better one from the vault. The marks on her skin are a map of every place she still has to rob. |
-| <img src="docs/fighters/teodor.jpg" width="200" alt="Teodor"> | **Teodor**<br>The duellist | Never lost a duel and never forgave the one that ended in a draw. The glass eye is his. The other man has the monocle case. |
-| <img src="docs/fighters/marrow-kate.jpg" width="200" alt="Marrow Kate"> | **Marrow Kate**<br>The butcher | Ran the best kitchen on the freight lines until the inspectors came. She says that nobody left hungry, and she keeps a string of proof. |
-| <img src="docs/fighters/osei.jpg" width="200" alt="Osei"> | **Osei**<br>The unbeliever | Was a priest for thirty years and then saw what answered. The gold is from the altar. The crack in the mask is from the answer. |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fighter&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Story |
+|---|---|
+| <img src="docs/fighters/hallow.jpg" width="200" alt="Hallow"><br>**Hallow**<br>The breaker | Cut up dead ships in orbit until the company sold his crew. Now he collects what they are owed, one visor at a time. |
+| <img src="docs/fighters/vane.jpg" width="200" alt="Vane"><br>**Vane**<br>The deserter | Walked away from her regiment with its best rifle and every one of its secrets. They still send people after her. |
+| <img src="docs/fighters/kosk.jpg" width="200" alt="Kosk"><br>**Kosk**<br>The warden | Ran the prison that was dug into the old temples. Nobody has seen the face behind the helmet in nineteen years. |
+| <img src="docs/fighters/null.jpg" width="200" alt="Null"><br>**Null**<br>The remnant | The only one who came back through the gate. Breathes through a mask, and does not explain what it filters. |
+| <img src="docs/fighters/sable.jpg" width="200" alt="Sable"><br>**Sable**<br>The arsonist | Burned down the shipyard that made her, with the owners inside. She kept the coat, and the scars, and no regrets. |
+| <img src="docs/fighters/brannoch.jpg" width="200" alt="Brannoch"><br>**Brannoch**<br>The digger | Forty years under the ice mines, and one cave-in that took his jaw. The company sent flowers. He sent back the foreman. |
+| <img src="docs/fighters/ixia.jpg" width="200" alt="Ixia"><br>**Ixia**<br>The thief | Lost her arm to a vault door and built a better one from the vault. The marks on her skin are a map of every place she still has to rob. |
+| <img src="docs/fighters/teodor.jpg" width="200" alt="Teodor"><br>**Teodor**<br>The duellist | Never lost a duel and never forgave the one that ended in a draw. The glass eye is his. The other man has the monocle case. |
+| <img src="docs/fighters/marrow-kate.jpg" width="200" alt="Marrow Kate"><br>**Marrow Kate**<br>The butcher | Ran the best kitchen on the freight lines until the inspectors came. She says that nobody left hungry, and she keeps a string of proof. |
+| <img src="docs/fighters/osei.jpg" width="200" alt="Osei"><br>**Osei**<br>The unbeliever | Was a priest for thirty years and then saw what answered. The gold is from the altar. The crack in the mask is from the answer. |
 
 ## 7. Bots
 
@@ -480,7 +480,7 @@ All arenas are in the map pack "Claude AI". You can run to every flag without ju
 
 ### Arenas for Capture the flag
 
-| | Arena | Players |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
 |---|---|:---:|
 | <img src="docs/arenas/slag.jpg" width="240" alt="Black Pour"> | **Black Pour**<br>The last cast was never finished. One ladle at each end is still pouring, and the channel down the middle of the hall has not cooled in thirty years. | 16 |
 | <img src="docs/arenas/ember.jpg" width="240" alt="Emberline"> | **Emberline**<br>The last freight train stopped halfway across the fire and never moved again. Run through the wagons, over their roofs, or down on the black rock where one wrong jump is the end. | 16 |
@@ -515,7 +515,7 @@ The portals only go up. To come down, step off the edge: a fall does not hurt yo
 
 ### Arenas for Team deathmatch
 
-| | Arena | Players |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
 |---|---|:---:|
 | <img src="docs/arenas/bilge.jpg" width="240" alt="Bilge Nine"> | **Bilge Nine**<br>The lowest deck of a freighter that has not seen a harbour in eleven years. Whatever leaks out of the eight decks above comes together here, and it has begun to glow. | 14 |
 | <img src="docs/arenas/volt.jpg" width="240" alt="Blackstart"> | **Blackstart**<br>A power station that went dark years ago. Tonight somebody started one of the three machines, and the fire under the boiler is burning again. | 16 |
@@ -531,7 +531,7 @@ The portals only go up. To come down, step off the edge: a fall does not hurt yo
 
 ### Arenas for Deathmatch
 
-| | Arena | Players |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
 |---|---|:---:|
 | <img src="docs/arenas/bell.jpg" width="240" alt="Bellmaker"> | **Bellmaker**<br>An eight-sided foundry with one bell that is too big for any tower. It still hangs over the pit where it was cast, and the metal below it is still warm. | 8 |
 | <img src="docs/arenas/core.jpg" width="240" alt="Core Temple"> | **Core Temple**<br>Somebody sank a reactor into the floor of a stepped stone hall and roofed it in steel. Two ramps, two open stairs, one gallery, and an open shaft in the middle that you do not want to be pushed into. | 8 |
@@ -550,7 +550,7 @@ The portals only go up. To come down, step off the edge: a fall does not hurt yo
 
 All Assault arenas are for up to 16 players.
 
-| | Arena | The three objectives |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | The three objectives |
 |---|---|---|
 | <img src="docs/arenas/rig.jpg" width="240" alt="Black Tide"> | **Black Tide**<br>The drill hit something four kilometres down, and it hit back. | 1. Valves: one on each side of the west yard<br>2. Pump hall: shoot both pressure locks beside the far gate<br>3. Drill: hold the floor under the derrick for 12 seconds |
 | <img src="docs/arenas/seal.jpg" width="240" alt="Break the Seal"> | **Break the Seal**<br>Somebody buried a reactor in this mountain and shut it behind a gate the size of a house. | 1. Cross the bridge: take the ring at the far side. Over the top, or up from the canyon floor<br>2. Break the seal: shoot it until it gives<br>3. Shut down the reactor: throw two switches, one on each side of it, in any order |
