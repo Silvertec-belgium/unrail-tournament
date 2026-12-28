@@ -80,6 +80,10 @@ On the right side of the start screen you set up the match:
 |---|---|
 | ![Searching for snow gives the arena Winterlock](docs/arena-search.jpg) | ![The page of the arena Winterlock with a map and a view from above](docs/arena-page.jpg) |
 
+The first time you open an arena, the game has to load it. You then see its name between two moving brackets, over a picture of the arena. That is normal: the arena appears by itself as soon as it is ready.
+
+![The arena Dawn Convoy is loading: its name between the glowing brackets of the logo](docs/loading.jpg)
+
 ### Time of day and weather
 
 In arenas in the open air you can choose dawn, day, dusk or night, with a clear sky, clouds, rain, a thunderstorm, snow or fog. You can also let the game surprise you. Arenas indoors, underground or in space keep their own light.

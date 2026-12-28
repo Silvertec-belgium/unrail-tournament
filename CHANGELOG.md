@@ -4,6 +4,19 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.2.1 (28 December 2026)
+
+**You see that an arena is loading.** Until now the picture stood still for a moment, as if the browser had stopped.
+
+![The arena Dawn Convoy is loading: its name between the glowing brackets of the logo, over its own picture](docs/loading.jpg)
+
+- **A loading screen for every arena:** its name between the brackets of the logo, over its own picture. The brackets open and close, and keep moving while the game is busy.
+- You see it in the **Arenas** tab and before a match. On the start screen and under **Host and join** it is a small label, so that you can go on in the menu.
+- **The stop itself is shorter:** by 20 to 42% in our test with six arenas. That was on a computer without a graphics card, so it can differ on yours.
+- If an arena takes long to download, the loading screen now says in the **Arenas** tab too how much is still on its way.
+
+You can play online together with somebody who has 1.2.
+
 ## 1.2 (28 December 2026)
 
 **Talk to your team, chat with everybody.** Online matches now have voice and chat, in the match and in the lobby. The [user guide](USER-GUIDE.md#10-talk-and-chat) explains how it works.
