@@ -80,7 +80,9 @@ On the right side of the start screen you set up the match:
 |---|---|
 | ![Searching for snow gives the arena Winterlock](docs/arena-search.jpg) | ![The page of the arena Winterlock with a map and a view from above](docs/arena-page.jpg) |
 
-The first time you open an arena, the game has to load it. You then see its name between two moving brackets, over a picture of the arena. That is normal: the arena appears by itself as soon as it is ready.
+When you pick an arena, the game has to load it. You then see its name between two moving brackets, over a picture of the arena. That is normal: the arena appears by itself as soon as it is ready. You see the same in the **Play** menu, also for another time of day or weather, and before every match.
+
+![The arena Iron Widow is loading in the Play menu: its name between the glowing brackets](docs/loading-play.jpg)
 
 ![The arena Dawn Convoy is loading: its name between the glowing brackets of the logo](docs/loading.jpg)
 
@@ -240,9 +242,9 @@ From Normal, the bots are as fast as you. In the team modes they work together: 
 
 ## 8. Announcers, fast kills and killing sprees
 
-Choose between two announcers in the options: **Killtithe**, a woman with a computer voice, and **Killedtesthe**, a man with a real recorded voice. Killedtesthe is the standard announcer. To change it, open **Options**, **Sound and more**, **Announcer**, and click one to hear the voice.
+Choose between two announcers in the options: **Killtithe**, a woman with a computer voice, and **Killtesthe**, a man with a real recorded voice. Killtesthe is the standard announcer. To change it, open **Options**, **Sound and more**, **Announcer**, and click one to hear the voice.
 
-![The two announcers in the options, with Killedtesthe chosen](docs/options-announcer.jpg)
+![The two announcers in the options, with Killtesthe chosen](docs/options-announcer.jpg)
 
 | Fast kills, each within 4 seconds | | Kills in one life | |
 |---|---|---|---|
@@ -449,9 +451,11 @@ This needs a recent browser: Chrome, Edge, Firefox from version 151 or Safari fr
 
 The HUD is what you see on the screen during a match, such as your health, your ammo and the score. Show everything, only the basics or only the crosshair, or choose every part yourself. You can also change the size and the crosshair. Under **Voice and chat** you choose what you see of voices and chat, and how big the chat text is.
 
-Some parts belong to one kind of match: your health to normal weapons, for example, and the flag line to Capture the flag. The page says which. When you click a part, the example switches to a match that shows it.
+Every kind of match has its own HUD. Under the picture you choose the mode, and normal weapons or instagib. The picture and the switches then show exactly the parts of that match. When you hide a part, it is hidden in every match that has it.
 
-![The HUD options: some parts are only for Capture the flag or for Assault](docs/options-hud.jpg)
+![The HUD options: the parts of Capture the flag with normal weapons, with the buttons for the other matches under the picture](docs/options-hud.jpg)
+
+![The HUD of the four modes, with normal weapons on the left and instagib on the right](docs/hud-modes.jpg)
 
 ### Sound and more
 
@@ -490,7 +494,7 @@ All arenas are in the map pack "Claude AI". You can run to every flag without ju
 | <img src="docs/arenas/mill.jpg" width="240" alt="Gristmoor"> | **Gristmoor**<br>Two windmills glare at each other over a valley of ripe corn. The harvest is ready and nobody has come for it. | 16 |
 | <img src="docs/arenas/lead.jpg" width="240" alt="Leadwater"> | **Leadwater**<br>A listening post on stilts in a marsh. It has rained here since the day it opened, and the men who were sent to listen heard nothing else. | 12 |
 | <img src="docs/arenas/sluice.jpg" width="240" alt="Long Sluice"> | **Long Sluice**<br>A canal city with its canal run dry. Two lock forts, 150 metres from flag to flag, and four lanes between them. | 16 |
-| <img src="docs/arenas/face.jpg" width="240" alt="Long Stare"> | **Long Stare**<br>Two towers on a rock in orbit. Two paths cross in the middle, both without cover, and somebody is always at a window. [Three portals](#the-portals-in-long-stare) go up in each tower. | 16 |
+| <img src="docs/arenas/face.jpg" width="240" alt="Long Stare"> | **Long Stare**<br>Two towers on a rock in orbit. Two paths cross in the middle, both without cover, and somebody is always at a window. In each tower, [three portals go up and three come back down](#the-portals-in-long-stare). | 16 |
 | <img src="docs/arenas/metro.jpg" width="240" alt="Low Line"> | **Low Line**<br>Two stations of a metro line that is on no map. The lights still work and one train still runs, but it never stops here. | 16 |
 | <img src="docs/arenas/elder.jpg" width="240" alt="Nameless Choir"> | **Nameless Choir**<br>Whoever built this had six of everything and no use for daylight. The stones still hum, all on one note, and it stops when you listen. | 14 |
 | <img src="docs/arenas/rope.jpg" width="240" alt="Ropeway"> | **Ropeway**<br>One gorge, two monasteries dug into opposite corners, and a village that lives from the river between them. Take the cable car if you dare to stand still for that long. | 16 |
@@ -501,7 +505,7 @@ All arenas are in the map pack "Claude AI". You can run to every flag without ju
 
 ### The portals in Long Stare
 
-Long Stare plays like Facing Worlds, a famous arena from 1999. The flag stands on the ground, behind the wall that you see when you come in. Each tower has three portals. The bars above a portal count the floors.
+Long Stare plays like Facing Worlds, a famous arena from 1999. The flag stands on the ground, behind the wall that you see when you come in. Each tower has three blue portals that go up. The bars above a portal count the floors.
 
 | Portal | Where it is | Where it goes | What you find there |
 |:---:|---|---|---|
@@ -509,7 +513,11 @@ Long Stare plays like Facing Worlds, a famous arena from 1999. The flag stands o
 | 2 bars | On the right, next to the flag | Second floor | A Tithe Rail, health and a view of the paths |
 | 3 bars | On the back of the wall | The roof | A Tithe Rail and armour |
 
-The portals only go up. To come down, step off the edge: a fall does not hurt you. Inside, above the door, lies the big armour. You only get there with the Gaff.
+To come back down, take the amber portal with the arrow. There is one on the first floor, one on the second floor and one on the roof. All three bring you to the hall, near the flag. You can also step off the edge: a fall does not hurt you.
+
+![The roof of the red tower, with the amber portal that goes back down](docs/long-stare-down.jpg)
+
+Inside, above the door, lies the big armour. You only get there with the Gaff.
 
 ![The hall of the red tower, with the stand of the flag and two of the three portals](docs/long-stare-portals.jpg)
 

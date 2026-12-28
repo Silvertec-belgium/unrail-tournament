@@ -160,7 +160,7 @@ function airTick(sc, dt, calm) {
 function skyWant(sc) { const c = NET.game?.cfg; if (!inGame() && cur !== 'play' && cur !== 'host' && cur !== 'match' || BN.on) return [0, 0]; return c && (cur === 'host' || c.on) ? [c.tod || 0, c.wx || 0] : [RULE.tod, RULE.wx]; }
 function skyOk(sc, a, b) { if (a === undefined) [a, b] = skyWant(sc); return (airy(sc.kk) && (a || b) ? airPair(sc.kk, a, b).join() : '') === (sc.airKey || ''); }
 function skyTurn(dt) {
-  const sc = scene; if (sc.airWait) return; if (!skyOk(sc)) { airSet(sc, ...skyWant(sc), ren); return; }
+  const sc = scene; if (sc.airWait) return; if (!skyOk(sc)) { if (!onBack() || inGame() || backdrop.hold) airSet(sc, ...skyWant(sc), ren); else if (!backdrop.busy) backdrop(); return; }
   const n = sc.airNow, A = sc.air, W = n?.W_, play = cur === 'match' && inGame() && !frozen(); if (n) { A.u.rain.value = GFX.rain ? W.r : 0; airTick(sc, dt, still.matches); }
   let under = 0; if (W && (W.r || W.wind)) { const N = A.hmT.image.width, p = cam.getWorldPosition(EYE), h = A.u.hr.value, i = (p.x - h.x) / h.z * N | 0, j = (p.z - h.y) / h.w * N | 0; under = i >= 0 && j >= 0 && i < N && j < N && A.hmT.image.data[j * N + i] > p.y + .3 ? 1 : 0; }
   audio.air(play && W ? Math.min(1, W.r * .6) : 0, play && W ? W.wind * .8 : 0, under); audio.hum(play ? sc.hum : null);

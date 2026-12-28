@@ -32,12 +32,15 @@ const audio = (() => {
     const t = Math.max(n + .05, next), s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf[said(k)].b; const end = t + s.buffer.duration - .12; s.connect(g).connect(say); s.start(t); spoken.push({ k, q, s, g, t, end }); for (const [d, a] of [[duck.gain, .4], [under.gain, .6]]) { d.cancelScheduledValues(n); d.setTargetAtTime(a, t, .03); d.setTargetAtTime(1, end - .1, .12); }
     for (const l of wait) tell(l.k); return end - n;
   }
-  // music: four pieces in the menus, ten in the arenas. Each plays once, then the next begins, in a mixed order: nothing comes back before all of them have been heard
+  // music: four pieces in the menus, ten in the arenas. Each plays once, then the next begins, in a mixed order: nothing comes back before all of them have been heard, also when the game is closed in between
   async function tune(f) {
     if (now?.f === f) return; const old = now, me = now = { f }; if (old?.g) { old.g.gain.setTargetAtTime(0, ac.currentTime, .5); old.s.stop(ac.currentTime + 3); } if (old) delete buf['mus_' + old.f]; if (!f) return; const b = await load('mus_' + f); if (now !== me) { return; } if (!b) { me.end = ac.currentTime + 5; return; }
     const s = me.s = ac.createBufferSource(), g = me.g = ac.createGain(); s.buffer = b; s.loop = true; g.gain.value = 0; s.connect(g).connect(duck); s.start(); g.gain.setTargetAtTime(1, ac.currentTime, .8); me.end = ac.currentTime + b.duration - 1.5; delete buf['mus_' + f];
   }
-  const air = {}; const draw = k => { const l = bag[k]; if (!l.length) { l.push(...TUNES[k]); for (let i = l.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } if (l[l.length - 1] === now?.f) l.unshift(l.pop()); } return l.pop(); };
+  // What is still to come (bag) and what was heard last are kept in the browser, so that the round goes on the next time the game is opened
+  const heard = {}, keep = () => { try { localStorage.killtithe_music = JSON.stringify({ bag, heard }); } catch { } };
+  try { const o = JSON.parse(localStorage.killtithe_music || '{}'); for (const k in TUNES) { if (Array.isArray(o.bag?.[k])) bag[k] = TUNES[k].filter(f => o.bag[k].includes(f)).sort((a, b) => o.bag[k].indexOf(a) - o.bag[k].indexOf(b)); if (TUNES[k].includes(o.heard?.[k])) heard[k] = o.heard[k]; } } catch { }
+  const air = {}; const fill = k => { const l = bag[k]; if (!l.length) { l.push(...TUNES[k]); for (let i = l.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } if (l[l.length - 1] === heard[k]) l.unshift(l.pop()); } return l; }, draw = k => { const f = heard[k] = fill(k).pop(); keep(); return f; };
   const score = next => { if (!on || !ac) return; if (next || !TUNES[scene].includes(now?.f)) tune(draw(scene)); }; setInterval(() => { if (on && now?.end && ac.currentTime > now.end) score(true); }, 1000);
   return {
     get on() { return on; }, set on(v) { hush = !v; }, vol, level, play, voice, tell, get man() { return man; }, set man(v) { man = !!v; if (ac) SAY.forEach(k => load(said(k))); }, get talks() { return on && !hush && vol.voice > 0; }, async hear(...l) { if (!on || !ac) return false; const m = man; await Promise.all(l.map(k => load(said(k)))); if (m !== man) return true; for (const s of spoken) quiet(s, 0); spoken = []; l.forEach(k => tell(k)); return true; }, set ear(c) { ear = c; }, get state() { return { on, busy, scene, tune: now?.f, playing: !!now?.s, ready: Object.values(buf).filter(b => b.b).length, clock: ac?.currentTime, hums: Object.entries(air.hums || {}).filter(l => l[1].v > 0).map(([k, a]) => [k, +a.v.toFixed(2), +a.r.toFixed(2), !!a.s]) }; },
@@ -49,7 +52,7 @@ const audio = (() => {
     soften(v) { if (ac) soft.gain.setTargetAtTime(v ? .5 : 1, ac.currentTime, v ? .06 : .35); },
     toggle(v = !on) { on = v; if (on && !ac) start(); if (!ac) return; level(); if (on) { ac.resume(); score(); } else ac.suspend(); },
     // Unpacks every effect and the first piece of music behind the loading screen, before the browser allows any sound
-    prepare() { const f = draw('menu'); bag.menu.push(f); return Promise.all([effects(), load('mus_' + f)]); },
+    prepare() { const f = fill('menu').at(-1); return Promise.all([effects(), load('mus_' + f)]); },
     // A browser lets sound out only after a click or a key, and not every key counts: Escape, Shift and Ctrl do not. So this is asked again at every click and key until the sound really runs
     get live() { return ac?.state === 'running'; }, wake() { if (on && ac && ac.state !== 'running') ac.resume().catch(() => { }); },
     scene(s) { if (s === scene) return; scene = s; score(); }

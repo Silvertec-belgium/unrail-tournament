@@ -4,6 +4,39 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.3.1 (28 December 2026)
+
+**A HUD that fits every match, a loading screen wherever you have to wait, and portals back down in Long Stare.** The HUD follows the mode, and normal weapons or instagib. No part covers another one any more.
+
+![The HUD of the four modes, with normal weapons on the left and instagib on the right](docs/hud-modes.jpg)
+
+**HUD**
+- **Chat lines no longer cover other parts.** They did when you switched off your health or your score. They now always stand above what is left.
+- **Your score** now has a place in matches with normal weapons too: a small plate above your health, with your points and your position.
+- **The options show one kind of match at a time.** Choose the mode and the weapons under the picture. You then see only the switches that belong to it.
+- When you watch a match, the chat stays above the buttons at the bottom.
+- The number of frames per second no longer touches the microphone on large screens.
+- A new match no longer starts with the kills of the match before.
+
+**Loading screens**
+- The brackets now also appear in the **Play** menu, for every arena you pick and for another time of day or weather, on the picture in **Host**, and at every start of a match. You also see them the first time you open the weapons, all fighters or the options, and when you change the graphics.
+- In windows between 720 and 940 pixels high, the menu on the right of **Play** no longer slides under the bar at the top.
+
+![The arena Iron Widow is loading in the Play menu: its name between the glowing brackets](docs/loading-play.jpg)
+
+**Long Stare**
+- **You can now also go back down by portal.** The first floor, the second floor and the roof of each tower have one, in amber with an arrow that points down. You come out in the hall, near the flag. Bots use them too.
+
+![The roof of the red tower, with the amber portal that goes back down](docs/long-stare-down.jpg)
+
+**Announcer**
+- The name of the man is **Killtesthe**. It was misspelled.
+
+**Music**
+- **The music goes on where it was** when you open the game again. You hear all four menu songs, and all ten match songs, before one comes back.
+
+You can play online together with somebody who has 1.3. That player does not see the new portals in Long Stare.
+
 ## 1.3 (28 December 2026)
 
 **One link for all your friends, and a list of public matches.** You no longer have to copy codes back and forth. The [user guide](USER-GUIDE.md#9-play-online) explains how it works.
@@ -135,7 +168,7 @@ A big version about fair matches: better places for weapons, health and players,
 - The text about your last kill stands lower, so that it is no longer in the way.
 
 **Announcer**
-- Killtithe, the woman, now says **"Mayhem!"** at the start of a match, just like Killedtesthe.
+- Killtithe, the woman, now says **"Mayhem!"** at the start of a match, just like Killtesthe.
 
 **Playing online:** everybody in the match needs version 1.1. Someone with an older version gets a message about it.
 
@@ -167,10 +200,10 @@ You can still play online together with somebody who has 1.0 or any version sinc
 
 The man is now the standard announcer.
 
-![The two announcers in the options, with Killedtesthe chosen](docs/options-announcer.jpg)
+![The two announcers in the options, with Killtesthe chosen](docs/options-announcer.jpg)
 
 **Changed**
-- **Killedtesthe**, the man with the real recorded voice, calls your matches from the start. Until now that was Killtithe.
+- **Killtesthe**, the man with the real recorded voice, calls your matches from the start. Until now that was Killtithe.
 - This is also so if you already played an earlier version, because the game could not see if you had chosen Killtithe yourself. Do you want her back? Choose her once under **Options**, **Sound and more**, **Announcer**, and the game remembers it.
 
 **Added**
@@ -503,7 +536,7 @@ Choose the time of day and the weather.
 ## 0.17 (24 December 2026)
 
 **Changed**
-- Killedtesthe, one of the two announcers, has a real recorded voice. Killtithe has a new voice.
+- Killtesthe, one of the two announcers, has a real recorded voice. Killtithe has a new voice.
 - New names for fast kills.
 
 ## 0.16 (24 December 2026)
@@ -533,7 +566,7 @@ The game got its name.
 
 **Changed**
 - The game is called UNR[AI]L TOURNAMENT. Before this it was called Killtithe.
-- The announcers are called Killtithe and Killedtesthe.
+- The announcers are called Killtithe and Killtesthe.
 - A clearer FPS counter.
 
 **Fixed**
