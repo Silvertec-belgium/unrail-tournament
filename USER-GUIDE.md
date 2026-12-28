@@ -124,12 +124,12 @@ When you choose an Assault arena, the menu shows you the objectives before you s
 
 There are four kinds of objectives:
 
-| What you see | Attack | Defend |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;What&nbsp;you&nbsp;see&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Attack | Defend |
 |---|---|---|
-| **A gold ring** | Stand in it until the time is full. | Step into the ring too, or shoot them. |
-| **Switches, winches, valves or levers** | Stand next to each one for a few seconds, in any order. | Shoot them away from it. |
-| **A lock, chain, door or coffin** | Shoot it until it breaks. | Shoot them before they can aim. |
-| **A charge, a keg or powder** | Run through it to pick it up, and carry it to the ring at the target. It is put down there. Stay in the ring with your team for 8 seconds, then get away, because it explodes 4 seconds later. | Shoot the carrier, or step into the ring too. |
+| **A gold ring**<br><img src="docs/objectives/ring.jpg" width="160" alt="A fighter stands in a gold ring that slowly fills up"> | Stand in it until the time is full. | Step into the ring too, or shoot them. |
+| **Switches, winches, valves or levers**<br><img src="docs/objectives/switch.jpg" width="160" alt="A fighter stands next to a valve"> | Stand next to each one for a few seconds, in any order. | Shoot them away from it. |
+| **A lock, chain, door or coffin**<br><img src="docs/objectives/lock.jpg" width="160" alt="A fighter shoots at one of the two chains of a gate"> | Shoot it until it breaks. | Shoot them before they can aim. |
+| **A charge, a keg or powder**<br><img src="docs/objectives/charge.jpg" width="160" alt="A fighter runs to a powder keg in a small gold ring"> | Run through it to pick it up, and carry it to the ring at the target. It is put down there. Stay in the ring with your team for 8 seconds, then get away, because it explodes 4 seconds later. | Shoot the carrier, or step into the ring too. |
 
 **More about the charge**
 
@@ -161,21 +161,21 @@ You start with the Pilebuck and the Magpie. You find the other weapons and the a
 
 ![The Weapons tab, with the Magpie on a table](docs/weapons.jpg)
 
-| Key | Weapon | What it is | Main fire | Second fire | Damage |
-|:---:|---|---|---|---|---|
-| 1 | **Pilebuck** | A hand-held pile driver. Always in your bag, never empty. | Hold to build up pressure. It goes off by itself against a body. Aim at the floor to throw yourself up. | A clap of air that throws people back and turns their shots round. | 28, up to 90 fully charged |
-| 2 | **Magpie** | Sidearm that everybody starts with. Find a second one and you fire both, twice as fast. | One shot at a time, straight and careful. | Faster and a lot wilder. | 17 a shot |
-| 3 | **Bellows** | A furnace that spits burning tar. | Clots that stick to walls and floors, wait, and burst when somebody comes near. | Hold for up to four seconds to pump one big clot of ten rounds. It breaks into small ones where it lands. | 40 a clot, up to 100 for the big one |
-| 4 | **Coldlamp** | Freezing beam from a caged glass tube. | An instant beam that pushes whoever it touches. | A slow globe of frost. Hit your own globe with the beam and it shatters over five metres. That takes two rounds more. | 40 the beam, 55 the globe, 165 together |
-| 5 | **Dirge** | Five-pipe sound cannon. | A steady row of sound pulses. | One long note that reaches fifteen metres. Keep it on somebody. | 20 a pulse, about 70 a second with the note |
-| 6 | **Tollgate** | Forked blade thrower. | A spinning blade of light that bounces off six walls. Aim for the head. | A heavier blade that bursts where it hits. | 30 a blade, 105 on the head. 34 for the burst |
-| 7 | **Stitcher** | Fast repeater that hits at once. | A fast, fairly straight row of bullets. | Faster still, and all over the place. | 10 to 14 a bullet |
-| 8 | **Hailpipe** | Four pipes and a hopper of scrap. | Eight hot chips at once, deadly up close. They bounce once. | A lobbed shell that bursts into chips. | 16 a chip, 70 for the shell |
-| 9 | **Ninepin** | Nine-chamber launcher. Keep your cross on somebody for a second and your charges follow them. | A flying charge. Hold to load up to six side by side, and press the other button meanwhile to send them in a tight spiral. | The same, but they roll and bounce and go off after two seconds. | 75 at the centre, 80 for the rolling ones, less further out |
-| 0 | **Tithe Rail** | Long rifle with split magnetic rails. | One instant, dead straight shot. | Hold for the scope. | 45 a hit, 100 on the head |
-| - | **Gaff** | Winch and anchor. In Capture the flag everybody has one. | Throws the anchor. Press again to call it back. | Takes you to where the anchor lies. You lose the flag if you carry it. | None, but deadly for whoever stands on your anchor |
-| = | **Tocsin** | The big bell. One in each arena, two in Long Stare and none in Assault. One shell, then it is gone. | A slow shell that clears everything within thirteen metres. It can be shot down. | You steer the shell yourself and set it off with a click. Your body stands still meanwhile. | Up to 280 |
-|  | **Verdict** | The instagib rifle. You only get it when instagib is on. | One beam, one hit, one kill, at any distance. | None. It has a single job. | Always deadly |
+| Key | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Weapon&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Main fire | Second fire | Damage |
+|:---:|---|---|---|---|
+| 1 | **Pilebuck**<br>A hand-held pile driver. Always in your bag, never empty.<br><img src="docs/weapons/pilebuck.jpg" width="200" alt="Pilebuck"> | Hold to build up pressure. It goes off by itself against a body. Aim at the floor to throw yourself up. | A clap of air that throws people back and turns their shots round. | 28, up to 90 fully charged |
+| 2 | **Magpie**<br>Sidearm that everybody starts with. Find a second one and you fire both, twice as fast.<br><img src="docs/weapons/magpie.jpg" width="200" alt="Magpie"> | One shot at a time, straight and careful. | Faster and a lot wilder. | 17 a shot |
+| 3 | **Bellows**<br>A furnace that spits burning tar.<br><img src="docs/weapons/bellows.jpg" width="200" alt="Bellows"> | Clots that stick to walls and floors, wait, and burst when somebody comes near. | Hold for up to four seconds to pump one big clot of ten rounds. It breaks into small ones where it lands. | 40 a clot, up to 100 for the big one |
+| 4 | **Coldlamp**<br>Freezing beam from a caged glass tube.<br><img src="docs/weapons/coldlamp.jpg" width="200" alt="Coldlamp"> | An instant beam that pushes whoever it touches. | A slow globe of frost. Hit your own globe with the beam and it shatters over five metres. That takes two rounds more. | 40 the beam, 55 the globe, 165 together |
+| 5 | **Dirge**<br>Five-pipe sound cannon.<br><img src="docs/weapons/dirge.jpg" width="200" alt="Dirge"> | A steady row of sound pulses. | One long note that reaches fifteen metres. Keep it on somebody. | 20 a pulse, about 70 a second with the note |
+| 6 | **Tollgate**<br>Forked blade thrower.<br><img src="docs/weapons/tollgate.jpg" width="200" alt="Tollgate"> | A spinning blade of light that bounces off six walls. Aim for the head. | A heavier blade that bursts where it hits. | 30 a blade, 105 on the head. 34 for the burst |
+| 7 | **Stitcher**<br>Fast repeater that hits at once.<br><img src="docs/weapons/stitcher.jpg" width="200" alt="Stitcher"> | A fast, fairly straight row of bullets. | Faster still, and all over the place. | 10 to 14 a bullet |
+| 8 | **Hailpipe**<br>Four pipes and a hopper of scrap.<br><img src="docs/weapons/hailpipe.jpg" width="200" alt="Hailpipe"> | Eight hot chips at once, deadly up close. They bounce once. | A lobbed shell that bursts into chips. | 16 a chip, 70 for the shell |
+| 9 | **Ninepin**<br>Nine-chamber launcher. Keep your cross on somebody for a second and your charges follow them.<br><img src="docs/weapons/ninepin.jpg" width="200" alt="Ninepin"> | A flying charge. Hold to load up to six side by side, and press the other button meanwhile to send them in a tight spiral. | The same, but they roll and bounce and go off after two seconds. | 75 at the centre, 80 for the rolling ones, less further out |
+| 0 | **Tithe Rail**<br>Long rifle with split magnetic rails.<br><img src="docs/weapons/tithe-rail.jpg" width="200" alt="Tithe Rail"> | One instant, dead straight shot. | Hold for the scope. | 45 a hit, 100 on the head |
+| - | **Gaff**<br>Winch and anchor. In Capture the flag everybody has one.<br><img src="docs/weapons/gaff.jpg" width="200" alt="Gaff"> | Throws the anchor. Press again to call it back. | Takes you to where the anchor lies. You lose the flag if you carry it. | None, but deadly for whoever stands on your anchor |
+| = | **Tocsin**<br>The big bell. One in each arena, two in Long Stare and none in Assault. One shell, then it is gone.<br><img src="docs/weapons/tocsin.jpg" width="200" alt="Tocsin"> | A slow shell that clears everything within thirteen metres. It can be shot down. | You steer the shell yourself and set it off with a click. Your body stands still meanwhile. | Up to 280 |
+| | **Verdict**<br>The instagib rifle. You only get it when instagib is on.<br><img src="docs/weapons/verdict.jpg" width="200" alt="Verdict"> | One beam, one hit, one kill, at any distance. | None. It has a single job. | Always deadly |
 
 In the **Weapons** tab you can look at each weapon from close by and see it fire.
 
@@ -185,15 +185,15 @@ A weapon that you pick up stays there for the others. You can take each weapon o
 
 You start with 100 health and no armour. Run over something to pick it up. It comes back on the same spot after a while.
 
-| What | What it does | Comes back after |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;What&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What it does | Comes back after |
 |---|---|---|
-| **Health** | 20 health, up to 100 | 20 seconds |
-| **Small vial** | 5 health, up to 199 | 30 seconds |
-| **Big health pack** | 100 health, up to 199. One in 33 arenas | 100 seconds |
-| **Armour** | 50 armour, up to 100 | 30 seconds |
-| **Heavy armour** | 150 armour. One in each arena, three in Long Stare | 60 seconds |
-| **Ammo** | Rounds for one weapon | 30 seconds |
-| **The Tocsin** | The big bell, with one shell | 100 seconds |
+| **Health**<br><img src="docs/items/health.jpg" width="140" alt="Health"> | 20 health, up to 100 | 20 seconds |
+| **Small vial**<br><img src="docs/items/small-vial.jpg" width="140" alt="Small vial"> | 5 health, up to 199 | 30 seconds |
+| **Big health pack**<br><img src="docs/items/big-health-pack.jpg" width="140" alt="Big health pack"> | 100 health, up to 199. One in 33 arenas | 100 seconds |
+| **Armour**<br><img src="docs/items/armour.jpg" width="140" alt="Armour"> | 50 armour, up to 100 | 30 seconds |
+| **Heavy armour**<br><img src="docs/items/heavy-armour.jpg" width="140" alt="Heavy armour"> | 150 armour. One in each arena, three in Long Stare | 60 seconds |
+| **Ammo**<br><img src="docs/items/ammo.jpg" width="140" alt="Ammo"> | Rounds for one weapon | 30 seconds |
+| **The Tocsin**<br><img src="docs/items/tocsin.jpg" width="140" alt="The Tocsin"> | The big bell, with one shell | 100 seconds |
 
 | Small vials | The big health pack |
 |---|---|
@@ -211,18 +211,20 @@ In the team modes, everybody wears the colour of the team:
 
 ![Five fighters in blue and the same five in red](docs/team-colours.jpg)
 
-| Fighter | | Story |
-|---|---|---|
-| **Hallow** | The breaker | Cut up dead ships in orbit until the company sold his crew. Now he collects what they are owed, one visor at a time. |
-| **Vane** | The deserter | Walked away from her regiment with its best rifle and every one of its secrets. They still send people after her. |
-| **Kosk** | The warden | Ran the prison that was dug into the old temples. Nobody has seen the face behind the helmet in nineteen years. |
-| **Null** | The remnant | The only one who came back through the gate. Breathes through a mask, and does not explain what it filters. |
-| **Sable** | The arsonist | Burned down the shipyard that made her, with the owners inside. She kept the coat, and the scars, and no regrets. |
-| **Brannoch** | The digger | Forty years under the ice mines, and one cave-in that took his jaw. The company sent flowers. He sent back the foreman. |
-| **Ixia** | The thief | Lost her arm to a vault door and built a better one from the vault. The marks on her skin are a map of every place she still has to rob. |
-| **Teodor** | The duellist | Never lost a duel and never forgave the one that ended in a draw. The glass eye is his. The other man has the monocle case. |
-| **Marrow Kate** | The butcher | Ran the best kitchen on the freight lines until the inspectors came. She says that nobody left hungry, and she keeps a string of proof. |
-| **Osei** | The unbeliever | Was a priest for thirty years and then saw what answered. The gold is from the altar. The crack in the mask is from the answer. |
+Below you see them in their own clothes, as in Deathmatch. Each one holds a weapon that suits the story, but in a match everybody starts with the same weapons.
+
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Fighter&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Story |
+|---|---|
+| **Hallow**<br>The breaker<br><img src="docs/fighters/hallow.jpg" width="160" alt="Hallow"> | Cut up dead ships in orbit until the company sold his crew. Now he collects what they are owed, one visor at a time. |
+| **Vane**<br>The deserter<br><img src="docs/fighters/vane.jpg" width="160" alt="Vane"> | Walked away from her regiment with its best rifle and every one of its secrets. They still send people after her. |
+| **Kosk**<br>The warden<br><img src="docs/fighters/kosk.jpg" width="160" alt="Kosk"> | Ran the prison that was dug into the old temples. Nobody has seen the face behind the helmet in nineteen years. |
+| **Null**<br>The remnant<br><img src="docs/fighters/null.jpg" width="160" alt="Null"> | The only one who came back through the gate. Breathes through a mask, and does not explain what it filters. |
+| **Sable**<br>The arsonist<br><img src="docs/fighters/sable.jpg" width="160" alt="Sable"> | Burned down the shipyard that made her, with the owners inside. She kept the coat, and the scars, and no regrets. |
+| **Brannoch**<br>The digger<br><img src="docs/fighters/brannoch.jpg" width="160" alt="Brannoch"> | Forty years under the ice mines, and one cave-in that took his jaw. The company sent flowers. He sent back the foreman. |
+| **Ixia**<br>The thief<br><img src="docs/fighters/ixia.jpg" width="160" alt="Ixia"> | Lost her arm to a vault door and built a better one from the vault. The marks on her skin are a map of every place she still has to rob. |
+| **Teodor**<br>The duellist<br><img src="docs/fighters/teodor.jpg" width="160" alt="Teodor"> | Never lost a duel and never forgave the one that ended in a draw. The glass eye is his. The other man has the monocle case. |
+| **Marrow Kate**<br>The butcher<br><img src="docs/fighters/marrow-kate.jpg" width="160" alt="Marrow Kate"> | Ran the best kitchen on the freight lines until the inspectors came. She says that nobody left hungry, and she keeps a string of proof. |
+| **Osei**<br>The unbeliever<br><img src="docs/fighters/osei.jpg" width="160" alt="Osei"> | Was a priest for thirty years and then saw what answered. The gold is from the altar. The crack in the mask is from the answer. |
 
 ## 7. Bots
 
@@ -478,7 +480,7 @@ All arenas are in the map pack "Claude AI". You can run to every flag without ju
 
 ### Arenas for Capture the flag
 
-| | Arena | Players |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
 |---|---|:---:|
 | <img src="docs/arenas/slag.jpg" width="240" alt="Black Pour"> | **Black Pour**<br>The last cast was never finished. One ladle at each end is still pouring, and the channel down the middle of the hall has not cooled in thirty years. | 16 |
 | <img src="docs/arenas/ember.jpg" width="240" alt="Emberline"> | **Emberline**<br>The last freight train stopped halfway across the fire and never moved again. Run through the wagons, over their roofs, or down on the black rock where one wrong jump is the end. | 16 |
@@ -513,7 +515,7 @@ The portals only go up. To come down, step off the edge: a fall does not hurt yo
 
 ### Arenas for Team deathmatch
 
-| | Arena | Players |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
 |---|---|:---:|
 | <img src="docs/arenas/bilge.jpg" width="240" alt="Bilge Nine"> | **Bilge Nine**<br>The lowest deck of a freighter that has not seen a harbour in eleven years. Whatever leaks out of the eight decks above comes together here, and it has begun to glow. | 14 |
 | <img src="docs/arenas/volt.jpg" width="240" alt="Blackstart"> | **Blackstart**<br>A power station that went dark years ago. Tonight somebody started one of the three machines, and the fire under the boiler is burning again. | 16 |
@@ -529,7 +531,7 @@ The portals only go up. To come down, step off the edge: a fall does not hurt yo
 
 ### Arenas for Deathmatch
 
-| | Arena | Players |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
 |---|---|:---:|
 | <img src="docs/arenas/bell.jpg" width="240" alt="Bellmaker"> | **Bellmaker**<br>An eight-sided foundry with one bell that is too big for any tower. It still hangs over the pit where it was cast, and the metal below it is still warm. | 8 |
 | <img src="docs/arenas/core.jpg" width="240" alt="Core Temple"> | **Core Temple**<br>Somebody sank a reactor into the floor of a stepped stone hall and roofed it in steel. Two ramps, two open stairs, one gallery, and an open shaft in the middle that you do not want to be pushed into. | 8 |
@@ -548,7 +550,7 @@ The portals only go up. To come down, step off the edge: a fall does not hurt yo
 
 All Assault arenas are for up to 16 players.
 
-| | Arena | The three objectives |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | The three objectives |
 |---|---|---|
 | <img src="docs/arenas/rig.jpg" width="240" alt="Black Tide"> | **Black Tide**<br>The drill hit something four kilometres down, and it hit back. | 1. Valves: one on each side of the west yard<br>2. Pump hall: shoot both pressure locks beside the far gate<br>3. Drill: hold the floor under the derrick for 12 seconds |
 | <img src="docs/arenas/seal.jpg" width="240" alt="Break the Seal"> | **Break the Seal**<br>Somebody buried a reactor in this mountain and shut it behind a gate the size of a house. | 1. Cross the bridge: take the ring at the far side. Over the top, or up from the canyon floor<br>2. Break the seal: shoot it until it gives<br>3. Shut down the reactor: throw two switches, one on each side of it, in any order |
