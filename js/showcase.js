@@ -27,6 +27,8 @@ function weather(dt) {
 // Before / after: puts the old settings back for a moment
 function beforeAfter(on) { const b = TOUR.ba; if (b?.off && !on) { Object.assign(GFX, b.now); b.off = false; gfx(); } showBA(); }
 function showBA() { const b = TOUR.ba, e = $('g-ba'); e.hidden = !b; if (!b) return; e.setAttribute('aria-pressed', !!b.off); e.textContent = b.off ? `Now before: ${b.a}. Show after` : `Now after: ${b.z}. Show before`; }
+// These need new programs from the graphics card, and that can take a while
+const gfxSoon = k => { if (['set', 'lights', 'tex'].includes(k)) busy({ n: 'Graphics', s: 'One moment' }, gfx); else gfx(); };
 function changeGfx(k, next, a, z) { // k: the setting, or a ready-made set. next: what changes
-  beforeAfter(false); const was = { ...GFX }; Object.assign(GFX, next); showGfx(); save(); TOUR.ba = { was, now: { ...GFX }, a, z, off: false }; showBA(); const p = k === 'set' ? 'wide' : SPOTOF[k]; if (cur !== 'options' || inGame() || scene.kk !== 'fair' || !p) { if (!p) TOUR.ba = null; showBA(); gfx(); return; } tourTo(p, gfx);
+  beforeAfter(false); const was = { ...GFX }; Object.assign(GFX, next); showGfx(); save(); TOUR.ba = { k, was, now: { ...GFX }, a, z, off: false }; showBA(); const p = k === 'set' ? 'wide' : SPOTOF[k]; if (cur !== 'options' || inGame() || scene.kk !== 'fair' || !p) { if (!p) TOUR.ba = null; showBA(); gfxSoon(k); return; } tourTo(p, () => gfxSoon(k));
 }

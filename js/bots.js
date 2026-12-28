@@ -2,8 +2,8 @@
 class Graph {
   constructor(sc) {
     const m = sc.meta; this.p = m.wp.map(q => sc.B(q)); this.room = m.wp.map(q => q[3]); this.n = this.p.length; this.e = this.p.map(() => []); this.bad = new Set(); this.sc = sc;
-    const add = (a, b, t) => this.e[a].push({ b, t, l: t === 2 ? 9 : (t === 4 && m.teles ? 3 : this.p[a].distanceTo(this.p[b])) * (t === 1 ? 1.4 : 1) + (t === 3 ? 1.5 : 0), id: a * 4096 + b }); for (const [a, b, t] of m.we) { add(a, b, t); if (!t) add(b, a, 0); }
-    for (const q of m.teles || (m.tele ? [m.tele] : [])) add(this.near(sc.B(q.p)), this.near(sc.B(q.to)), 4);
+    const add = (a, b, t, c = 3) => this.e[a].push({ b, t, l: t === 2 ? 9 : (t === 4 && m.teles ? c : this.p[a].distanceTo(this.p[b])) * (t === 1 ? 1.4 : 1) + (t === 3 ? 1.5 : 0), id: a * 4096 + b }); for (const [a, b, t] of m.we) { add(a, b, t); if (!t) add(b, a, 0); }
+    for (const q of m.teles || (m.tele ? [m.tele] : [])) add(this.near(sc.B(q.p)), this.near(sc.B(q.to)), 4, q.n === 0 ? 8 : 3); // back down costs more, or a bot would go up and down again to cross the hall
   }
   near(p) { let b = 0, d = 1e9; for (let i = 0; i < this.n; i++) { const q = this.p[i], y = q.y - p.y, k = (q.x - p.x) ** 2 + (q.z - p.z) ** 2 + y * y * (y > .8 ? 14 : 4); if (k < d) { d = k; b = i; } } return b; }
   close(gates) { // paths through a shut gate do not count
