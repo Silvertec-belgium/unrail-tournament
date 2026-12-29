@@ -7,7 +7,7 @@ Everything you can do in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.githu
 1. [Start](#1-start)
 2. [Move, shoot and all other keys](#2-move-shoot-and-all-other-keys)
 3. [Choose a match](#3-choose-a-match)
-4. [The four modes and instagib](#4-the-four-modes-and-instagib)
+4. [The five modes and instagib](#4-the-five-modes-and-instagib)
 5. [Weapons](#5-weapons)
 6. [Fighters](#6-fighters)
 7. [Bots](#7-bots)
@@ -16,7 +16,7 @@ Everything you can do in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.githu
 10. [Talk and chat](#10-talk-and-chat)
 11. [Watch a match](#11-watch-a-match)
 12. [Options: keys, mouse, graphics, HUD, sound and voice](#12-options-keys-mouse-graphics-hud-sound-and-voice)
-13. [All 62 arenas](#13-all-62-arenas)
+13. [All 100 arenas](#13-all-100-arenas)
 14. [Something doesn't work?](#14-something-doesnt-work)
 
 > **Adults only.** The game shows graphic blood and dismemberment. You can show less of it in the [options](#sound-and-more).
@@ -66,7 +66,7 @@ You can change every key in the [options](#keys), and choose between QWERTY, AZE
 
 On the right side of **Singleplayer** you set up the match:
 
-- **Mode:** Capture the flag, Team deathmatch, Deathmatch or Assault. Every arena belongs to one mode.
+- **Mode:** Capture the flag, Team deathmatch, Deathmatch, Assault or Domination. Most arenas belong to one mode. The ten for Domination also work for Team deathmatch and Deathmatch.
 - **Instagib:** on or off, in every mode.
 - **Arena:** click it to open the arena window. The arenas stand in alphabetical order. Search for a name or a word such as "snow", or show one map pack.
 - **Time of day and weather:** see below.
@@ -98,7 +98,7 @@ Click **Rules** to change them, for a match alone and for a match you host. Each
 
 | Rule | Modes | What you can choose | Standard |
 |---|---|---|---|
-| **Score limit** | All but Assault | 1 to 10 captures, 10 to 100 kills, 5 to 100 points, or no limit | 3, 50 and 30 |
+| **Score limit** | All but Assault | 1 to 10 captures, 10 to 100 kills, 5 to 100 points in Deathmatch, 20 to 300 in Domination, or no limit | 3, 50, 30 and 100 |
 | **Time limit** | All but Assault | 5 to 30 minutes, or no limit | 10 minutes |
 | **Rounds in the same arena** | All but Assault | 1, best of 3 or best of 5 | 1 |
 | **Equal scores when the time is up** | All but Assault | Sudden death or a draw | Sudden death |
@@ -109,7 +109,7 @@ Click **Rules** to change them, for a match alone and for a match you host. Each
 | **Friendly fire** | All but Deathmatch | On or off | Off |
 | **Push teammates** | All but Deathmatch | On or off | On |
 | **Flag light** | Capture the flag | On or off | On |
-| **Gaff** | Capture the flag, also with instagib | On or off | On |
+| **Gaff** | Capture the flag and Domination, also with instagib | On or off | On |
 | **Weapons stay** | All | On, or a weapon is gone for 30 seconds after somebody took it | On |
 | **Fall damage** | All | On or off | On |
 
@@ -149,7 +149,7 @@ After the match you see the scores for 8 seconds. Then everybody has 20 seconds 
 
 ![The window My arenas, with four arenas in order](docs/arena-list.jpg)
 
-## 4. The four modes and instagib
+## 4. The five modes and instagib
 
 ### Capture the flag
 
@@ -171,6 +171,17 @@ Red against blue. Every kill is 1 point for you and for your team. The first tea
 
 Everyone alone. Every kill is 1 point, and killing yourself costs 1. The first player with 30 points wins.
 
+### Domination
+
+![A Domination match: three points in the arena, and who holds them at the top of the screen](docs/match-domination.jpg)
+
+Two teams, and three points in the arena. Run over a point and it is yours. You don't have to stand on it. It stays yours until somebody of the other team runs over it.
+
+- Every point that your team holds gives 1 point every 5 seconds. The first team with 100 points wins, or the team that leads when the time is up.
+- Kills give your team nothing. You get 1 point for yourself for every kill, and 3 for every point you take.
+- At the top of the screen you see who holds which point. In the arena, each point shows its name and its colour through the walls.
+- The bots take points, defend the ones you have, and go for the one that stands open.
+
 ### Assault
 
 ![Two red fighters set the powder keg at the sea wall of Lagoon Fort](docs/match-assault-powder.jpg)
@@ -189,6 +200,7 @@ There are four kinds of objectives:
 | **Switches, winches, valves or levers**<br><img src="docs/objectives/switch.jpg" width="160" alt="A fighter stands next to a valve"> | Stand next to each one for a few seconds, in any order. | Shoot them away from it. |
 | **A lock, chain, door, coffin or terminal**<br><img src="docs/objectives/lock.jpg" width="160" alt="A fighter shoots at one of the two chains of a gate"> | Shoot it until it breaks. | Shoot them before they can aim. |
 | **A charge, a keg or powder**<br><img src="docs/objectives/charge.jpg" width="160" alt="A fighter runs to a powder keg in a small gold ring"> | Run through it to pick it up, and carry it to the ring at the target. It is put down there. Stay in the ring with your team for 8 seconds, then get away, because it explodes 4 seconds later. | Shoot the carrier, or step into the ring too. |
+| **Something to deliver**, such as a page, a lens or a bottle of serum<br><img src="docs/objectives/deliver.jpg" width="160" alt="A fighter carries a lens to the lamp of a lighthouse"> | Works the same as a charge: pick it up, carry it to the ring, and stay there with your team until the time is full. It does not explode, so you can stay close. | Shoot the carrier, or step into the ring too. |
 
 **More about the charge**
 
@@ -238,7 +250,7 @@ You start with the Pilebuck and the Magpie. You find the other weapons and the a
 | 8 | **Hailpipe**<br>Four pipes and a hopper of scrap.<br><img src="docs/weapons/hailpipe.jpg" width="200" alt="Hailpipe"> | Eight hot chips at once, deadly up close. They bounce once. | A lobbed shell that bursts into chips. | 16 a chip, 70 for the shell |
 | 9 | **Ninepin**<br>Nine-chamber launcher. Keep your cross on somebody for a second and your charges follow them.<br><img src="docs/weapons/ninepin.jpg" width="200" alt="Ninepin"> | A flying charge. Hold to load up to six side by side, and press the other button meanwhile to send them in a tight spiral. | The same, but they roll and bounce and go off after two seconds. | 75 at the centre, 80 for the rolling ones, less further out |
 | 0 | **Tithe Rail**<br>Long rifle with split magnetic rails.<br><img src="docs/weapons/tithe-rail.jpg" width="200" alt="Tithe Rail"> | One instant, dead straight shot. | Hold for the scope. | 45 a hit, 100 on the head |
-| - | **Gaff**<br>Winch and anchor. In Capture the flag everybody has one.<br><img src="docs/weapons/gaff.jpg" width="200" alt="Gaff"> | Throws the anchor. Press again to call it back. Opponents can break it. | Takes you to where the anchor is, also in the air. You lose the flag if you carry it. | None, but deadly for whoever stands where you arrive, teammates too |
+| - | **Gaff**<br>Winch and anchor. In Capture the flag and Domination everybody has one.<br><img src="docs/weapons/gaff.jpg" width="200" alt="Gaff"> | Throws the anchor. Press again to call it back. Opponents can break it. | Takes you to where the anchor is, also in the air. You lose the flag if you carry it. | None, but deadly for whoever stands where you arrive, teammates too |
 | = | **Tocsin**<br>The big bell. One in each arena, two in Long Stare and none in Assault. One shell, then it is gone.<br><img src="docs/weapons/tocsin.jpg" width="200" alt="Tocsin"> | A slow shell that clears everything within thirteen metres. It can be shot down. | You steer the shell yourself and set it off with a click. Your body stands still meanwhile. | Up to 280 |
 | | **Verdict**<br>The instagib rifle. You only get it when instagib is on.<br><img src="docs/weapons/verdict.jpg" width="200" alt="Verdict"> | One beam, one hit, one kill, at any distance. | None. It has a single job. | Always deadly |
 
@@ -582,7 +594,7 @@ Every kind of match has its own HUD. Under the picture you choose the mode, and 
 
 ![The HUD options: the parts of Capture the flag with normal weapons, with the buttons for the other matches under the picture](docs/options-hud.jpg)
 
-![The HUD of the four modes, with normal weapons on the left and instagib on the right](docs/hud-modes.jpg)
+![The HUD of the modes, with normal weapons on the left and instagib on the right](docs/hud-modes.jpg)
 
 ### Sound and more
 
@@ -601,19 +613,19 @@ The two big switches turn off all voices or all chat. Below them you find:
 - **Your own messages:** click the square to choose a key, and type a sentence. **my health** and **my weapon** are filled in when you send it.
 - **Keys for talking:** other keys for **V**, **T**, **Enter** and **C**.
 
-## 13. All 62 arenas
+## 13. All 100 arenas
 
 ![The Arenas tab](docs/arenas.jpg)
 
-There are two map packs. **Classics** has 12 arenas for everybody who played Unreal Tournament in 1999. You will recognise the kind of place and the way it plays. They are not copies: each one is built from nothing, with its own layout, look and name. The other 50 are in the map pack **Claude AI**. You can run to every flag without jumping. In the **Arenas** tab you can look around in each one before you play.
+There are two map packs. **Classics** has 50 arenas for everybody who played Unreal Tournament in 1999. You will recognise the kind of place and the way it plays. They are not copies: each one is built from nothing, with its own layout, look and name. The other 50 are in the map pack **Claude AI**. You can run to every flag without jumping. In the **Arenas** tab you can look around in each one before you play.
 
-![The twelve arenas of the map pack Classics](docs/classics.jpg)
+![The 38 new arenas of version 1.8 in the map pack Classics](docs/classics-1.8.jpg)
 
-Some floors in Classics move, and you can ride on them. There are lifts in Rainwatch, Ceiling Zero, Sump Deck, In Transit, Thunderhold and Crush Depth. In Black Canvas a cargo floor goes down into the hold, and a basket goes up to the crow's nest. You can always take the stairs instead, except to the crow's nest and the tops of the towers in Thunderhold.
+Some floors in Classics move, and you can ride on them. There are lifts in Backwash, Long Orbit, Lost Pages, Sixth Ladle, Dry Powder, Blast Radius, Water Steps, Rainwatch, Ceiling Zero, Sump Deck, In Transit, Thunderhold and Crush Depth. In Black Canvas a cargo floor goes down into the hold, and a basket goes up to the crow's nest. You can always take the stairs instead, except to the crow's nest and the tops of the towers in Thunderhold.
 
 In Coolant a tube takes you from the highest floor to a balcony above the red flag, and there is no way back through it. In Narrow Crown a portal behind each flag leads to a cave beside the hall.
 
-[Capture the flag (20)](#arenas-for-capture-the-flag) · [Team deathmatch (14)](#arenas-for-team-deathmatch) · [Deathmatch (14)](#arenas-for-deathmatch) · [Assault (14)](#arenas-for-assault)
+[Capture the flag (24)](#arenas-for-capture-the-flag) · [Team deathmatch (14)](#arenas-for-team-deathmatch) · [Deathmatch (33)](#arenas-for-deathmatch) · [Domination (10)](#arenas-for-domination) · [Assault (19)](#arenas-for-assault)
 
 ### Arenas for Capture the flag
 
@@ -624,9 +636,12 @@ In Coolant a tube takes you from the highest floor to a balcony above the red fl
 | <img src="docs/arenas/ember.jpg" width="240" alt="Emberline"> | **Emberline**<br>The last freight train stopped halfway across the fire and never moved again. Run through the wagons, over their roofs, or down on the black rock where one wrong jump is the end. | 16 |
 | <img src="docs/arenas/abbey.jpg" width="240" alt="Evensong"> | **Evensong**<br>Two abbeys on either side of one graveyard. The bells of both are still rung every evening, and nobody has ever seen who does it. | 16 |
 | <img src="docs/arenas/fair.jpg" width="240" alt="Fairweather"> | **Fairweather**<br>A weather station that stopped predicting and started deciding. Noon, evening and a night of rain pass over it in four minutes, and then it begins again. | 16 |
+| <img src="docs/arenas/relay.jpg" width="240" alt="Far Relay"> | **Far Relay**<br>A relay station on a mountain that has no name, only a number. Every message to the outer worlds went through here, until one of them was not meant for anybody. The crew left the lights on. The signal is still being sent. | 14 |
 | <img src="docs/arenas/moss.jpg" width="240" alt="Greenvault"> | **Greenvault**<br>Two stepped temples, and the jungle that is winning. The flags stand on top, in plain sight. | 16 |
 | <img src="docs/arenas/mill.jpg" width="240" alt="Gristmoor"> | **Gristmoor**<br>Two windmills glare at each other over a valley of ripe corn. The harvest is ready and nobody has come for it. | 16 |
+| <img src="docs/arenas/dive.jpg" width="240" alt="Last Dive"> | **Last Dive**<br>She came in under her own power, tied up, and never moved again. The pen was cut into the rock to hide one boat from one war, and it did that so well that nobody came back for either. Both crews still say she is theirs. | 16 |
 | <img src="docs/arenas/lead.jpg" width="240" alt="Leadwater"> | **Leadwater**<br>A listening post on stilts in a marsh. It has rained here since the day it opened, and the men who were sent to listen heard nothing else. | 12 |
+| <img src="docs/arenas/leak.jpg" width="240" alt="Leak Rate"> | **Leak Rate**<br>The reactor was built for thirty years and has now done ninety. The company sent a letter about the leak: it is within the norm. Then they raised the norm. The two shifts still blame each other, and by now they do it with rockets. | 10 |
 | <img src="docs/arenas/sluice.jpg" width="240" alt="Long Sluice"> | **Long Sluice**<br>A canal city with its canal run dry. Two lock forts, 150 metres from flag to flag, and four lanes between them. | 16 |
 | <img src="docs/arenas/face.jpg" width="240" alt="Long Stare"> | **Long Stare**<br>Two towers on a rock in orbit. Two paths cross in the middle, both without cover, and somebody is always at a window. In each tower, [three portals go up and three come back down](#the-portals-in-long-stare). | 16 |
 | <img src="docs/arenas/metro.jpg" width="240" alt="Low Line"> | **Low Line**<br>Two stations of a metro line that is on no map. The lights still work and one train still runs, but it never stops here. | 16 |
@@ -637,6 +652,7 @@ In Coolant a tube takes you from the highest floor to a balcony above the red fl
 | <img src="docs/arenas/rope.jpg" width="240" alt="Ropeway"> | **Ropeway**<br>One gorge, two monasteries dug into opposite corners, and a village that lives from the river between them. Take the cable car if you dare to stand still for that long. | 16 |
 | <img src="docs/arenas/runoff.jpg" width="240" alt="Runoff"> | **Runoff**<br>The plant still cools a reactor that was taken away years ago. The basins glow, the pumps hum, and each flag stands on an island that you can only reach over a bridge. | 14 |
 | <img src="docs/arenas/wreck.jpg" width="240" alt="Saltwreck"> | **Saltwreck**<br>The sea left this harbour and never came back. The lamps still burn. | 16 |
+| <img src="docs/arenas/crater.jpg" width="240" alt="Slow Fire"> | **Slow Fire**<br>An island of ash on a moon that has been burning since before there were people. Two houses built a fort each, one wall apart, and only then noticed that the island gets a little smaller every year. Neither will leave first. | 16 |
 | <img src="docs/arenas/ring.jpg" width="240" alt="Solstice Ring"> | **Solstice Ring**<br>An old observatory broken off its mountain, kept in the air by newer machines, under a sun that has stopped halfway through its eclipse. Two bases at the open ends of the ring, four ways between them. | 16 |
 | <img src="docs/arenas/dam.jpg" width="240" alt="Winterlock"> | **Winterlock**<br>A dam frozen solid between two stone keeps. Fight on the crest in the wind, among the generators inside the wall, on the open ice, or along the catwalk over the drop. | 16 |
 
@@ -685,20 +701,56 @@ You start on any side of your tower, in the hall or on the first floor. Behind e
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
 |---|---|:---:|
+| <img src="docs/arenas/wash.jpg" width="240" alt="Backwash"> | **Backwash**<br>The smallest waterworks in the district, and by now the last one. It cleans the water of nobody in particular. The pump has a cough, the duct is too narrow, and whoever is in charge down there does not like visitors. | 6 |
 | <img src="docs/arenas/bell.jpg" width="240" alt="Bellmaker"> | **Bellmaker**<br>An eight-sided foundry with one bell that is too big for any tower. It still hangs over the pit where it was cast, and the metal below it is still warm. | 8 |
 | <img src="docs/arenas/paddle.jpg" width="240" alt="Black Canvas"> | **Black Canvas**<br>A three-master with black sails and no port on her papers. Nobody has ever seen her crew, only her lanterns. The guns are run out, the captain's table is laid, and somebody keeps the basket to the crow's nest going all night long. | 10 |
+| <img src="docs/arenas/court.jpg" width="240" alt="Buried Court"> | **Buried Court**<br>The diggers were looking for a well and found a palace. They hung up lamps, made a list, and went in with twelve. The list says twelve came out. The lamps are still on, and the list is wrong. | 10 |
 | <img src="docs/arenas/ballast.jpg" width="240" alt="Ceiling Zero"> | **Ceiling Zero**<br>The owner of the highest tower in the city never liked gardens. So the top three floors became this: steel, stairs, and a hole in the middle to look down. Guests come up by lift. The clouds come in by themselves. | 10 |
+| <img src="docs/arenas/garage.jpg" width="240" alt="Closed Sundays"> | **Closed Sundays**<br>Every car in here was brought in for something small. The owner died, the son went to sea, and the receipts were kept by the cat. The shutters are half down, the radio still works, and on Sundays there is always somebody inside. | 8 |
+| <img src="docs/arenas/frost.jpg" width="240" alt="Cold Storage"> | **Cold Storage**<br>A harbour freezer that has been defrosting since the war, very slowly. The fish are still on their hooks and the lorries are still at the door. Something in block nine has started to drip. | 14 |
 | <img src="docs/arenas/core.jpg" width="240" alt="Core Temple"> | **Core Temple**<br>Somebody sank a reactor into the floor of a stepped stone hall and roofed it in steel. Two ramps, two open stairs, one gallery, and an open shaft in the middle that you do not want to be pushed into. | 8 |
+| <img src="docs/arenas/depth.jpg" width="240" alt="Deep End"> | **Deep End**<br>A tower where divers used to train. Four floors go round one column of water, and the last class went in on a Monday. The instructor still writes down the time, every hour, in very neat letters. | 12 |
 | <img src="docs/arenas/stacks.jpg" width="240" alt="Drowned Stacks"> | **Drowned Stacks**<br>A library that let the lake in. The water comes to your knees and slows you down, so the ones who live longest know the galleries. | 16 |
+| <img src="docs/arenas/ringer.jpg" width="240" alt="Full Circle"> | **Full Circle**<br>Three rings, one inside the other, built for two. The architect wanted a place where nobody could be cornered. Everybody who lost here says the same thing: they were running away, and they were gaining on the other one. | 6 |
 | <img src="docs/arenas/cold.jpg" width="240" alt="Hookline"> | **Hookline**<br>A slaughterhouse on the night shift. Nobody works here any more, but the rail never stopped, and it still brings something round. | 8 |
 | <img src="docs/arenas/brig.jpg" width="240" alt="Lady Marrow"> | **Lady Marrow**<br>She dropped anchor here a hundred years ago and nobody came to fetch her. The lanterns are lit every night, the sails were never taken in, and there is fresh bread in the galley. | 8 |
+| <img src="docs/arenas/cable.jpg" width="240" alt="Last Cable Car"> | **Last Cable Car**<br>Two mountain stations and a restaurant that was famous for its view. The last car left at five. That was in the spring, and the light in the cabin is still on. Do not lean on the railing at the end. | 14 |
 | <img src="docs/arenas/stage.jpg" width="240" alt="Last Curtain"> | **Last Curtain**<br>The theatre closed in the middle of a performance. The lamps are on, half the seats are gone and the paper castle still stands. | 14 |
+| <img src="docs/arenas/orbit.jpg" width="240" alt="Long Orbit"> | **Long Orbit**<br>A listening post round a red planet. For eleven years it has been waiting for one word from the ground. The crew was promised two. They have stopped listening, but they still take turns to go outside, and not everybody comes back in. | 12 |
+| <img src="docs/arenas/tome.jpg" width="240" alt="Lost Pages"> | **Lost Pages**<br>A paper mill on a river of its own ink. It still prints a newspaper every night, although nobody has written for it in years, and it is always the paper of yesterday. The front page tonight has your name on it. | 12 |
+| <img src="docs/arenas/spa.jpg" width="240" alt="Low Season"> | **Low Season**<br>A bath hotel on the coast. The season ended, the water was let out, and the staff went home. One guest never checked out. The mud is still warm, and somebody keeps folding the towels. | 14 |
 | <img src="docs/arenas/dome.jpg" width="240" alt="Meridian"> | **Meridian**<br>The astronomers left, the telescope did not. It still follows something across the slit in the dome, very slowly, and nobody has dared to look through it. | 14 |
 | <img src="docs/arenas/kiln.jpg" width="240" alt="Night Kiln"> | **Night Kiln**<br>A tile works that never stops, on three levels round a single furnace. The fire lights the floor, the arcades stay dark, and the lofts see everything except what is under them. | 12 |
+| <img src="docs/arenas/market.jpg" width="240" alt="Open All Night"> | **Open All Night**<br>A covered market street that sells everything except the way out. The gates at both ends have rusted shut, the fruit is fresh, and nobody knows who brings it. The clocks in the last shop all agree with each other, which is worse. | 14 |
+| <img src="docs/arenas/shift.jpg" width="240" alt="Redshift"> | **Redshift**<br>A courier with one parcel and no stops on the way. The computer was told to hurry and nobody told it when to slow down, so by now the stars have all turned into lines. There is a door to the outside. Do not ask why. | 10 |
+| <img src="docs/arenas/parcel.jpg" width="240" alt="Return to Sender"> | **Return to Sender**<br>The night shift of a parcel depot. Everything arrives and nothing ever leaves. There is a shelf here with your name on it, and a parcel on that shelf, and somebody has written on it that you were not at home. | 14 |
 | <img src="docs/arenas/salt.jpg" width="240" alt="Saltbone"> | **Saltbone**<br>Four chapels cut out of the salt by miners, for the people who never came up again. Even the lamps are made of salt. | 6 |
+| <img src="docs/arenas/scrap.jpg" width="240" alt="Scrap Value"> | **Scrap Value**<br>A breaker's yard for ships that came down. The crane still works, the press still works, and neither of them cares what you are made of. The man in the shed pays by weight. | 14 |
+| <img src="docs/arenas/ore.jpg" width="240" alt="Sixteen Sides"> | **Sixteen Sides**<br>A crystal works in a crater. The dome has sixteen sides, because the first fifteen kept falling over. The crystals hum at night, all of them the same note, and the last shift hummed along until the ship came to fetch it. | 14 |
 | <img src="docs/arenas/clock.jpg" width="240" alt="The Thirteenth Hour"> | **The Thirteenth Hour**<br>Inside a clock tower that counts one hour too many. The works still turn, and the gears are the floor: stand still and you end up somewhere else. | 16 |
+| <img src="docs/arenas/thin.jpg" width="240" alt="Thin Air"> | **Thin Air**<br>Three towers, built by three brothers who wanted to be the highest and would not share a lift. The city stopped them at four hundred metres, where the air is thin and people weigh almost nothing. The bridges came later. So did the lawyers. | 10 |
+| <img src="docs/arenas/prism.jpg" width="240" alt="Third Rail"> | **Third Rail**<br>A substation under a town that has since been moved. The town was moved because of the substation. One train is still standing at the platform with its lights on, and the third rail is live, according to the sign. | 12 |
 | <img src="docs/arenas/cistern.jpg" width="240" alt="Undertow"> | **Undertow**<br>A brick cistern under a city that has forgotten it. Two floors of arches stand in the dark water, and the drain in the middle still pulls. | 12 |
 | <img src="docs/arenas/roof.jpg" width="240" alt="Updraft"> | **Updraft**<br>Three roofs and a needle, three hundred metres above a city that never turns its lamps off. The air is thin and the gravity has been turned down, so a jump takes you further than you meant. | 8 |
+| <img src="docs/arenas/upside.jpg" width="240" alt="Upside Down"> | **Upside Down**<br>Somebody turned a pyramid over and pressed it into the desert. The way in is at the bottom, the way out is at the bottom, and so is the owner. The sand has been running down the steps for three thousand years and the pit is not full yet. | 14 |
+| <img src="docs/arenas/dusk.jpg" width="240" alt="Violet Hour"> | **Violet Hour**<br>A palace on a cliff where it has been evening for four hundred years. Somebody lights the candles, somebody winds the clock, and nobody is on the payroll. Guests are always welcome and seldom leave. | 12 |
+
+### Arenas for Domination
+
+You can also choose these for Team deathmatch and Deathmatch.
+
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
+|---|---|:---:|
+| <img src="docs/arenas/blast.jpg" width="240" alt="Blast Radius"> | **Blast Radius**<br>They test explosions here, in two round rooms with very thick walls. The neighbours were asked, and given a very nice basket of fruit. The neighbours have since moved, some of them quite suddenly. | 12 |
+| <img src="docs/arenas/derrick.jpg" width="240" alt="Cold Derrick"> | **Cold Derrick**<br>They never found any oil. What they did find is why the lights are kept on, all of them, all night. The northern lights come free of charge and nobody on the platform likes them either. | 16 |
+| <img src="docs/arenas/depot.jpg" width="240" alt="Dry Powder"> | **Dry Powder**<br>A depot dug for a war that was called off at the last moment. Everything in it is still ready. The sign at the gate counts the days without an accident, and somebody has turned it to face the wall. | 16 |
+| <img src="docs/arenas/feint.jpg" width="240" alt="False Ruin"> | **False Ruin**<br>An old champion had it built to train in, cracks and all. It took nine years, and four of them went into making it look old. The champion has not been seen since the opening, and that was not part of the plan. | 12 |
+| <img src="docs/arenas/lube.jpg" width="240" alt="Nobody Drives"> | **Nobody Drives**<br>A service station for vehicles that are too big for the road and too slow for the war. The queue outside has been there since before the station. The owner says twenty minutes, and has said so for six years. | 8 |
+| <img src="docs/arenas/molten.jpg" width="240" alt="Quicksilver"> | **Quicksilver**<br>A smelter that never cools down, because nobody dares to be the one who lets it. The metal in the pools is worth a fortune. It is also at four hundred degrees, and that has kept it honest. | 16 |
+| <img src="docs/arenas/slum.jpg" width="240" alt="Rent Due"> | **Rent Due**<br>Three houses, two gangs and one bad street. The rent has not been paid here for years, but it is collected every night, by whoever is left standing. Enzo keeps a table free for the winner. | 16 |
+| <img src="docs/arenas/ladle.jpg" width="240" alt="Sixth Ladle"> | **Sixth Ladle**<br>A foundry that was closed for its accidents and sold for its fire. The new owners never switched anything off, because the switch is on the other side of the lava. Five ladles still hang there. Nobody asks about the sixth. | 12 |
+| <img src="docs/arenas/suns.jpg" width="240" alt="Two Suns"> | **Two Suns**<br>A temple for the sun in the east and the sun in the west. The one in the middle was added after complaints. The water round the two platforms is holy, deep and cold, and gives nothing back. | 16 |
+| <img src="docs/arenas/steps.jpg" width="240" alt="Water Steps"> | **Water Steps**<br>A temple where the water runs up the stairs. The priests were very proud of it and never told anyone how. The water still does it, every night, and it is always a little higher than the night before. | 16 |
 
 ### Arenas for Assault
 
@@ -712,11 +764,16 @@ All Assault arenas are for up to 16 players.
 | <img src="docs/arenas/ice.jpg" width="240" alt="Crush Depth"> | **Crush Depth**<br>The company says the station is empty. The company also says there is no station. The boat puts you down on the sea floor, a hundred steps away, with a lamp and a gun. The way in is from below: two pools, and whoever is waiting beside them. | 1. Shut down the station: shoot all four terminals, in any order<br>2. Let the sea in: stand under the great pump for 10 seconds |
 | <img src="docs/arenas/freight.jpg" width="240" alt="Dawn Convoy"> | **Dawn Convoy**<br>Five harvest wagons, each as wide as a street, crossing a salt flat in the last dark before dawn. | 1. Get aboard: take the signal ring in the second wagon<br>2. Break the door locks: shoot two locks: one on the door inside, one on the roof<br>3. Stop the engine: hold the brake at the front for ten seconds |
 | <img src="docs/arenas/silo.jpg" width="240" alt="Dead Hand"> | **Dead Hand**<br>Nobody has answered this telephone for thirty years, and the missile was built to go off by itself when that happens. | 1. Blast door: throw a switch in both generator huts<br>2. Inner lock: carry the charge down the tunnels to the guard hall<br>3. Countdown: hold the console behind the missile for 12 seconds |
+| <img src="docs/arenas/museum.jpg" width="240" alt="Do Not Touch"> | **Do Not Touch**<br>A museum after closing time. The guards are asleep, the whale is not, and there is a sign on everything. Behind the statue is a wall, behind the wall is a room, and in the room is the only thing here without a sign. | 16 |
+| <img src="docs/arenas/thorn.jpg" width="240" alt="Green Heart"> | **Green Heart**<br>A research camp at the foot of a tree that is far too large. The tents are still up and the kettle is still warm. The last line in the logbook says that it is awake, and that it would like everybody to leave. | 16 |
 | <img src="docs/arenas/mine.jpg" width="240" alt="Heartlode"> | **Heartlode**<br>The miners dug for silver and found something that was still growing. | 1. Cross the chasm: take the ring on the far side. By the bridge, the ore line, or the ledge below<br>2. Break the crystal: carry the blasting charge from the works to the passage<br>3. Silence the heart: hold the deck in front of the stone for twelve seconds |
 | <img src="docs/arenas/mast.jpg" width="240" alt="Highmast"> | **Highmast**<br>A mooring yard above the weather, and the last airship is about to leave. | 1. Break the customs gate: shoot the shutter in the wall until it gives<br>2. Lower the gangways: turn two winches: one up on the mast, one in the yard<br>3. Stop the engines: along the promenade or through the hold, and keep the engine deck for twelve seconds |
 | <img src="docs/arenas/widow.jpg" width="240" alt="Iron Widow"> | **Iron Widow**<br>The war ended without her. | 1. Quay: turn the winch below each crane<br>2. After deck: shoot both locks beside the armoured door<br>3. Bridge: hold it for 12 seconds |
 | <img src="docs/arenas/fort.jpg" width="240" alt="Lagoon Fort"> | **Lagoon Fort**<br>A white fort is sinking into a warm lagoon. | 1. Breach the wall: carry the powder keg from the beach to the gate. It is heavy, so stay together<br>2. Open the water gate: hold the winch, up on the left gallery<br>3. Take the bell room: hold the floor above the dock for fourteen seconds, under the bell |
 | <img src="docs/arenas/deep.jpg" width="240" alt="Lanternfish"> | **Lanternfish**<br>Three glass houses at the bottom of the sea, joined by glass passages. | 1. Dock: turn a wheel on each side of the boat<br>2. Garden: shoot both locks at the great lamp<br>3. Machine: carry the charge to the last house |
+| <img src="docs/arenas/beacon.jpg" width="240" alt="Low Tide"> | **Low Tide**<br>An island you can walk to twice a day. The lamp has been out since Thursday, eleven ships have asked about it, and the keeper answers the door with a rifle. The water is coming back in an hour. | 16 |
+| <img src="docs/arenas/express.jpg" width="240" alt="Nonstop"> | **Nonstop**<br>A private train that has not stopped for eleven years. The owner boarded it to miss an appointment and is still missing it. Tonight a second train has drawn level, and nobody on it has a ticket. | 16 |
+| <img src="docs/arenas/hush.jpg" width="240" alt="Quiet Please"> | **Quiet Please**<br>A library with a rule for everything and one book that is not in the catalogue. It was borrowed in a hurry, it is ninety years late, and the fine is more than the building is worth. Please do not run. | 16 |
 | <img src="docs/arenas/ward.jpg" width="240" alt="Quiet Ward"> | **Quiet Ward**<br>All patients were moved out in one night, and all staff the night after. | 1. Washroom: hold the drain in the middle for 9 seconds<br>2. Power: pull a switch on both galleries of the ward<br>3. Laboratory: carry the charge down to what grew there |
 | <img src="docs/arenas/tomb.jpg" width="240" alt="Sunless King"> | **Sunless King**<br>He forbade the sun to look at him, so they buried him under a temple and buried the temple under the desert. | 1. Temple door: carry the powder in from the camp<br>2. The way down: pull a stone lever on both galleries<br>3. The coffin: shoot it until the seal breaks |
 | <img src="docs/arenas/keep.jpg" width="240" alt="Wolfgate"> | **Wolfgate**<br>The road up is snowed in, the wolves have the woods, and somebody has lit every fire in the castle. | 1. The gate: two chains, across the bridge<br>2. Portcullis: turn a winch on both walls of the yard<br>3. The pillar: carry the powder into the great hall |

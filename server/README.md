@@ -59,6 +59,8 @@ Version 1.6 of the game added matches on your own network and the relay. A serve
 
 Version 1.7 passes messages between two players on the relay straight on. A server from before that still works, but then it goes by way of the host, with more delay. That older server also cuts the line of the host for a few seconds when the lobby changes during a match over the relay.
 
+Version 1.8 added Domination, with goals up to 300 points. A server from before that still works, but the list of matches then shows a goal above 100 as 100.
+
 ## How much it can take
 
 The free plan gives [100,000 requests a day](https://developers.cloudflare.com/durable-objects/platform/pricing/). We estimate that this is enough for about 10,000 visits of players a day. If it is used up, links and the list stop until the next day. Matches that are already going on simply continue, and players can still connect by hand.

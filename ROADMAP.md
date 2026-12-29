@@ -25,7 +25,7 @@ This is a hobby project, so there are no dates and no promises. The order can ch
 - ✨ **[Better balance between the bot levels.](https://github.com/Silvertec-belgium/unrail-tournament/issues/6)** Every level should be a clear and fair step up from the one before.
 - ✨ **[More realistic objectives in the Assault arenas.](https://github.com/Silvertec-belgium/unrail-tournament/issues/7)** You should see what to do without reading it.
 - ✨ **[A map pack with arenas from real photos.](https://github.com/Silvertec-belgium/unrail-tournament/issues/8)** Now there are two map packs: "Claude AI" and "Classics".
-- ✨ **[More arenas for Team deathmatch, Deathmatch and Assault.](https://github.com/Silvertec-belgium/unrail-tournament/issues/9)** Version 1.5 brought eleven new ones, and 1.6 built those again so that they feel more like the arenas of 1999. Capture the flag now has 20, the other modes 14 each.
+- ✨ **[More arenas for Team deathmatch, Deathmatch and Assault.](https://github.com/Silvertec-belgium/unrail-tournament/issues/9)** Version 1.5 brought eleven new ones, and 1.6 built those again so that they feel more like the arenas of 1999. Version 1.8 brings 38 more: there are now 33 for Deathmatch, 24 for Capture the flag, 19 for Assault, 14 for Team deathmatch, and 10 for the new mode Domination.
 
 ## Long term
 

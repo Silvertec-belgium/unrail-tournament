@@ -22,6 +22,11 @@ const HOWTO = (() => {
     deep: [['Stand 8 seconds at each wheel', off('wheels')], ['Shoot both locks at the great lamp', aim], ['Carry the charge to the machine, stand 8 seconds', car]],
     ice: [['Shoot all four terminals, in any order', aim], ['Stand 10 seconds under the great pump', ring]],
     gun: [['Shoot the compressor, below deck at the stern', aim], ['Stand 10 seconds in the control room', ring]],
+    express: [['Stand 6 seconds at each crank', off('cranks')], ['Carry the fuse to the fuse box, stand 8 seconds', car], ['Stand 11 seconds at the brake', ring]],
+    museum: [['Stand 10 seconds at the desk', ring], ['Carry the hand to the statue, stand 8 seconds', car], ['Stand 8 seconds at each key', off('keys')]],
+    beacon: [['Stand 8 seconds at the winch', ring], ['Carry the lens to the yard gate, stand 8 seconds', car], ['Stand 10 seconds in the lamp room', ring]],
+    hush: [['Stand 7 seconds at each wheel', off('wheels')], ['Carry the book to the binding room, stand 8 seconds', car], ['Stand 11 seconds at the book stand', ring]],
+    thorn: [['Shoot the three glowing knots', aim], ['Carry the serum to the great tree, stand 8 seconds', car], ['Stand 11 seconds under the heart', ring]],
     widow: [['Stand 8 seconds at each winch', off('winches')], ['Shoot both locks beside the door', aim], ['Stand in the ring for 12 seconds', ring]],
   };
 })();
@@ -68,7 +73,7 @@ function flight(dt) {
       if (it && sc.c) { it.by = null; const [a, z] = sc.c; if (u < a) it.st = 'home'; else if (u < sc.v[0][0]) { it.st = 'carry'; it.by = b; it.p.copy(b.p); } else if (u < z) { it.st = 'in'; it.p.copy(m.obj().p); } else { it.st = 'set'; it.p.copy(m.obj().p); } }
       s.v = m.obj().pts.map(() => 0); for (const [a, i, d] of sc.v || []) s.v[i] = Math.max(0, Math.min(1, (u - a) / d)); if (it) s.v[0] = Math.min(.999, s.v[0]); m.obj().pts.forEach((q, i) => { const e = m.brks[i]; if (s.v[i] >= 1 && e && !e.dead) m.gone(i); }); s.busy = it && s.v[0] > 0 ? 1 : 0; s.fuse = 0; m.sum_();
       if (sc.gun && (FL.gun -= dt) <= 0) { const i = (sc.v || []).findIndex(([a, , d]) => u >= a && u < a + d); if (i >= 0) { FL.gun = .34; const q = m.obj().pts[sc.v[i][1]].p.clone(), r = () => (Math.random() - .5) * .5, e = b.a.gun.getWorldPosition(b.p.clone()), d = q.add(V(r(), r(), r())).clone().sub(e), l = m.wall(e, d.clone().normalize(), d.length() + 2), h = e.clone().addScaledVector(d.normalize(), l); m.fx.beam(e, h); m.fx.sparks(h, 0xffb060, 16, 6, .4); } }
-    } else if (sc.c && FL.boom !== sc) { FL.boom = sc; const p = m.stages[sc.o].p.clone(); p.y += 1; m.fx.blast(p, 0xff9030, 7); m.fx.sparks(p, 0xffb060, 60, 14, 1); }
+    } else if (sc.c && FL.boom !== sc) { FL.boom = sc; const p = m.stages[sc.o].p.clone(); p.y += 1; if (m.stages[sc.o].give) m.fx.sparks(p, 0x90ffb0, 46, 7, .9); else { m.fx.blast(p, 0xff9030, 7); m.fx.sparks(p, 0xffb060, 60, 14, 1); } }
     if (u < 1) FL.boom = 0;
   } else b.a.o.visible = b.bl.visible = false;
   m.ways(dt); m.sc.live?.(m, dt); m.signs(dt); m.fx.tick(dt); return true;

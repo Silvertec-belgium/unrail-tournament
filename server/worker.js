@@ -26,7 +26,7 @@ const MIN = 60e3;
 const NETC = /^[a-z]{3,8}-[a-z2-9]{6}$/, netOf = async s => typeof s === 'string' && NETC.test(s) ? hash('unrail network ' + s) : '';
 
 // what players may know about a lobby before they are in it
-const facts = o => ({ name: text(o.name, 40) || 'Match', nick: text(o.nick, 16) || 'Player', m: int(o.m, 0, 9), map: int(o.map, 0, 999), ig: o.ig ? 1 : 0, vs: o.vs ? 1 : 0, lim: int(o.lim, 0, 100), min: int(o.min, 0, 60), n: int(o.n, 0, 64), max: int(o.max, 0, 64), w: int(o.w, 0, 64), on: o.on ? 1 : 0 });
+const facts = o => ({ name: text(o.name, 40) || 'Match', nick: text(o.nick, 16) || 'Player', m: int(o.m, 0, 9), map: int(o.map, 0, 999), ig: o.ig ? 1 : 0, vs: o.vs ? 1 : 0, lim: int(o.lim, 0, 300), min: int(o.min, 0, 60), n: int(o.n, 0, 64), max: int(o.max, 0, 64), w: int(o.w, 0, 64), on: o.on ? 1 : 0 });
 
 export default {
   async fetch(q, env) {
