@@ -4,6 +4,35 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.5 (29 December 2026)
+
+**Eleven new arenas in the map pack Classics.** That makes 62 arenas in total. They follow the ideas of well-known arenas of Unreal Tournament from 1999, each with its own layout, look and name.
+
+![The twelve arenas of the map pack Classics](docs/classics.jpg)
+
+**Capture the flag**
+- **Dyehouse:** two halls full of dye, joined by a slanting gallery and a long way round.
+- **Low Country:** a pumping station below the sea, with water down the middle and a walk above it on both sides.
+- **Ribcage:** a dig round the skeleton of something enormous. Run along its spine, under its ribs, or through the tunnel.
+- **Tallow:** a round candle factory. Cross the boiling vat in full light, or go round it through the arcade.
+
+**Team deathmatch**
+- **Battery Row:** eight tanks of acid, and a crane that carries a floor from one side to the other.
+- **Dead Letter:** a post office at night, with six rooms on two floors and a shredder that still works.
+- **Last Light:** a lighthouse on a rock in the sea. Fight from the ledge above the water up to the lamp.
+
+**Deathmatch**
+- **Ballast:** five balloons with a village under them. Everything weighs less here, so you jump further.
+- **Sternwheel:** a paddle steamer that ran aground. The wheel still turns, and it takes you up to the roof.
+
+**Assault**
+- **Thin Ice:** switch off the generators of a village on the ice, blow open the drill house and stop the drill.
+- **Long Gun:** break into a tunnel, let the pressure out of a giant railway gun and take the control room.
+
+In all of them you can reach every flag and every objective by running, without jumping. Both Assault arenas have their own film at the end, one for winning and one for losing.
+
+You can't play online together with somebody who has 1.4 or older. Reload the page to get the new version.
+
 ## 1.4 (29 December 2026)
 
 **Your own rules, a vote for the next arena, and online matches that start for everybody at the same time.** The menu is also clearer: Singleplayer and Multiplayer each have their own start screen.
