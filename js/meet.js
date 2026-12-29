@@ -1,5 +1,5 @@
 // Finding each other over an invite server (server/worker.js in the repository): one link for everybody, the list of public matches, a code or a private match.
-// The server only passes on the invite and the reply that link.js makes. After that the pages are connected straight to each other, as always. Without a server everything works by hand.
+// The server only passes on the invite and the reply that link.js makes. After that the pages are connected straight to each other, and only a player without a direct line to the host plays over the server (OVER, at the end). Without a server everything works by hand.
 const HOME_SERVER = 'unrail.silvertec-belgium.workers.dev'; // the address of the standard server. There is no key or password behind it. Empty: a version of the game without one
 const PAGE = 'https://silvertec-belgium.github.io/unrail-tournament/'; // where an invite link of a downloaded copy goes
 const MEET = {

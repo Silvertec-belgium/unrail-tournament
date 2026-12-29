@@ -1,4 +1,4 @@
-// Lines between the pages of the players (WebRTC), straight from computer to computer. At home they stay on your own network.
+// Lines between the pages of the players (WebRTC), straight from computer to computer. At home they stay on your own network. Only for somebody who cannot be reached that way, a line goes over the invite server: relay() here and OVER in meet.js.
 // The first line of a new player needs an invite from the host and a reply from the player: an invite server passes them on (meet.js), or people do it by hand. All other lines are arranged over that one.
 // Channels: "s" positions, where a late one may be lost; "e" shots and hits, all of them and in order; "h" talk with the lobby. Voices come on top of that (voice.js).
 const ICE = { iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }] }, CARD = 'KT13-'; // stun: tells a computer its own address on the internet; only needed for players outside your home

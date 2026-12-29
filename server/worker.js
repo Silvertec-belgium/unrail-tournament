@@ -1,5 +1,5 @@
 // The invite server of UNR[AI]L TOURNAMENT. It keeps the list of public matches and introduces players to each other.
-// The match, the voices and the chat never come here: they go straight between the computers of the players.
+// The match goes straight between the computers of the players. Only for a player whose network does not allow that, the match and the chat pass through here (relay). Nothing of it is kept. Voices never come here.
 // Runs on Cloudflare's free plan. How to put it online: README.md. There are no keys or passwords in here, and it needs none.
 //
 //   /v1/hello            answers that it is there
