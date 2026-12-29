@@ -1,6 +1,6 @@
 # UNR[AI]L TOURNAMENT
 
-A free arena shooter that runs in your browser. Play against bots or online with friends, in 51 arenas and four modes, with normal weapons or instagib. This is version 1.4.
+A free arena shooter that runs in your browser. Play against bots or online with friends, in 62 arenas and four modes, with normal weapons or instagib. This is version 1.5.
 
 ### [▶ Play UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/)
 
@@ -20,7 +20,7 @@ A free arena shooter that runs in your browser. Play against bots or online with
 | **Assault** | **Instagib** |
 | ![Two red fighters set the powder keg at the sea wall of Lagoon Fort](docs/match-assault-powder.jpg) | ![Orange instagib shots in the arena Stormcrown](docs/match-instagib.jpg) |
 
-**51 arenas, each built for its own mode**
+**62 arenas, each built for its own mode**
 
 | Ropeway | Sunless King |
 |---|---|
@@ -29,8 +29,10 @@ A free arena shooter that runs in your browser. Play against bots or online with
 | ![A glass house at the bottom of the sea](docs/arena-lanternfish.jpg) | ![A castle in the snow at night](docs/arena-wolfgate.jpg) |
 | **Stormcrown** | **Last Curtain** |
 | ![A castle that floats above a thunderstorm](docs/arena-stormcrown.jpg) | ![A theatre with red seats and a stage](docs/arena-last-curtain.jpg) |
+| **Last Light** | **Ballast** |
+| ![A lighthouse on a rock in the sea, in the rain](docs/arena-last-light.jpg) | ![Five balloons above the clouds, with wooden decks and rope bridges under them](docs/arena-ballast.jpg) |
 
-The user guide shows [all 51 arenas](USER-GUIDE.md#13-all-51-arenas).
+The user guide shows [all 62 arenas](USER-GUIDE.md#13-all-62-arenas).
 
 **Choose the time of day and the weather**
 
@@ -52,7 +54,7 @@ The user guide shows [all 51 arenas](USER-GUIDE.md#13-all-51-arenas).
 
 ## What is in it
 
-- 51 arenas: 16 for Capture the flag, 11 for Team deathmatch, 12 for Deathmatch and 12 for Assault
+- 62 arenas: 20 for Capture the flag, 14 for Team deathmatch, 14 for Deathmatch and 14 for Assault
 - 10 fighters and 13 weapons
 - Bots at five levels, from Noob to Godlike, who play as a team
 - Matches with up to 16 players
@@ -70,7 +72,7 @@ The user guide shows [all 51 arenas](USER-GUIDE.md#13-all-51-arenas).
 
 ## Play on your own computer
 
-1. **[Download the game as a ZIP](https://github.com/Silvertec-belgium/unrail-tournament/archive/refs/heads/main.zip)** (about 230 MB). This is always the newest version, the same as in the browser.
+1. **[Download the game as a ZIP](https://github.com/Silvertec-belgium/unrail-tournament/archive/refs/heads/main.zip)** (about 250 MB). This is always the newest version, the same as in the browser.
 2. Unzip the whole file.
 3. Open the folder and double-click `index.html`.
 

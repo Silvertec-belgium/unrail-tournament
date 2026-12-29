@@ -16,7 +16,7 @@ Everything you can do in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.githu
 10. [Talk and chat](#10-talk-and-chat)
 11. [Watch a match](#11-watch-a-match)
 12. [Options: keys, mouse, graphics, HUD, sound and voice](#12-options-keys-mouse-graphics-hud-sound-and-voice)
-13. [All 51 arenas](#13-all-51-arenas)
+13. [All 62 arenas](#13-all-62-arenas)
 14. [Something doesn't work?](#14-something-doesnt-work)
 
 > **Adults only.** The game shows graphic blood and dismemberment. You can show less of it in the [options](#sound-and-more).
@@ -26,7 +26,7 @@ Everything you can do in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.githu
 There are two ways to play. You don't have to install anything and you don't need an account.
 
 - **In your browser:** open the [game](https://silvertec-belgium.github.io/unrail-tournament/) in a recent version of Chrome, Edge or Firefox. The first visit downloads about 40 MB. After that, each arena is downloaded when you pick it, usually a few MB.
-- **On your own computer:** [download the ZIP](https://github.com/Silvertec-belgium/unrail-tournament/archive/refs/heads/main.zip) (about 230 MB), unzip the whole file, and double-click `index.html` in the folder. Keep the folder together. It works without an internet connection. Big versions, such as 1.0, stay available under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases).
+- **On your own computer:** [download the ZIP](https://github.com/Silvertec-belgium/unrail-tournament/archive/refs/heads/main.zip) (about 250 MB), unzip the whole file, and double-click `index.html` in the folder. Keep the folder together. It works without an internet connection. Big versions, such as 1.0, stay available under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases).
 
 You need a keyboard, a mouse and a computer with a graphics card. Do you play on Windows? Then first [set your browser to "High performance"](#windows-set-your-browser-to-high-performance), so that it uses your strongest graphics card.
 
@@ -231,7 +231,7 @@ You start with 100 health and no armour. Run over something to pick it up. It co
 |---|---|---|
 | **Health**<br><img src="docs/items/health.jpg" width="140" alt="Health"> | 20 health, up to 100 | 20 seconds |
 | **Small vial**<br><img src="docs/items/small-vial.jpg" width="140" alt="Small vial"> | 5 health, up to 199 | 30 seconds |
-| **Big health pack**<br><img src="docs/items/big-health-pack.jpg" width="140" alt="Big health pack"> | 100 health, up to 199. One in 33 arenas | 100 seconds |
+| **Big health pack**<br><img src="docs/items/big-health-pack.jpg" width="140" alt="Big health pack"> | 100 health, up to 199. One in 41 arenas | 100 seconds |
 | **Armour**<br><img src="docs/items/armour.jpg" width="140" alt="Armour"> | 50 armour, up to 100 | 30 seconds |
 | **Heavy armour**<br><img src="docs/items/heavy-armour.jpg" width="140" alt="Heavy armour"> | 150 armour. One in each arena, three in Long Stare | 60 seconds |
 | **Ammo**<br><img src="docs/items/ammo.jpg" width="140" alt="Ammo"> | Rounds for one weapon | 30 seconds |
@@ -516,19 +516,24 @@ The two big switches turn off all voices or all chat. Below them you find:
 - **Your own messages:** click the square to choose a key, and type a sentence. **my health** and **my weapon** are filled in when you send it.
 - **Keys for talking:** other keys for **V**, **T**, **Enter** and **C**.
 
-## 13. All 51 arenas
+## 13. All 62 arenas
 
 ![The Arenas tab](docs/arenas.jpg)
 
-There are two map packs. **Classics** has arenas made after the ideas of well-known arenas of Unreal Tournament from 1999: now that is Long Stare. All other arenas are in the map pack **Claude AI**. You can run to every flag without jumping. In the **Arenas** tab you can look around in each one before you play.
+There are two map packs. **Classics** has 12 arenas made after the ideas of well-known arenas of Unreal Tournament from 1999. They are not copies: each one has its own layout, look and name. The other 50 are in the map pack **Claude AI**. You can run to every flag without jumping. In the **Arenas** tab you can look around in each one before you play.
 
-[Capture the flag (16)](#arenas-for-capture-the-flag) · [Team deathmatch (11)](#arenas-for-team-deathmatch) · [Deathmatch (12)](#arenas-for-deathmatch) · [Assault (12)](#arenas-for-assault)
+![The twelve arenas of the map pack Classics](docs/classics.jpg)
+
+Some floors in Classics move, and you can ride on them: the crane in Battery Row, the wheel of Sternwheel, and two baskets in Ballast. In Ballast everything also weighs less, so you jump further and fall more slowly.
+
+[Capture the flag (20)](#arenas-for-capture-the-flag) · [Team deathmatch (14)](#arenas-for-team-deathmatch) · [Deathmatch (14)](#arenas-for-deathmatch) · [Assault (14)](#arenas-for-assault)
 
 ### Arenas for Capture the flag
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
 |---|---|:---:|
 | <img src="docs/arenas/slag.jpg" width="240" alt="Black Pour"> | **Black Pour**<br>The last cast was never finished. One ladle at each end is still pouring, and the channel down the middle of the hall has not cooled in thirty years. | 16 |
+| <img src="docs/arenas/dye.jpg" width="240" alt="Dyehouse"> | **Dyehouse**<br>They made one colour here, and nobody ever wrote down what went into it. The vats are still full, the cloth is still wet, and it does not wash out. Run the slanting gallery if you are fast, or the long bends if you are clever. | 16 |
 | <img src="docs/arenas/ember.jpg" width="240" alt="Emberline"> | **Emberline**<br>The last freight train stopped halfway across the fire and never moved again. Run through the wagons, over their roofs, or down on the black rock where one wrong jump is the end. | 16 |
 | <img src="docs/arenas/abbey.jpg" width="240" alt="Evensong"> | **Evensong**<br>Two abbeys on either side of one graveyard. The bells of both are still rung every evening, and nobody has ever seen who does it. | 16 |
 | <img src="docs/arenas/fair.jpg" width="240" alt="Fairweather"> | **Fairweather**<br>A weather station that stopped predicting and started deciding. Noon, evening and a night of rain pass over it in four minutes, and then it begins again. | 16 |
@@ -537,12 +542,15 @@ There are two map packs. **Classics** has arenas made after the ideas of well-kn
 | <img src="docs/arenas/lead.jpg" width="240" alt="Leadwater"> | **Leadwater**<br>A listening post on stilts in a marsh. It has rained here since the day it opened, and the men who were sent to listen heard nothing else. | 12 |
 | <img src="docs/arenas/sluice.jpg" width="240" alt="Long Sluice"> | **Long Sluice**<br>A canal city with its canal run dry. Two lock forts, 150 metres from flag to flag, and four lanes between them. | 16 |
 | <img src="docs/arenas/face.jpg" width="240" alt="Long Stare"> | **Long Stare**<br>Two towers on a rock in orbit. Two paths cross in the middle, both without cover, and somebody is always at a window. In each tower, [three portals go up and three come back down](#the-portals-in-long-stare). | 16 |
+| <img src="docs/arenas/polder.jpg" width="240" alt="Low Country"> | **Low Country**<br>Everything here lies below the sea, and this pumping station is the reason you can stand in it. The wheels have never stopped, not for one night. Behind each of them hangs a flag. Mind your voice: in fog, everybody sounds close. | 16 |
 | <img src="docs/arenas/metro.jpg" width="240" alt="Low Line"> | **Low Line**<br>Two stations of a metro line that is on no map. The lights still work and one train still runs, but it never stops here. | 16 |
 | <img src="docs/arenas/elder.jpg" width="240" alt="Nameless Choir"> | **Nameless Choir**<br>Whoever built this had six of everything and no use for daylight. The stones still hum, all on one note, and it stops when you listen. | 14 |
+| <img src="docs/arenas/ribs.jpg" width="240" alt="Ribcage"> | **Ribcage**<br>Whatever lay down here was longer than a street. The diggers counted ribs for a month, hung their lamps between them, and then one morning they all went home. The red flag is in its head. The blue one is at the other end. | 16 |
 | <img src="docs/arenas/rope.jpg" width="240" alt="Ropeway"> | **Ropeway**<br>One gorge, two monasteries dug into opposite corners, and a village that lives from the river between them. Take the cable car if you dare to stand still for that long. | 16 |
 | <img src="docs/arenas/runoff.jpg" width="240" alt="Runoff"> | **Runoff**<br>The plant still cools a reactor that was taken away years ago. The basins glow, the pumps hum, and each flag stands on an island that you can only reach over a bridge. | 14 |
 | <img src="docs/arenas/wreck.jpg" width="240" alt="Saltwreck"> | **Saltwreck**<br>The sea left this harbour and never came back. The lamps still burn. | 16 |
 | <img src="docs/arenas/ring.jpg" width="240" alt="Solstice Ring"> | **Solstice Ring**<br>An old observatory broken off its mountain, kept in the air by newer machines, under a sun that has stopped halfway through its eclipse. Two bases at the open ends of the ring, four ways between them. | 16 |
+| <img src="docs/arenas/tallow.jpg" width="240" alt="Tallow"> | **Tallow**<br>Ninety thousand candles a week, and not one of them was ever lit in here. The vat in the middle is still on the boil. Across it is the quickest way to the other side, in full light. Round it is the arcade, where nobody sees you, or who else is there. | 16 |
 | <img src="docs/arenas/dam.jpg" width="240" alt="Winterlock"> | **Winterlock**<br>A dam frozen solid between two stone keeps. Fight on the crest in the wind, among the generators inside the wall, on the open ice, or along the catwalk over the drop. | 16 |
 
 ### The portals in Long Stare
@@ -571,12 +579,15 @@ You start on any side of your tower, in the hall or on the first floor. Behind e
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
 |---|---|:---:|
+| <img src="docs/arenas/cells.jpg" width="240" alt="Battery Row"> | **Battery Row**<br>Every battery that anybody ever threw away ends up here, and is boiled until it gives back what it has left. The crane runs by itself. It carries a floor from one side to the other and has never checked whether somebody was standing on it. | 14 |
 | <img src="docs/arenas/bilge.jpg" width="240" alt="Bilge Nine"> | **Bilge Nine**<br>The lowest deck of a freighter that has not seen a harbour in eleven years. Whatever leaks out of the eight decks above comes together here, and it has begun to glow. | 14 |
 | <img src="docs/arenas/volt.jpg" width="240" alt="Blackstart"> | **Blackstart**<br>A power station that went dark years ago. Tonight somebody started one of the three machines, and the fire under the boiler is burning again. | 16 |
 | <img src="docs/arenas/pens.jpg" width="240" alt="Cold Harbour"> | **Cold Harbour**<br>A pen for two submarines under a metre of concrete. The water was let out years ago and the boats were left standing on their blocks. | 16 |
+| <img src="docs/arenas/letter.jpg" width="240" alt="Dead Letter"> | **Dead Letter**<br>Every letter without an address comes here, and the night shift reads all of them before they go into the machine. Some are for you. Six rooms on two floors, short corridors between them, and two chutes that only know one direction. | 12 |
 | <img src="docs/arenas/gaol.jpg" width="240" alt="Headcount"> | **Headcount**<br>A round prison, built so that one guard in the middle could see every cell. One Tuesday all the doors opened by themselves. | 16 |
 | <img src="docs/arenas/glass.jpg" width="240" alt="Hothouse"> | **Hothouse**<br>Somebody keeps the boilers of this palm house burning in the middle of a winter that will not end. Warm and green inside, blue and white outside, and only a pane of glass between you and whoever is watching. | 16 |
 | <img src="docs/arenas/lantern.jpg" width="240" alt="Lantern Row"> | **Lantern Row**<br>A night market that grew under a monorail nobody ever repaired. Fight between the stalls, across the roofs, or up through the wagon that hangs from the broken line. | 16 |
+| <img src="docs/arenas/light.jpg" width="240" alt="Last Light"> | **Last Light**<br>The coast it was built for fell into the sea a century ago, and nobody told the keeper. He still lights the lamp every evening. It goes round and round over the empty water, and sometimes, for one second, over you. | 12 |
 | <img src="docs/arenas/quarry.jpg" width="240" alt="Palecut"> | **Palecut**<br>A marble quarry at noon. They cut it down in three great steps, began on a giant, and left before he had his second eye. | 16 |
 | <img src="docs/arenas/root.jpg" width="240" alt="Roothold"> | **Roothold**<br>The ground station of a dead space elevator. The cable still goes up out of sight, the glass has gone, and the forest has moved in. | 16 |
 | <img src="docs/arenas/storm.jpg" width="240" alt="Stormcrown"> | **Stormcrown**<br>Somebody lifted this castle off its hill, and it has hung above the same thunderstorm ever since. The rain falls on it from above and the lightning looks at it from below. | 14 |
@@ -587,6 +598,7 @@ You start on any side of your tower, in the hall or on the first floor. Behind e
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
 |---|---|:---:|
+| <img src="docs/arenas/ballast.jpg" width="240" alt="Ballast"> | **Ballast**<br>Five balloons tied together, and a village that hangs under them. They left because of the taxes and never came down again. Up here everything weighs less, and that includes you. Jump, and you will have time to regret it. | 8 |
 | <img src="docs/arenas/bell.jpg" width="240" alt="Bellmaker"> | **Bellmaker**<br>An eight-sided foundry with one bell that is too big for any tower. It still hangs over the pit where it was cast, and the metal below it is still warm. | 8 |
 | <img src="docs/arenas/core.jpg" width="240" alt="Core Temple"> | **Core Temple**<br>Somebody sank a reactor into the floor of a stepped stone hall and roofed it in steel. Two ramps, two open stairs, one gallery, and an open shaft in the middle that you do not want to be pushed into. | 8 |
 | <img src="docs/arenas/stacks.jpg" width="240" alt="Drowned Stacks"> | **Drowned Stacks**<br>A library that let the lake in. The water comes to your knees and slows you down, so the ones who live longest know the galleries. | 16 |
@@ -596,6 +608,7 @@ You start on any side of your tower, in the hall or on the first floor. Behind e
 | <img src="docs/arenas/dome.jpg" width="240" alt="Meridian"> | **Meridian**<br>The astronomers left, the telescope did not. It still follows something across the slit in the dome, very slowly, and nobody has dared to look through it. | 14 |
 | <img src="docs/arenas/kiln.jpg" width="240" alt="Night Kiln"> | **Night Kiln**<br>A tile works that never stops, on three levels round a single furnace. The fire lights the floor, the arcades stay dark, and the lofts see everything except what is under them. | 12 |
 | <img src="docs/arenas/salt.jpg" width="240" alt="Saltbone"> | **Saltbone**<br>Four chapels cut out of the salt by miners, for the people who never came up again. Even the lamps are made of salt. | 6 |
+| <img src="docs/arenas/paddle.jpg" width="240" alt="Sternwheel"> | **Sternwheel**<br>She ran aground in the summer, with a full bar and forty card players aboard. Nobody ever stopped the engine. The wheel still turns, and if you stand on it, it will take you from the mud to the roof without asking for a ticket. | 10 |
 | <img src="docs/arenas/clock.jpg" width="240" alt="The Thirteenth Hour"> | **The Thirteenth Hour**<br>Inside a clock tower that counts one hour too many. The works still turn, and the gears are the floor: stand still and you end up somewhere else. | 16 |
 | <img src="docs/arenas/cistern.jpg" width="240" alt="Undertow"> | **Undertow**<br>A brick cistern under a city that has forgotten it. Two floors of arches stand in the dark water, and the drain in the middle still pulls. | 12 |
 | <img src="docs/arenas/roof.jpg" width="240" alt="Updraft"> | **Updraft**<br>Three roofs and a needle, three hundred metres above a city that never turns its lamps off. The air is thin and the gravity has been turned down, so a jump takes you further than you meant. | 8 |
@@ -615,8 +628,10 @@ All Assault arenas are for up to 16 players.
 | <img src="docs/arenas/widow.jpg" width="240" alt="Iron Widow"> | **Iron Widow**<br>The war ended without her. | 1. Quay: turn the winch below each crane<br>2. After deck: shoot both locks beside the armoured door<br>3. Bridge: hold it for 12 seconds |
 | <img src="docs/arenas/fort.jpg" width="240" alt="Lagoon Fort"> | **Lagoon Fort**<br>A white fort is sinking into a warm lagoon. | 1. Breach the wall: carry the powder keg from the beach to the gate. It is heavy, so stay together<br>2. Open the water gate: hold the winch, up on the left gallery<br>3. Take the bell room: hold the floor above the dock for fourteen seconds, under the bell |
 | <img src="docs/arenas/deep.jpg" width="240" alt="Lanternfish"> | **Lanternfish**<br>Three glass houses at the bottom of the sea, joined by glass passages. | 1. Dock: turn a wheel on each side of the boat<br>2. Garden: shoot both locks at the great lamp<br>3. Machine: carry the charge to the last house |
+| <img src="docs/arenas/gun.jpg" width="240" alt="Long Gun"> | **Long Gun**<br>It was built to hit a city on the other side of the mountains, and then the war was over by lunch. Nobody took the shell out. Tonight somebody has filled the boilers. Get into the tunnel, let the pressure out and take the control room before it says its one word. | 16 |
 | <img src="docs/arenas/ward.jpg" width="240" alt="Quiet Ward"> | **Quiet Ward**<br>All patients were moved out in one night, and all staff the night after. | 1. Washroom: hold the drain in the middle for 9 seconds<br>2. Power: pull a switch on both galleries of the ward<br>3. Laboratory: carry the charge down to what grew there |
 | <img src="docs/arenas/tomb.jpg" width="240" alt="Sunless King"> | **Sunless King**<br>He forbade the sun to look at him, so they buried him under a temple and buried the temple under the desert. | 1. Temple door: carry the powder in from the camp<br>2. The way down: pull a stone lever on both galleries<br>3. The coffin: shoot it until the seal breaks |
+| <img src="docs/arenas/ice.jpg" width="240" alt="Thin Ice"> | **Thin Ice**<br>They are drilling through three metres of ice and four hundred of water, for something that showed up on the radar in October. In November it moved. Now it knocks. Put out the lights of the village, get into the drill house and stop the drill. | 16 |
 | <img src="docs/arenas/keep.jpg" width="240" alt="Wolfgate"> | **Wolfgate**<br>The road up is snowed in, the wolves have the woods, and somebody has lit every fire in the castle. | 1. The gate: two chains, across the bridge<br>2. Portcullis: turn a winch on both walls of the yard<br>3. The pillar: carry the powder into the great hall |
 
 ## 14. Something doesn't work?

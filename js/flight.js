@@ -20,6 +20,8 @@ const HOWTO = (() => {
     keep: [['Shoot both chains off the gate', aim], ['Stand 5 seconds at each winch', off('winches')], ['Carry the powder to the pillar, stand 8 seconds', car]],
     ward: [['Stand in the ring for 9 seconds', ring], ['Stand 4 seconds at each switch', off('switches')], ['Carry the charge to the thing, stand 8 seconds', car]],
     deep: [['Stand 8 seconds at each wheel', off('wheels')], ['Shoot both locks at the great lamp', aim], ['Carry the charge to the machine, stand 8 seconds', car]],
+    ice: [['Stand 4 seconds at each generator', off('generators')], ['Carry the charge to the door, stand 8 seconds', car], ['Stand 12 seconds in front of the drill', ring]],
+    gun: [['Shoot both locks beside the shutter', aim], ['Stand 4 seconds at each valve', off('valves')], ['Stand 12 seconds by the firing desk', ring]],
     widow: [['Stand 8 seconds at each winch', off('winches')], ['Shoot both locks beside the door', aim], ['Stand in the ring for 12 seconds', ring]],
   };
 })();
