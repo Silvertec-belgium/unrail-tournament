@@ -144,11 +144,13 @@ You need a free GitHub account, and what you post is public. The [roadmap](ROADM
 
 ## Privacy
 
-The game has no accounts, no cookies and no trackers. Your settings stay in your own browser. When you play online, the computers connect directly, so the other players can find out your internet address (IP address). To make that connection, the game asks a public server of Cloudflare for your address. That happens only when you host or join a match.
+The game has no accounts, no cookies and no trackers. Your settings stay in your own browser. When you play online, most computers connect directly, so the other players can find out your internet address (IP address). To make that connection, the game asks a public server of Cloudflare for your address. That happens only when you host or join a match.
 
-The list of public matches and the invite links use a small [invite server](server/README.md). The game contacts it only when you open the page **Join**, open an invite link, or host a match. It sees your internet address, as every website does, and the name you play with. It passes on the first contact between two players and deletes a match when it is over. The match, your voice and the chat never go over it.
+The list of public matches and the invite links use a small [invite server](server/README.md). The game contacts it only when you open **Multiplayer** or the page **Join**, open an invite link, or host a match. It sees your internet address, as every website does, and the name you play with. It passes on the first contact between two players and deletes a match when it is over. A match for your own network is shown to people with the same internet address or with your network code. The server keeps both only in a scrambled form.
 
-The game uses your microphone only after you click **Turn on** and allow it in your browser. Your voice goes straight to the computers of your team, or of everybody in the lobby. Voices and chat are not recorded, and they don't pass through a server.
+The match normally goes straight from computer to computer. Only for a player who cannot connect directly do the match and the chat go over the invite server. It passes them on without keeping them. Voices never go over it.
+
+The game uses your microphone only after you click **Turn on** and allow it in your browser. Your voice goes straight to the computers of your team, or of everybody in the lobby. Voices and chat are not recorded. Voices never pass through a server. Chat does only for players who play over the invite server.
 
 ## Credits and licences
 

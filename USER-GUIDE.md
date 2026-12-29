@@ -357,7 +357,7 @@ For a match at home, at work or at a LAN party. The others find it by themselves
 1. The host chooses **Local network** under **Who can join?** and opens the lobby.
 2. The others open **Multiplayer** or **Join a match**. The match is there, under **On your network**.
 
-**How does the game know who is on your network?** The invite server shows the match to everybody with the same internet address. At home that is everybody. A web page may not look around on your network by itself, so this needs internet for a moment. The match itself goes straight between your computers.
+**How does the game know who is on your network?** The invite server shows the match to everybody with the same internet address. At home that is everybody. A web page may not look around on your network by itself, so this needs internet for a moment. The match itself goes straight between your computers. If your network doesn't allow that, it goes over the invite server.
 
 **Do some people not see the match?** Then your network uses several internet addresses, as many companies do. Use a network code:
 
@@ -370,7 +370,7 @@ Everybody does this only once. The browser remembers the code, also for the next
 ![The page to host a match on the local network, with a network code](docs/local-network.jpg)
 
 - **Do you share your internet with strangers?** In a hotel, a student house or on a mobile network, somebody you don't know can have the same internet address and see your match. Turn on **Ask me first** in the lobby, or make the match private.
-- **The code only helps to find each other.** A network can also keep its computers apart, as guest Wi-Fi and some company networks do.
+- **Does your network keep its computers apart?** Guest Wi-Fi and some company networks do that. You can still play: the match then goes [over the server](#does-it-not-work), without voice.
 
 **No internet?** There are two ways:
 
@@ -389,13 +389,15 @@ If a link uses a server that you don't know, the game first shows you its addres
 
 ### Does it not work?
 
-- At home, everybody has to be on the same network, not on a guest Wi-Fi.
+- At home, a direct connection needs everybody on the same network, not on a guest Wi-Fi.
 - **A match on your network is not in the list?** Somebody may use a VPN or mobile internet, or your network uses several internet addresses. Use a [network code](#play-on-your-own-network), or send the invite link.
-- Over the internet it works with most home connections. Some company, school and mobile networks block it.
-- **Without the server:** if it doesn't answer, you can still let friends in by hand. In the lobby, click **Connect by hand** and **Copy an invite**. Your friend pastes that code under **Got an invite?** and sends you the reply code back. Paste it and click **Let them in**. One code is for one player.
+- Over the internet the computers connect directly with most home connections. If a network blocks that, the game tries the invite server by itself after a few seconds. In the lobby it then says "over the server" next to that player. They have no voice, but they can chat.
+- **"There is no direct line to the host, and the free time over the server is used up for today":** try again the next day (the count starts again at midnight UTC), or use another network. A direct connection always works.
+- **"Cannot reach the invite server":** the network, a firewall or a security program may be blocking it. Playing at work or at school? Check first if it is allowed there.
+- **Without the server:** if the game can't reach it, you can still let friends in by hand. In the lobby, click **Connect by hand** and **Copy an invite**. Your friend pastes that code under **Got an invite?** and sends you the reply code back. Paste it and click **Let them in**. One code is for one player.
 - Does that not work at home either? The host and the player can fill in **My address at home** under **Help with connecting**, before they make the codes.
 
-> The computers of the players connect directly, so the other players can find out your internet address (IP address). In a public match these are people you don't know. If you don't want that, play a private match with people you trust. There is no protection against cheating.
+> Most computers connect directly, so the other players can find out your internet address (IP address). Players who cannot connect directly play over the invite server. It passes the match on and does not keep it. In a public match these are people you don't know. If you don't want that, play a private match with people you trust. There is no protection against cheating.
 
 ## 10. Talk and chat
 
@@ -439,7 +441,7 @@ Open the menu with **Esc**. There you see all players. For each teammate you set
 
 What you mute stays muted until you leave the match.
 
-> Voices go straight from computer to computer, just like the rest of the game. Nothing is recorded, and there is no server.
+> Voices go straight from computer to computer and never over a server. Nothing is recorded.
 
 ## 11. Watch a match
 
@@ -674,7 +676,7 @@ All Assault arenas are for up to 16 players.
 | There is no sound | Click once in the game. Browsers only allow sound after a click. Then look at the volume under **Sound and more** |
 | Double-clicking `index.html` doesn't start the game | Unzip the whole ZIP first, and keep all files in the same folder |
 | Nobody hears you | Look at your microphone at the top left of the match. Is it crossed out? Press **V**. If the menu says that your browser blocks the microphone, click the icon in front of the address of the page and allow it. Then test it under **Options**, **Voice and chat**, **Microphone** |
-| A player says "no voice" | There is no direct line between your two computers, for example because of a company network. You can still chat |
+| A player says "no voice" | There is no direct line between your two computers, for example because of a company network, or because one of you plays over the server. You can still chat |
 | Your friend can't join | Check that you both have the same version number at the top right of the menu, and that the match is not full. If a link doesn't work any more, ask the host for the new one. See also the tips under [Play online](#does-it-not-work) |
 
 Chrome, Edge and Firefox were tested. Safari, phones and tablets were not.

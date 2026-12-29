@@ -11,7 +11,7 @@ const VOX = {
   same(p) { const c = this.game?.cfg, m = this.mine; return !!m && !!circle(c, m) && circle(c, m) === circle(c, p); },
   mute(id) { let m = this.MUTE.get(id); if (!m) this.MUTE.set(id, m = { v: false, c: false, vol: 100 }); return m; },
   // no direct line, no voice
-  line(id) { const l = NET.links?.L.get(id); return l?.ok ? l : null; },
+  line(id) { const l = NET.links?.L.get(id); return l?.ok && !l.rl ? l : null; }, // nor over the server
   get possible() { return !!this.mine && !!circle(this.game.cfg, this.mine); },
   get live() { return this.state === 'on' && this.on && TK.voice; }, // your microphone is on, whether you speak or not
   // --- your own microphone

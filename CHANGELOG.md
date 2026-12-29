@@ -4,6 +4,29 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.6 (29 December 2026)
+
+**Play on your own network**
+- New under **Who can join?**: **Local network**. Everybody at home, at work or at a LAN party finds your match by themselves, at the top of the list under **On your network**. No link needed.
+- Does your network use several internet addresses, as many companies do? Make a **network code** and send it to the others. They save it once.
+- The [user guide](USER-GUIDE.md#play-on-your-own-network) also explains how to play without internet: with the internet of a phone, or by hand.
+
+![The page to host a match on the local network, with a network code](docs/local-network.jpg)
+
+**Play from networks that block direct connections**
+- If your computer can't reach the host directly, for example on a company network, you now play over the invite server. It happens by itself and for each player: others in the same match keep their direct line.
+- If a direct line breaks during a match, you are back over the server after about 5 to 8 seconds.
+- Over the server there is no voice, but you can chat. The delay is a bit longer.
+- The free server has a daily limit. When it is used up, players without a direct line have to wait until the next day. Everybody else plays on.
+
+**Clearer messages**
+- The list says when a match runs in another version of the game, instead of hiding it.
+- If the game can't reach the invite server, it says that a network, firewall or security program may be blocking it.
+- If the connection breaks off while you join, the game says so. Before, it said that the host closed the lobby.
+- Fixed: sometimes a player stayed at "Connecting" although the connection was there.
+
+**Do you have your own invite server?** [Update it](server/README.md#keep-it-up-to-date) for matches on your network and for the relay.
+
 ## 1.5 (29 December 2026)
 
 **Eleven new arenas in the map pack Classics.** That makes 62 arenas in total. They follow the ideas of well-known arenas of Unreal Tournament from 1999, each with its own layout, look and name.
