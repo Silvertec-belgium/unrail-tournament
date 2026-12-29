@@ -4,6 +4,51 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.4 (29 December 2026)
+
+**Your own rules, a vote for the next arena, and online matches that start for everybody at the same time.** The menu is also clearer: Singleplayer and Multiplayer each have their own start screen.
+
+![The vote for the next arena, with six pictures](docs/vote.jpg)
+
+**Menu**
+- **Two start screens.** Singleplayer has **Play** and **Spectate**. Multiplayer has **Host a match** and **Join a match**, and shows the open matches: click **Join** and you are in.
+- The menu at the top has a new order: Singleplayer, Multiplayer, Options, In the match, Arenas, Weapons, Fighters.
+- **Escape** in the options takes you back into the match.
+- **Who can join?** now starts on **Public**. If you had Private, choose it once more. The game remembers it from then on.
+
+![The start screen Multiplayer, with the open matches on the right](docs/multiplayer.jpg)
+
+**The start of an online match**
+- **Click when you are ready.** You already stand in the arena, and the list shows who is ready and who is still loading. A slow laptop no longer misses the start.
+- **3, 2, 1:** when everybody is ready, the match counts down. Until then nobody can walk or shoot, and the clock stands still.
+- **Nobody can block the match.** 30 seconds after everybody has loaded, it starts by itself. The host can start sooner with the **G** key.
+- A new round in the same arena, and the change of sides in Assault, also begin with 3, 2, 1.
+
+![Waiting for the others in the arena, with the list of who is ready and who is still loading](docs/ready.jpg)
+
+**After a match**
+- **Everybody votes for the next arena.** You see six pictures: five other arenas, and the one you just played. Press 1 to 6 or click. The arena with the most votes loads by itself. Alone against bots, you choose by yourself.
+- Or play **your own list of arenas**, in your order or mixed. You can also stay in the same arena.
+
+**Rules**
+- **Rounds:** play one round, best of 3 or best of 5 in the same arena. The marks beside the clock show who won how many.
+- **Sudden death:** with equal scores when the time is up, the match goes on until somebody is in front. You can switch it off, and then it is a draw.
+- **No limit:** you can switch off the score limit or the time limit.
+- **Assault:** 3 to 10 minutes for each attack, one to three attacks for each team, and one more attack each if both teams were stopped.
+- **Gaff** and **Weapons stay** can be switched off.
+
+![The Rules window for Capture the flag](docs/rules.jpg)
+
+**Arenas**
+- A second map pack, **Classics**, for arenas made after the ideas of well-known arenas of Unreal Tournament from 1999. The first one in it is Long Stare.
+- **Long Stare has room behind the towers:** 12 metres instead of 4, and more room at the sides. A low stone wall runs round it, so that you no longer run off by accident. You can still jump over it.
+- **You start in more different places in Long Stare:** 15 for each team, on every side of the tower, in the hall and on the first floor. The game avoids starting you twice in a row on the same side. In our test one in five starts was behind the tower. Before, that was two in five.
+- Three weapons in Long Stare hung in the air or lay on a rock. They now lie on the ground.
+
+![The blue tower of Long Stare, with the new yard behind it](docs/long-stare-yard.jpg)
+
+You can't play online together with somebody who has 1.3.1 or older. Reload the page to get the new version.
+
 ## 1.3.1 (28 December 2026)
 
 **A HUD that fits every match, a loading screen wherever you have to wait, and portals back down in Long Stare.** The HUD follows the mode, and normal weapons or instagib. No part covers another one any more.

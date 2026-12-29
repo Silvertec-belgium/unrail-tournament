@@ -3,7 +3,7 @@
 const HOME_SERVER = 'unrail.silvertec-belgium.workers.dev'; // the address of the standard server. There is no key or password behind it. Empty: a version of the game without one
 const PAGE = 'https://silvertec-belgium.github.io/unrail-tournament/'; // where an invite link of a downloaded copy goes
 const MEET = {
-  own: [], pick: 0, kind: 'priv', pw: '', ask: false, tk: '', H: null, J: null, next: null, eyes: new Map(), draw() { }, ui() { }, // door.js fills in the last two
+  own: [], pick: 0, kind: 'pub', pw: '', ask: false, tk: '', H: null, J: null, next: null, eyes: new Map(), draw() { }, ui() { }, // door.js fills in the last two
   saved() { return { own: this.own, pick: this.pick, kind: this.kind, pw: this.pw, ask: this.ask, tk: this.tk }; },
   load(o) {
     if (!o || typeof o !== 'object') return; if (Array.isArray(o.own)) this.own = o.own.slice(0, 12).map(s => ({ n: txt(s?.n, 24), u: this.addr(s?.u) })).filter(s => s.u); this.pick = num(o.pick, 0, this.own.length) | 0; if (['pub', 'code', 'priv'].includes(o.kind)) this.kind = o.kind; this.pw = txt(o.pw, 24); this.ask = !!o.ask; if (/^[a-z0-9]{24}$/.test(o.tk)) this.tk = o.tk;

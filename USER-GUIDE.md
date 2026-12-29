@@ -32,18 +32,15 @@ You need a keyboard, a mouse and a computer with a graphics card. Do you play on
 
 When the game is loaded, it says "Click, or press Enter, to start". Browsers only allow sound after a click.
 
-![The start screen, with the modes on the right and the fighters at the bottom](docs/start.jpg)
+There are two start screens. The first two tabs at the top take you from one to the other:
 
-The start screen has four buttons:
-
-| Button | What it does |
+| Singleplayer | Multiplayer |
 |---|---|
-| **Play** | Starts a match against bots |
-| **Spectate** | [Watch](#11-watch-a-match) a match between bots |
-| **Host a match** | Start an [online match](#9-play-online), for friends or for everybody |
-| **Join a match** | Join the online match of a friend |
+| ![The start screen Singleplayer, with the modes on the right and the fighters at the bottom](docs/start.jpg) | ![The start screen Multiplayer, with the open matches on the right](docs/multiplayer.jpg) |
+| **Play** starts a match against bots | **Host a match** starts an [online match](#9-play-online), for friends or for everybody |
+| **Spectate** lets you [watch](#11-watch-a-match) a match between bots | **Join a match** shows the whole list of public matches. On the right you can join one straight away, or paste an invite link |
 
-The tabs at the top take you to the fighters, the weapons, the arenas and the options. You can open them during a match too, under **Esc**. At the top right you see which version of the game you have.
+The other tabs at the top take you to the options, the match, the arenas, the weapons and the fighters. You can open them during a match too, under **Esc**. At the top right you see which version of the game you have.
 
 ## 2. Move, shoot and all other keys
 
@@ -60,29 +57,30 @@ The tabs at the top take you to the fighters, the weapons, the arenas and the op
 | **Q** | The Gaff |
 | **Tab** | Scoreboard |
 | **T**, **Enter**, **V** and **C** | [Talk and chat](#10-talk-and-chat) in an online match |
-| **Esc** | Menu. Alone, the match pauses. Online, it goes on. In [full screen](#full-screen), hold it to leave full screen |
+| **G** | Start the match without waiting, before an online match, only for the host |
+| **Esc** | Menu. Alone, the match pauses. Online, it goes on. In **Options**, **Esc** takes you back into the match. In [full screen](#full-screen), hold it to leave full screen |
 
 You can change every key in the [options](#keys), and choose between QWERTY, AZERTY and QWERTZ.
 
 ## 3. Choose a match
 
-On the right side of the start screen you set up the match:
+On the right side of **Singleplayer** you set up the match:
 
 - **Mode:** Capture the flag, Team deathmatch, Deathmatch or Assault. Every arena belongs to one mode.
 - **Instagib:** on or off, in every mode.
 - **Arena:** click it to open the arena window. The arenas stand in alphabetical order. Search for a name or a word such as "snow", or show one map pack.
 - **Time of day and weather:** see below.
 - **Bots:** how good they are, from Noob to Godlike.
-- **Rules:** the score that wins, the time limit (5 to 30 minutes), friendly fire, and whether a carried flag lights up what is around it.
+- **Rules:** how you win, what comes after the match, and how you play. See [Rules](#rules).
 - **Players:** up to 16, or fewer in a small arena. Bots fill all places.
 
 | The arena window, with a search for "snow" | One arena, with its map and viewpoints |
 |---|---|
 | ![Searching for snow gives the arena Winterlock](docs/arena-search.jpg) | ![The page of the arena Winterlock with a map and a view from above](docs/arena-page.jpg) |
 
-When you pick an arena, the game has to load it. You then see its name between two moving brackets, over a picture of the arena. That is normal: the arena appears by itself as soon as it is ready. You see the same in the **Play** menu, also for another time of day or weather, and before every match.
+When you pick an arena, the game has to load it. You then see its name between two moving brackets, over a picture of the arena. That is normal: the arena appears by itself as soon as it is ready. You see the same under **Singleplayer**, also for another time of day or weather, and before every match.
 
-![The arena Iron Widow is loading in the Play menu: its name between the glowing brackets](docs/loading-play.jpg)
+![The arena Iron Widow is loading under Singleplayer: its name between the glowing brackets](docs/loading-play.jpg)
 
 ![The arena Dawn Convoy is loading: its name between the glowing brackets of the logo](docs/loading.jpg)
 
@@ -92,13 +90,55 @@ In arenas in the open air you can choose dawn, day, dusk or night, with a clear 
 
 ![The arena Gristmoor at dawn, by day, in the snow and in a thunderstorm at night](docs/time-and-weather.jpg)
 
+### Rules
+
+Click **Rules** to change them, for a match alone and for a match you host. Each mode shows only the rules that belong to it.
+
+![The Rules window for Capture the flag](docs/rules.jpg)
+
+| Rule | Modes | What you can choose | Standard |
+|---|---|---|---|
+| **Score limit** | All but Assault | 1 to 10 captures, 10 to 100 kills, 5 to 100 points, or no limit | 3, 50 and 30 |
+| **Time limit** | All but Assault | 5 to 30 minutes, or no limit | 10 minutes |
+| **Rounds in the same arena** | All but Assault | 1, best of 3 or best of 5 | 1 |
+| **Equal scores when the time is up** | All but Assault | Sudden death or a draw | Sudden death |
+| **Time for each attack** | Assault | 3 to 10 minutes | 5 minutes |
+| **Each team attacks** | Assault | Once, twice or 3 times | Once |
+| **Both teams were stopped** | Assault | One more attack each, or a draw | Draw |
+| **Next arena** | All | Vote, my list or the same arena | Vote |
+| **Friendly fire** | All but Deathmatch | On or off | Off |
+| **Flag light** | Capture the flag | On or off | On |
+| **Gaff** | Capture the flag | On or off | On |
+| **Weapons stay** | All | On, or a weapon is gone for 30 seconds after somebody took it | On |
+
+A match always has a score limit or a time limit. If you switch off both, the other one comes back.
+
+| Rounds: the marks beside the clock | Sudden death |
+|---|---|
+| ![Round 2 of 3, with one round won by red](docs/rounds.jpg) | ![Sudden death: the next capture wins](docs/sudden-death.jpg) |
+
+### The next arena
+
+After the match you see the scores for 8 seconds. Then everybody has 20 seconds to vote, spectators too.
+
+![The vote for the next arena, with six pictures](docs/vote.jpg)
+
+- Press **1** to **6**, or click a picture. You can change your vote until the time is up.
+- The arena with the most votes wins. With equal votes, chance decides. If nobody votes, a new arena comes.
+- When everybody has voted, you don't have to wait for the clock.
+- The arenas you played last stay out of the vote as long as there are enough others.
+
+**My list:** click **Change** beside **My list** and click the arenas you want, in your order. Switch on **Mixed order** for a different order every time, or **Vote only from my arenas** to let the players vote only from your list.
+
+![The window My arenas, with four arenas in order](docs/arena-list.jpg)
+
 ## 4. The four modes and instagib
 
 ### Capture the flag
 
 ![A match of Capture the flag in the arena Fairweather: the blue flag on its stand](docs/match-flag-taken.jpg)
 
-Two teams. Bring the enemy flag home while your own flag is on its stand. That is 1 point for your team. The first team with 3 points wins, or the team that leads when the time is up.
+Two teams. Bring the enemy flag home while your own flag is on its stand. That is 1 point for your team. The first team with 3 points wins, or the team that leads when the time is up. With equal scores, the next capture wins.
 
 You also collect points for yourself: 7 for a captured flag, 5 for stopping the enemy who carries your flag, and 1 for every kill or returned flag.
 
@@ -268,7 +308,7 @@ You can play with up to 16 people, without an account. **Everybody needs the sam
 
 ### Join a match
 
-Click **Join a match**. You see all public matches: the mode, normal weapons or instagib, the arena, and how many players there are. Choose a mode, only instagib, or search by name.
+Open **Multiplayer**. On the right you see open matches, and you can join one straight away. Click **Join a match** for all public matches: the mode, normal weapons or instagib, the arena, and how many players there are. Choose a mode, only instagib, or search by name.
 
 ![The list of public matches, with the mode, weapons, arena and number of players](docs/join.jpg)
 
@@ -282,7 +322,7 @@ Click **Join a match**. You see all public matches: the mode, normal weapons or 
 
 ### Host a match
 
-1. Click **Host a match** and choose who can join:
+1. Open **Multiplayer**, click **Host a match** and choose who can join. **Public** is chosen for you:
 
    | | In the public list? | Who can join |
    |---|---|---|
@@ -292,7 +332,9 @@ Click **Join a match**. You see all public matches: the mode, normal weapons or 
 
 2. Choose the arena and the rules, and open the lobby.
 3. Click **Copy the link** and send it to your friends. It is the same link for everybody.
-4. Click **Start match**. Players can still join later.
+4. Click **Start match**. Everybody loads the arena and clicks when ready. Then it counts down from 3 and the match starts. If somebody doesn't click, it starts by itself 30 seconds after everybody has loaded. As the host you can also press **G** to start at once. Players can still join later: they go straight into the match.
+
+![Waiting for the others in the arena, with the list of who is ready and who is still loading](docs/ready.jpg)
 
 | Host a match | The lobby |
 |---|---|
@@ -371,7 +413,7 @@ What you mute stays muted until you leave the match.
 
 ## 11. Watch a match
 
-Click **Spectate** on the start screen, or **Watch instead** in the lobby. In a match against bots you find **Watch instead** in the menu, and **Take control** to play again.
+Click **Spectate** under **Singleplayer**, or **Watch instead** in the lobby. In a match against bots you find **Watch instead** in the menu, and **Take control** to play again.
 
 ![Following a fighter through the rain in the arena Lantern Row](docs/spectator.jpg)
 
@@ -478,7 +520,7 @@ The two big switches turn off all voices or all chat. Below them you find:
 
 ![The Arenas tab](docs/arenas.jpg)
 
-All arenas are in the map pack "Claude AI". You can run to every flag without jumping. In the **Arenas** tab you can look around in each one before you play.
+There are two map packs. **Classics** has arenas made after the ideas of well-known arenas of Unreal Tournament from 1999: now that is Long Stare. All other arenas are in the map pack **Claude AI**. You can run to every flag without jumping. In the **Arenas** tab you can look around in each one before you play.
 
 [Capture the flag (16)](#arenas-for-capture-the-flag) · [Team deathmatch (11)](#arenas-for-team-deathmatch) · [Deathmatch (12)](#arenas-for-deathmatch) · [Assault (12)](#arenas-for-assault)
 
@@ -518,6 +560,10 @@ To come back down, take the amber portal with the arrow. There is one on the fir
 ![The roof of the red tower, with the amber portal that goes back down](docs/long-stare-down.jpg)
 
 Inside, above the door, lies the big armour. You only get there with the Gaff.
+
+You start on any side of your tower, in the hall or on the first floor. Behind each tower lies a yard with a low stone wall. You can jump over that wall, but there is nothing behind it.
+
+![The blue tower of Long Stare, with the yard behind it](docs/long-stare-yard.jpg)
 
 ![The hall of the red tower, with the stand of the flag and two of the three portals](docs/long-stare-portals.jpg)
 

@@ -1,6 +1,6 @@
 # UNR[AI]L TOURNAMENT
 
-A free arena shooter that runs in your browser. Play against bots or online with friends, in 51 arenas and four modes, with normal weapons or instagib. This is version 1.3.1.
+A free arena shooter that runs in your browser. Play against bots or online with friends, in 51 arenas and four modes, with normal weapons or instagib. This is version 1.4.
 
 ### [▶ Play UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/)
 
@@ -47,6 +47,8 @@ The user guide shows [all 51 arenas](USER-GUIDE.md#13-all-51-arenas).
 | ![A match in which two teammates talk, one is typing, and you type a line to your team](docs/talk.jpg) | ![The lobby, with the invite link, the two teams and the chat](docs/lobby.jpg) |
 | **Join a public match** | **One link for all your friends** |
 | ![The list of public matches, with the mode, weapons, arena and number of players](docs/join.jpg) | ![The page that opens with an invite link, with the arena, the match and a button to join](docs/invitation.jpg) |
+| **Everybody ready?** | **Vote for the next arena** |
+| ![Waiting for the others in the arena, with the list of who is ready and who is still loading](docs/ready.jpg) | ![The vote for the next arena, with six pictures](docs/vote.jpg) |
 
 ## What is in it
 
@@ -54,7 +56,9 @@ The user guide shows [all 51 arenas](USER-GUIDE.md#13-all-51-arenas).
 - 10 fighters and 13 weapons
 - Bots at five levels, from Noob to Godlike, who play as a team
 - Matches with up to 16 players
+- Your own [rules](USER-GUIDE.md#rules) for every mode: limits, rounds, sudden death, and a vote for the next arena
 - Online matches: choose one from the list of public matches, or invite everybody with one link
+- Online matches start for everybody at the same time: click when you are ready, then 3, 2, 1
 - Team voice and chat, in the match and in the lobby, with a mute button for every player
 - Spectator mode with four views
 - Dawn, day, dusk and night, with sun, clouds, rain, thunderstorms, snow or fog
@@ -115,9 +119,11 @@ You can change all keys, and choose between QWERTY, AZERTY and QWERTZ.
 | **Deathmatch** | Everyone alone. The first player with 30 kills wins |
 | **Assault** | Take three objectives against the clock. Then the sides change |
 
+These are the standard rules. You can [change them](USER-GUIDE.md#rules).
+
 **Instagib** works in every mode: everybody has the same rifle, and one hit is always deadly.
 
-**Play online:** click **Join a match** and choose one from the list. Or click **Host a match** and send your invite link to all your friends: whoever opens it is in. You decide if your match is public, public with a code, or private. The user guide explains it [step by step](USER-GUIDE.md#9-play-online).
+**Play online:** open **Multiplayer** at the top and join one of the open matches. Or click **Host a match** and send your invite link to all your friends: whoever opens it is in. You decide if your match is public, public with a code, or private. The user guide explains it [step by step](USER-GUIDE.md#9-play-online).
 
 **Talk and chat:** in a match your team hears you, and in the lobby everybody does. You can mute every player, turn voice or chat off completely, and put your own messages on keys. See [Talk and chat](USER-GUIDE.md#10-talk-and-chat).
 

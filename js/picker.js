@@ -1,6 +1,6 @@
 // The arena picker: search, map packs, pictures. The same one for Play, Host and Arenas.
-// A new pack: one line in PACKS, and pack: 'its id' on its arenas in MI. An arena without a pack is one that Claude made up without photos, so it belongs to Claude AI
-const PACKS = { claude: 'Claude AI' }, packOf = m => PACKS[m.pack] ? m.pack : 'claude';
+// A new pack: one line in PACKS, and pack: 'its id' on its arenas in MI. An arena without a pack is one that Claude made up without photos, so it belongs to Claude AI. Classics: made after the ideas of well-known arenas of UT99
+const PACKS = { classics: 'Classics', claude: 'Claude AI' }, packOf = m => PACKS[m.pack] ? m.pack : 'claude';
 let PACK = ''; // the pack you looked at last. Empty: all of them
 // Words that people may search for and that are not in the texts of the arena
 const WORDS = {
