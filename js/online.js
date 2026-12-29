@@ -5,10 +5,10 @@ const SEATS = 8, RATE = 1 / 30, SCORE = .1, SLOW = 2, R2 = v => Math.round(v * 1
 const word = n => { const A = 'abcdefghijkmnpqrstuvwxyz23456789', r = crypto.getRandomValues(new Uint8Array(n)); let s = ''; for (const v of r) s += A[v & 31]; return s; };
 const NET = {
   state: 'wait', me: '', game: null, hub: null, boss: '', links: null, wait: null, sit: false, nick: '', home: '', early: {}, outs: new Set(), on: () => { }, say: () => { }, link: () => { },
-  start() { this.state = window.RTCPeerConnection ? 'on' : 'none'; this.me = 'p' + word(9); beat(2000, () => this.pulse()); this.on(); MEET.near(); addEventListener('pagehide', () => this.links?.stop()); addEventListener('beforeunload', e => { if (this.game?.P.length > 1) e.preventDefault(); }); },
+  start() { this.state = window.RTCPeerConnection ? 'on' : 'none'; this.me = 'p' + word(9); beat(2000, () => this.pulse()); this.on(); addEventListener('pagehide', () => this.links?.stop()); addEventListener('beforeunload', e => { if (this.game?.P.length > 1) e.preventDefault(); }); },
   // every two seconds, also while the window is hidden
   pulse() { const l = this.links; if (!l) return; l.pings(); l.nudge(); if (this.state === 'lost' && performance.now() - this.since > 25000) this.drop('The connection to the match was lost'); },
-  lines() { this.links = new Links({ me: this.me, tell: (to, d) => this.put({ t: 'sig', to, d }), homes: () => this.homes, hear: m => m.t === 's' ? this.game?.state(m) : this.game?.news(m), hub: (id, m) => this.talk(id, m), up: id => this.up(id), down: id => this.down(id) }); },
+  lines() { this.links = new Links({ me: this.me, tell: (to, d) => this.put({ t: 'sig', to, d }), hear: m => m.t === 's' ? this.game?.state(m) : this.game?.news(m), hub: (id, m) => this.talk(id, m), up: id => this.up(id), down: id => this.down(id) }); },
   put(o) { if (this.hub) { this.hub.got(this.me, JSON.parse(JSON.stringify(o))); return true; } const l = this.links?.L.get(this.boss); return !!l?.ok && this.links.out(l, 'h', o); }, // to the lobby
   hello(ar) { return { t: 'hi', nm: this.nick, f: RULE.f, ar, w: this.sit ? 1 : 0 }; },
   toMe(o) { const s = JSON.stringify(o); queueMicrotask(() => this.hub && this.got(JSON.parse(s))); },
@@ -33,13 +33,12 @@ const NET = {
   },
   open(cfg) { this.quit(); this.outs.clear(); this.lines(); this.boss = this.me; this.hub = new HUB(this.me, cfg); this.hub.hi(this.me, this.hello(false), o => this.toMe(o)); }, // host a match
   kick(id) { const c = this.hub?.who.get(id); if (!c || id === this.me) return; c.send?.({ t: 'no', why: 'out' }); this.outs.add(id); this.hub.gone(id); setTimeout(() => this.links?.drop(id), 400); }, // the host removes a player
-  get homes() { return [this.home, ...MEET.ips].filter(Boolean); },
-  invite() { return this.links.invite(this.nick, this.homes); }, // text for one player
+  invite() { return this.links.invite(this.nick, this.home); }, // text for one player
   async answer(s) { // the host pastes the reply of a player
     const o = card.read(s, 'r'); if (o.err) return o; if (!this.links || !this.hub) return { err: 'late' }; if (this.hub.players() >= this.hub.room && this.hub.watchers() >= SEATS) return { err: 'size' }; try { return await this.links.accept(o) ? o : { err: 'late' }; } catch (e) { console.warn(e); return { err: 'cut' }; }
   },
   async enter(s) { // a player pastes an invite and gets a reply to send back
-    const o = card.read(s, 'i'); if (o.err) return o; if (o.i === this.me) return { err: 'own' }; this.quit(); this.lines(); this.boss = o.i; const L = this.links; try { const r = await L.reply(o, this.nick, this.homes); if (this.links !== L) return { err: 'cut' }; this.wait = { by: o.nm, reply: r }; this.on(); return this.wait; } catch (e) { console.warn(e); this.shut(); return { err: 'cut' }; }
+    const o = card.read(s, 'i'); if (o.err) return o; if (o.i === this.me) return { err: 'own' }; this.quit(); this.lines(); this.boss = o.i; const L = this.links; try { const r = await L.reply(o, this.nick, this.home); if (this.links !== L) return { err: 'cut' }; this.wait = { by: o.nm, reply: r }; this.on(); return this.wait; } catch (e) { console.warn(e); this.shut(); return { err: 'cut' }; }
   },
   shut() { const l = this.links; this.links = null; this.hub?.stop(); this.hub = null; this.boss = ''; this.wait = null; this.early = {}; l?.stop(); if (this.state === 'lost') this.state = 'on'; },
   quit() { if (this.game || this.links) this.drop(); },

@@ -7,7 +7,7 @@ const b64 = { on: a => btoa(String.fromCharCode(...a)).replace(/=+$/, ''), off: 
 const card = { // a connection description as one short piece of text
   write(o, sdp, home) {
     const g = r => r.exec(sdp)?.[1] || '', fp = Uint8Array.from(g(/a=fingerprint:sha-256 ([0-9A-F:]+)/i).split(':'), h => parseInt(h, 16)), c = [...sdp.matchAll(/a=candidate:\S+ 1 udp \d+ (\S+) (\d+) typ (host|srflx)/gi)].map(m => [m[1], +m[2], /host/i.test(m[3]) ? 0 : 1]).slice(0, 10);
-    for (const a of [].concat(home || []).slice(0, 4)) if (/^\d{1,3}(\.\d{1,3}){3}$/.test(a)) for (const p of new Set(c.filter(x => !x[2]).map(x => x[1]))) c.unshift([a, p, 0]); // browsers hide the address on the home network; the player can add it by hand
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(home)) for (const p of new Set(c.filter(x => !x[2]).map(x => x[1]))) c.unshift([home, p, 0]); // browsers hide the address on the home network; the player can add it by hand
     return CARD + b64.on(new TextEncoder().encode(JSON.stringify({ ...o, u: g(/a=ice-ufrag:(\S+)/), w: g(/a=ice-pwd:(\S+)/), x: b64.on(fp), c })));
   },
   read(s, kind) { // finds the card in whatever was pasted, also in the middle of a chat message or broken over lines
@@ -44,7 +44,7 @@ class Links {
   // --- arranged over the lobby
   sync(ids) { for (const [id, l] of [...this.L]) if (!ids.includes(id) && !l.hand && performance.now() - l.at > 3000) this.drop(id); for (const id of ids) if (!this.L.has(id)) this.make(id); }
   make(id) {
-    const l = this.blank(id); this.L.set(id, l); try { l.pc = new RTCPeerConnection(ICE); } catch { return; } this.wire(l); const pc = l.pc; l.first = this.me < id; pc.onicecandidate = e => { if (!e.candidate) return; const c = e.candidate.toJSON(), m = /^(candidate:\S+ \d udp \d+ )\S+\.local (\d+ typ host.*)$/i.exec(c.candidate); this.tell(id, { c }); if (m) for (const a of this.homes().slice(0, 4)) if (/^\d{1,3}(\.\d{1,3}){3}$/.test(a)) this.tell(id, { c: { ...c, candidate: m[1] + a + ' ' + m[2] } }); };
+    const l = this.blank(id); this.L.set(id, l); try { l.pc = new RTCPeerConnection(ICE); } catch { return; } this.wire(l); const pc = l.pc; l.first = this.me < id; pc.onicecandidate = e => { if (e.candidate) this.tell(id, { c: e.candidate.toJSON() }); };
     if (l.first) pc.setLocalDescription().then(() => this.tell(id, { d: pc.localDescription.toJSON(), k: l.k = word(6) })).catch(() => this.lost(l));
   }
   async got(id, d) {
