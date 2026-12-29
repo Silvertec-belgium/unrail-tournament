@@ -111,7 +111,7 @@ function banner(team) { // team flag: solid colour, white emblem, lit pole
   g.wave = t => { const p = q.attributes.position.array; for (let i = 0; i < p.length; i += 3) { const u = base[i] + .875, k = u / 1.75; p[i + 2] = Math.sin(u * 3.4 - t * 5 + base[i + 1]) * .16 * k + Math.sin(u * 7 - t * 8) * .05 * k; p[i + 1] = base[i + 1] - k * k * .12; } q.attributes.position.needsUpdate = true; q.computeVertexNormals(); }; g.wave(0); return g;
 }
 // How each weapon behaves: time between shots, damage, reach
-const WS = { verdict: { cd: 1.07, dmg: 999, max: 400 } }; // every other weapon lives in arms.js
+const WS = { verdict: { cd: 1.07, dmg: 999, push: 1.5, max: 400 } }; // every other weapon lives in arms.js
 const ballG = new T.IcosahedronGeometry(.17, 2), spikeG = new T.CylinderGeometry(.012, .004, .3, 6), ringG = new T.TorusGeometry(1, .016, 6, 72), waveG = new T.PlaneGeometry(3.2, .5);
 const lit = (c, k, o = {}) => new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), transparent: true, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, ...o });
 Gore.prototype.streak = function (a, b, c, r, life) { const d = b.clone().sub(a), l = Math.max(.05, d.length()), m = new T.Mesh(CYL, lit(c, 3)); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); m.position.copy(a).addScaledVector(d, l / 2); m.scale.set(r, l, r); this.put(m, life, k => { m.material.opacity = 1 - k; }); };

@@ -58,4 +58,4 @@ body:
     attributes:
       label: Mode and version of the game
       description: You find the version at the top right of the menu. It shows us if the arena has changed since then.
-      placeholder: "For example: Capture the flag, version 1.6"
+      placeholder: "For example: Capture the flag, version 1.7"

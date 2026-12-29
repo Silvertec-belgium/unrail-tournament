@@ -52,9 +52,9 @@ The other tabs at the top take you to the options, the match, the arenas, the we
 | **Right mouse button** | Second fire |
 | **Space** | Jump |
 | **Tap a direction twice** | Dodge: a fast jump to that side, from the ground |
-| **Mouse wheel** | Next or previous weapon |
+| **Mouse wheel** | Next or previous weapon. On a touchpad, one swipe is one weapon |
 | **1** to **9**, **0**, **-** and **=** | Choose a [weapon](#5-weapons) |
-| **Q** | The Gaff |
+| **Q** | The Gaff. Press it again to put it away |
 | **Tab** | Scoreboard |
 | **T**, **Enter**, **V** and **C** | [Talk and chat](#10-talk-and-chat) in an online match |
 | **G** | Start the match without waiting, before an online match, only for the host |
@@ -107,15 +107,32 @@ Click **Rules** to change them, for a match alone and for a match you host. Each
 | **Both teams were stopped** | Assault | One more attack each, or a draw | Draw |
 | **Next arena** | All | Vote, my list or the same arena | Vote |
 | **Friendly fire** | All but Deathmatch | On or off | Off |
+| **Push teammates** | All but Deathmatch | On or off | On |
 | **Flag light** | Capture the flag | On or off | On |
-| **Gaff** | Capture the flag | On or off | On |
+| **Gaff** | Capture the flag, also with instagib | On or off | On |
 | **Weapons stay** | All | On, or a weapon is gone for 30 seconds after somebody took it | On |
+| **Fall damage** | All | On or off | On |
 
 A match always has a score limit or a time limit. If you switch off both, the other one comes back.
 
 | Rounds: the marks beside the clock | Sudden death |
 |---|---|
 | ![Round 2 of 3, with one round won by red](docs/rounds.jpg) | ![Sudden death: the next capture wins](docs/sudden-death.jpg) |
+
+### Falling
+
+What counts is how fast you land. In arenas with low gravity you can fall further.
+
+| Drop, with normal gravity | What it costs |
+|---|---|
+| Up to about 8 metres | Nothing |
+| 10 metres | About 20 health |
+| 12 metres | About 35 health |
+| 15 metres | About 55 health |
+| 20 metres | About 80 health |
+| 23 metres or more | Your life, and a point |
+
+Armour takes its part of the damage. A jump off the edge makes the drop about 2 metres higher. The host can switch this off in **Rules** with **Fall damage**.
 
 ### The next arena
 
@@ -197,6 +214,12 @@ After each round of Assault you see a short film of how it ended. Alone, you can
 
 Everybody has only one weapon, the **Verdict**. One hit is always deadly, at any distance. It fires once every 1.07 seconds and never runs out of ammo.
 
+In Capture the flag you also have the **[Gaff](#teleport-with-the-gaff)** to teleport. Press **Q** to switch between the two.
+
+A deep [fall](#falling) hurts here too, and there are no health packs. You see your health at the bottom left as soon as you are hurt. After a respawn you have 100 again.
+
+![Your health at the bottom left after a deep fall in instagib](docs/instagib-health.jpg)
+
 ## 5. Weapons
 
 You start with the Pilebuck and the Magpie. You find the other weapons and the ammo in the arena. You never have to reload.
@@ -215,9 +238,22 @@ You start with the Pilebuck and the Magpie. You find the other weapons and the a
 | 8 | **Hailpipe**<br>Four pipes and a hopper of scrap.<br><img src="docs/weapons/hailpipe.jpg" width="200" alt="Hailpipe"> | Eight hot chips at once, deadly up close. They bounce once. | A lobbed shell that bursts into chips. | 16 a chip, 70 for the shell |
 | 9 | **Ninepin**<br>Nine-chamber launcher. Keep your cross on somebody for a second and your charges follow them.<br><img src="docs/weapons/ninepin.jpg" width="200" alt="Ninepin"> | A flying charge. Hold to load up to six side by side, and press the other button meanwhile to send them in a tight spiral. | The same, but they roll and bounce and go off after two seconds. | 75 at the centre, 80 for the rolling ones, less further out |
 | 0 | **Tithe Rail**<br>Long rifle with split magnetic rails.<br><img src="docs/weapons/tithe-rail.jpg" width="200" alt="Tithe Rail"> | One instant, dead straight shot. | Hold for the scope. | 45 a hit, 100 on the head |
-| - | **Gaff**<br>Winch and anchor. In Capture the flag everybody has one.<br><img src="docs/weapons/gaff.jpg" width="200" alt="Gaff"> | Throws the anchor. Press again to call it back. | Takes you to where the anchor lies. You lose the flag if you carry it. | None, but deadly for whoever stands on your anchor |
+| - | **Gaff**<br>Winch and anchor. In Capture the flag everybody has one.<br><img src="docs/weapons/gaff.jpg" width="200" alt="Gaff"> | Throws the anchor. Press again to call it back. Opponents can break it. | Takes you to where the anchor is, also in the air. You lose the flag if you carry it. | None, but deadly for whoever stands where you arrive, teammates too |
 | = | **Tocsin**<br>The big bell. One in each arena, two in Long Stare and none in Assault. One shell, then it is gone.<br><img src="docs/weapons/tocsin.jpg" width="200" alt="Tocsin"> | A slow shell that clears everything within thirteen metres. It can be shot down. | You steer the shell yourself and set it off with a click. Your body stands still meanwhile. | Up to 280 |
 | | **Verdict**<br>The instagib rifle. You only get it when instagib is on.<br><img src="docs/weapons/verdict.jpg" width="200" alt="Verdict"> | One beam, one hit, one kill, at any distance. | None. It has a single job. | Always deadly |
+
+### Hits push
+
+Every hit also throws whoever it hits, on top of the speed they already have. How far depends on the weapon, as in UT99: a Magpie bullet does almost nothing, the Verdict and the beam of the Coldlamp throw somebody at one and a half times running speed, and a charge of the Ninepin at twice that speed.
+
+This works on your own team too. So you can launch a teammate who carries the flag towards your base:
+
+| You hit a teammate | Friendly fire off | Friendly fire on |
+|---|---|---|
+| **Instagib** | No damage, only the push | They die, and you lose a point |
+| **Normal weapons** | No damage, only the push | Damage and the push |
+
+Your shot stops at the teammate. Be careful near an edge: you can also push somebody off. The host can switch this off in **Rules** with **Push teammates**. Without friendly fire your shots then fly straight through your own team.
 
 In the **Weapons** tab you can look at each weapon from close by and see it fire.
 
@@ -242,6 +278,22 @@ You start with 100 health and no armour. Run over something to pick it up. It co
 | ![Three small green vials in a row in the arena Palecut](docs/item-vials.jpg) | ![The big health pack on a walkway in the arena Hothouse](docs/item-big-health-pack.jpg) |
 
 The heavy armour, the big health pack and the Tocsin lie in places that are hard to defend. Remember when somebody took them, and be there when they come back.
+
+### Teleport with the Gaff
+
+![The Gaff in an instagib match](docs/gaff-instagib.jpg)
+
+The Gaff works like the teleport weapon of Unreal Tournament (1999). In Capture the flag everybody has one, with normal weapons and with instagib. The host can switch it off under **Rules**.
+
+1. Press **Q** to take the Gaff.
+2. Throw the anchor with the left button.
+3. Press the right button to teleport to it. You then hold your previous weapon again.
+
+- **Deadly landing:** whoever stands where you arrive dies, also a teammate and also when friendly fire is off. A teammate costs you a point.
+- **Throw it at somebody:** the anchor stops at the body it hits. Press the right button at that moment and they die.
+- **Broken anchor:** opponents can shoot your anchor. More than 65 damage breaks it, and with instagib one hit does. You see sparks and a message. If you teleport to a broken anchor or call it back, you die, and whoever broke it gets the kill.
+- **Pick it up:** walk over your anchor. That is the only safe way to get a broken one back.
+- **The flag:** you drop it when you teleport.
 
 ## 6. Fighters
 
@@ -392,6 +444,7 @@ If a link uses a server that you don't know, the game first shows you its addres
 - At home, a direct connection needs everybody on the same network, not on a guest Wi-Fi.
 - **A match on your network is not in the list?** Somebody may use a VPN or mobile internet, or your network uses several internet addresses. Use a [network code](#play-on-your-own-network), or send the invite link.
 - Over the internet the computers connect directly with most home connections. If a network blocks that, the game tries the invite server by itself after a few seconds. In the lobby it then says "over the server" next to that player. They have no voice, but they can chat.
+- **Somebody you shot gets up again?** That is rare. Your game shows a kill at once, and the other computer has the last word: they had just picked up health, for example.
 - **"There is no direct line to the host, and the free time over the server is used up for today":** try again the next day (the count starts again at midnight UTC), or use another network. A direct connection always works.
 - **"Cannot reach the invite server":** the network, a firewall or a security program may be blocking it. Playing at work or at school? Check first if it is allowed there.
 - **Without the server:** if the game can't reach it, you can still let friends in by hand. In the lobby, click **Connect by hand** and **Copy an invite**. Your friend pastes that code under **Got an invite?** and sends you the reply code back. Paste it and click **Let them in**. One code is for one player.
@@ -597,7 +650,7 @@ Long Stare plays like Facing Worlds, a famous arena from 1999. The flag stands o
 | 2 bars | On the right, next to the flag | Second floor | A Tithe Rail, health and a view of the paths |
 | 3 bars | On the back of the wall | The roof | A Tithe Rail and armour |
 
-To come back down, take the amber portal with the arrow. There is one on the first floor, one on the second floor and one on the roof. All three bring you to the hall, near the flag. You can also step off the edge: a fall does not hurt you.
+To come back down, take the amber portal with the arrow. There is one on the first floor, one on the second floor and one on the roof. All three bring you to the hall, near the flag. You can also step off the edge, but that costs health: about 20 from the first floor and 65 from the second. From the roof you die.
 
 ![The roof of the red tower, with the amber portal that goes back down](docs/long-stare-down.jpg)
 

@@ -16,7 +16,7 @@ This is a hobby project, so there are no dates and no promises. The order can ch
 ## Very short term
 
 - 🐞 **[Assault: the attackers win almost every round.](https://github.com/Silvertec-belgium/unrail-tournament/issues/1)** A good defence must be able to hold an objective. In version 1.1 the first objectives take longer, the defenders come back sooner, and they have better starting places. In version 1.3 bots on Godlike hold most attacks, but on Easy and Normal the attackers still win every time.
-- ✨ **[Test online matches between real computers.](https://github.com/Silvertec-belgium/unrail-tournament/issues/3)** At home, on a company network and over the internet, with more people, and with voice and chat. New in version 1.6: matches on your own network, and playing over the server when a direct connection is blocked. You can help with this one.
+- ✨ **[Test online matches between real computers.](https://github.com/Silvertec-belgium/unrail-tournament/issues/3)** At home, on a company network and over the internet, with more people, and with voice and chat. Version 1.6 brought matches on your own network, and playing over the server when a direct connection is blocked. Version 1.7 has less lag, but nobody has measured that on real networks yet. You can help with this one.
 - ✨ **[Test the speed on real graphics cards and laptops.](https://github.com/Silvertec-belgium/unrail-tournament/issues/4)** A fast gaming PC is done. Slower computers and laptops are still missing. Run the full test and share your result.
 - ✨ **[Test in Safari and on a Mac.](https://github.com/Silvertec-belgium/unrail-tournament/issues/5)** Chrome, Edge and Firefox work on Linux, and the game runs on Windows. Safari and the Mac have not been tried yet.
 

@@ -57,11 +57,13 @@ Keep **Cloudflare Access** off for this program. Otherwise players have to log i
 
 Version 1.6 of the game added matches on your own network and the relay. A server from before that does not know them. For a match on your network the lobby then says so, and only the invite link works. Players without a direct connection can't join. Update your fork, and deploy again if that doesn't happen by itself. The matches in the list stay.
 
+Version 1.7 passes messages between two players on the relay straight on. A server from before that still works, but then it goes by way of the host, with more delay. That older server also cuts the line of the host for a few seconds when the lobby changes during a match over the relay.
+
 ## How much it can take
 
 The free plan gives [100,000 requests a day](https://developers.cloudflare.com/durable-objects/platform/pricing/). We estimate that this is enough for about 10,000 visits of players a day. If it is used up, links and the list stop until the next day. Matches that are already going on simply continue, and players can still connect by hand.
 
-The relay uses 15 messages a second for the host and 15 for each player on it, and [20 messages count as one request](https://developers.cloudflare.com/durable-objects/platform/pricing/). It stops at 80,000 requests a day, so that the list and the links keep working. That is about 14 hours of play with one player on the relay, or about 3 hours with nine. The day starts at midnight UTC. On a paid plan you can set another number with the variable `RELAY_MOST`: messages a day, 1600000 by default.
+The relay uses 15 messages a second for the host and 15 for each player on it. A shot, a hit or a death goes at once and adds a little: about 3% in Instagib, up to about 15% with rapid fire. [20 messages count as one request](https://developers.cloudflare.com/durable-objects/platform/pricing/), and what the server sends out is not counted, so it passes messages between players on the relay straight on. It stops at 80,000 requests a day, so that the list and the links keep working. That is about 13 hours of play with one player on the relay, or 2.6 to 2.9 hours with nine. The day starts at midnight UTC. On a paid plan you can set another number with the variable `RELAY_MOST`: messages a day, 1600000 by default.
 
 There are limits for one visitor: 12 new matches and 60 visits a minute, and 10 public matches at the same time. Somebody who types 5 wrong codes has to wait, longer every time.
 

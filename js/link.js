@@ -1,7 +1,7 @@
 // Lines between the pages of the players (WebRTC), straight from computer to computer. At home they stay on your own network. Only for somebody who cannot be reached that way, a line goes over the invite server: relay() here and OVER in meet.js.
 // The first line of a new player needs an invite from the host and a reply from the player: an invite server passes them on (meet.js), or people do it by hand. All other lines are arranged over that one.
 // Channels: "s" positions, where a late one may be lost; "e" shots and hits, all of them and in order; "h" talk with the lobby. Voices come on top of that (voice.js).
-const ICE = { iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }] }, CARD = 'KT14-'; // stun: tells a computer its own address on the internet; only needed for players outside your home
+const ICE = { iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }] }, CARD = 'KT15-'; // stun: tells a computer its own address on the internet; only needed for players outside your home
 // plain letters, digits, + and /: chat programs turn _ and * into italics and bold
 const b64 = { on: a => btoa(String.fromCharCode(...a)).replace(/=+$/, ''), off: s => Uint8Array.from(atob(s), c => c.charCodeAt(0)) };
 const card = { // a connection description as one short piece of text
@@ -24,9 +24,9 @@ const card = { // a connection description as one short piece of text
 const gathered = pc => new Promise(r => { if (pc.iceGatheringState === 'complete') return r(); const t = setTimeout(r, 3000); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); r(); } }); });
 class Links {
   constructor(o) { Object.assign(this, o); this.L = new Map(); this.open = new Map(); this.tr = {}; } // o: me, tell(id, signal), hear(message), hub(id, message), up(id), down(id, bye)
-  // --- a line over the invite server, for somebody who cannot be reached directly. It looks like any other line. Everything that has to be said is put in one message, FAR times a second
+  // --- a line over the invite server, for somebody who cannot be reached directly. It looks like any other line. Everything that has to be said is put in one message, OVER.RATE times a second, and at once when there is a shot, a hit or a death in it
   relay(id, post) {
-    const l = this.blank(id), old = this.L.get(id); l.hand = l.rl = 1; l.q = []; for (const k of ['s', 'e', 'h']) l[k] = { readyState: 'open', bufferedAmount: 0, send: s => { const m = JSON.parse(s); if (m.t === 's') { const i = l.q.findIndex(q => q[0] === k && q[1].t === 's' && q[1].i === m.i); if (i >= 0) { const [o] = l.q.splice(i, 1); if (o[1].h && !m.h) m.h = o[1].h; } } l.q.push([k, m]); } }; // of positions only the newest counts
+    const l = this.blank(id), old = this.L.get(id); l.hand = l.rl = 1; l.q = []; for (const k of ['s', 'e', 'h']) l[k] = { readyState: 'open', bufferedAmount: 0, send: s => { const m = JSON.parse(s); if (m.t === 's') { const i = l.q.findIndex(q => q[0] === k && q[1].t === 's' && q[1].i === m.i); if (i >= 0) { const [o] = l.q.splice(i, 1); if (o[1].h && !m.h) m.h = o[1].h; } } l.q.push([k, m]); OVER.urgent(m); } }; // of positions only the newest counts
     l.post = () => { if (!l.q.length) return; const s = JSON.stringify(l.q); l.q = []; post(s); }; this.L.set(id, l); if (old) this.shut(old); l.ok = true; this.tr[id] = 0; this.ping(l); this.up(id); return l;
   }
   heard(id, s) { const l = this.L.get(id); if (!l?.rl) return; let q; try { q = JSON.parse(s); } catch { return; } if (Array.isArray(q)) for (const [k, m] of q.slice(0, 400)) if (m && typeof m === 'object' && ['s', 'e', 'h'].includes(k) && this.L.get(id) === l) this.take(l, k, m); }

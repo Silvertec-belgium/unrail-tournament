@@ -4,6 +4,50 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.7 (29 December 2026)
+
+**Closer to Unreal Tournament from 1999, and less lag.** Hits push, the Gaff teleports the way the teleport weapon of 1999 did, and a deep fall hurts. Online you see the others almost where they really are.
+
+**Falling hurts, as in UT99**
+- What counts is how fast you land. Up to about 8 metres nothing happens. A drop of 12 metres costs about a third of your health, 20 metres most of it, and from about 23 metres you die at full health.
+- UT99 started at about 15 metres. Our arenas are lower, so it starts earlier here.
+- Armour takes its part of the damage. A deadly fall costs a point, just like falling out of the arena.
+- In instagib a fall hurts just as much, and there are no health packs there. You see your health as soon as you are hurt.
+- Bots look for another way when a drop would kill them, and no longer hop over a deep edge in a fight.
+- New rule: **Fall damage**, on or off.
+
+**Hits push, as in UT99**
+- Every weapon now throws whoever it hits as hard as its counterpart in UT99.
+- **Your own team too:** without friendly fire a teammate takes no damage, but flies on. Launch the one who carries the flag towards your base.
+- Shots now stop at a teammate. Bots don't shoot when one stands in the way.
+- New rule: **Push teammates**, on or off.
+
+![The Rules window for Capture the flag, with the switches on the right](docs/rules.jpg)
+
+**Teleport with the Gaff, as in UT99**
+- In instagib you now have the Gaff too, in Capture the flag. Press **Q** to switch between the rifle and the Gaff.
+- After a teleport you hold your previous weapon again.
+- Whoever stands where you arrive dies, teammates too, even when friendly fire is off.
+- The anchor stops at the body it hits, so you can throw it at somebody and teleport at the right moment.
+- Opponents can shoot your anchor. If you teleport to a broken one or call it back, you die. Walk over it to pick it up.
+- Fixed: in instagib the bots could teleport and you could not.
+
+![The Gaff in an instagib match](docs/gaff-instagib.jpg)
+
+**Less lag**
+- You see other players almost where they really are. Before, they were about 0.05 seconds behind on every connection, also on your own network.
+- When your shot surely kills somebody, they go down at once. The points follow when the other computer confirms it.
+- Over the server, shots, hits and deaths no longer wait for the next message, and players who both play over the server hear from each other without the detour over the host. The free time stays almost the same.
+- Fixed: during a match over the server, the line of the host could break for a few seconds when somebody joined or left, or when a new match started.
+
+**Mouse wheel**
+- One click is one weapon on every mouse, and a swipe on a touchpad is one weapon too. Scrolling sideways no longer switches.
+- In instagib with the Gaff, the wheel switches between the rifle and the Gaff.
+
+You can't play online together with somebody who has 1.6 or older. Reload the page to get the new version.
+
+**Do you have your own invite server?** [Update it](server/README.md#keep-it-up-to-date) for less delay between players who play over it.
+
 ## 1.6 (29 December 2026)
 
 ### Online
