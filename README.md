@@ -1,6 +1,6 @@
 # UNR[AI]L TOURNAMENT
 
-A free arena shooter that runs in your browser. Play against bots or online with friends, in 62 arenas and four modes, with normal weapons or instagib. This is version 1.6.
+A free arena shooter that runs in your browser. Play against bots or online with friends, in 62 arenas and four modes, with normal weapons or instagib. This is version 1.7.
 
 ### [▶ Play UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/)
 
@@ -124,7 +124,9 @@ You can change all keys, and choose between QWERTY, AZERTY and QWERTZ.
 
 These are the standard rules. You can [change them](USER-GUIDE.md#rules).
 
-**Instagib** works in every mode: everybody has the same rifle, and one hit is always deadly.
+**Instagib** works in every mode: everybody has the same rifle, and one hit is always deadly. In Capture the flag you also have the Gaff to teleport, with instagib and with normal weapons.
+
+**Hits push,** as in Unreal Tournament from 1999. Without friendly fire you don't hurt your own team, but you can launch a teammate who carries the flag. A deep fall hurts too, from about 8 metres. The host can switch both off.
 
 **Play online:** open **Multiplayer** at the top and join one of the open matches. Or click **Host a match** and send your invite link to all your friends: whoever opens it is in. You decide if your match is public, public with a code, private, or only for your own network. The user guide explains it [step by step](USER-GUIDE.md#9-play-online).
 
