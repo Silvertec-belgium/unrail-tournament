@@ -315,6 +315,7 @@ Open **Multiplayer**. On the right you see open matches, and you can join one st
 - Click **Join** and you are in, also when the match has already started.
 - **A lock** means that the match asks for a code. You get it from the host.
 - Is a match full? Then you can **Watch**.
+- Matches on your own network are at the top, under **On your network**. More about them under [Play on your own network](#play-on-your-own-network).
 
 **Did you get an invite link?** Open it, choose your name and fighter, and click **Join**. If you play from the ZIP, paste the link under **Got an invite?**.
 
@@ -329,6 +330,7 @@ Open **Multiplayer**. On the right you see open matches, and you can join one st
    | **Public** | Yes | Everybody |
    | **Public with a code** | Yes, with a lock | Whoever knows your code, or has your link |
    | **Private** | No | Only whoever has your link |
+   | **Local network** | No. Only people on your network see it | Everybody on [your network](#play-on-your-own-network), or whoever has your link |
 
 2. Choose the arena and the rules, and open the lobby.
 3. Click **Copy the link** and send it to your friends. It is the same link for everybody.
@@ -341,16 +343,43 @@ Open **Multiplayer**. On the right you see open matches, and you can join one st
 | ![The page to host a match: public, public with a code or private](docs/host.jpg) | ![The lobby, with the invite link, the two teams and the chat](docs/lobby.jpg) |
 
 - **Ask me first:** you decide about everybody who wants to join. During the match you see the question under **Players** in the menu.
-- **Change:** make your match public or private, also while you are in the lobby.
+- **Change:** choose again who can join, also while you are in the lobby.
 - **Remove:** takes a player out of the match. They can't come back into it with the same browser.
 - **New link:** the old link stops working. Whoever is in stays in.
 - If you leave, another player becomes the host, and the link keeps working.
 - Bots fill the empty places. In the team modes you can also choose **Humans versus bots**: all people in one team.
 - Until the match starts, everybody can change between playing and watching.
 
+### Play on your own network
+
+For a match at home, at work or at a LAN party. The others find it by themselves, without a link.
+
+1. The host chooses **Local network** under **Who can join?** and opens the lobby.
+2. The others open **Multiplayer** or **Join a match**. The match is there, under **On your network**.
+
+**How does the game know who is on your network?** The invite server shows the match to everybody with the same internet address. At home that is everybody. A web page may not look around on your network by itself, so this needs internet for a moment. The match itself goes straight between your computers.
+
+**Do some people not see the match?** Then your network uses several internet addresses, as many companies do. Use a network code:
+
+1. The host clicks **Make a network code**. The game makes one, such as `tiger-7k2m9x`.
+2. The host clicks **Copy link with the code** and sends it to the others.
+3. They open the link and click **Save**. Or they type the code under **Network code** on the page **Join**.
+
+Everybody does this only once. The browser remembers the code, also for the next matches. **New code** replaces it, and people with the old code don't see your matches any more.
+
+![The page to host a match on the local network, with a network code](docs/local-network.jpg)
+
+- **Do you share your internet with strangers?** In a hotel, a student house or on a mobile network, somebody you don't know can have the same internet address and see your match. Turn on **Ask me first** in the lobby, or make the match private.
+- **The code only helps to find each other.** A network can also keep its computers apart, as guest Wi-Fi and some company networks do.
+
+**No internet?** There are two ways:
+
+- **A phone:** share the internet of a phone with all computers (a hotspot). The match is then on the list again. The list uses very little data, and the match stays between the computers.
+- **By hand:** everybody starts the game from the [ZIP](#1-start), and all computers are on the same network. The host opens a lobby, clicks **Connect by hand** and copies an invite for each player. The player pastes it under **Got an invite?** and gives the reply code back. You can pass the codes on in a shared folder or on a USB stick.
+
 ### Your own invite server
 
-The game comes with a standard server for the list and the links. You don't have to do anything for it. If you want to be independent, you can [set up your own](server/README.md), also for free.
+The game comes with a standard server for the list, the links and the matches on your network. You don't have to do anything for it. If you want to be independent, you can [set up your own](server/README.md), also for free.
 
 Add it under **Options**, **Sound and more**, **Invite server**. The game tests the address and remembers it. The server you choose there is used for the matches you host. Under **Join** you see the public matches of all your servers.
 
@@ -361,6 +390,7 @@ If a link uses a server that you don't know, the game first shows you its addres
 ### Does it not work?
 
 - At home, everybody has to be on the same network, not on a guest Wi-Fi.
+- **A match on your network is not in the list?** Somebody may use a VPN or mobile internet, or your network uses several internet addresses. Use a [network code](#play-on-your-own-network), or send the invite link.
 - Over the internet it works with most home connections. Some company, school and mobile networks block it.
 - **Without the server:** if it doesn't answer, you can still let friends in by hand. In the lobby, click **Connect by hand** and **Copy an invite**. Your friend pastes that code under **Got an invite?** and sends you the reply code back. Paste it and click **Let them in**. One code is for one player.
 - Does that not work at home either? The host and the player can fill in **My address at home** under **Help with connecting**, before they make the codes.

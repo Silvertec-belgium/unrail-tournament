@@ -1,8 +1,9 @@
 # The invite server
 
-This small program helps players of [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/) to find each other. It does two things:
+This small program helps players of [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/) to find each other. It does three things:
 
 - It keeps the **list of public matches**.
+- It shows a match **on your network** only to people with the same internet address, or with the same network code.
 - It passes on the **invite and the reply** between a player and the host, so that nobody has to copy codes.
 
 After that, the computers of the players talk straight to each other. The match, the voices and the chat never go over this server.
@@ -13,9 +14,9 @@ After that, the computers of the players talk straight to each other. The match,
 
 | | |
 |---|---|
-| **About a match** | Its name, the name of the host, the mode, the arena, and how many players there are. Everybody can see that of a public match. Nobody can see it of a private match without the link. |
+| **About a match** | Its name, the name of the host, the mode, the arena, and how many players there are. Everybody can see that of a public match. Nobody can see it of a private match without the link. Of a match on a network, only people on that network can see it. |
 | **About you** | Your internet address, as every website does. It keeps a scrambled form of the host's address while the match is open, and of somebody who types wrong codes. |
-| **The code of a match** | Only in a scrambled form, never in the list. |
+| **The code of a match, and a network code** | Only in a scrambled form, never in the list. |
 | **Afterwards** | A match is deleted when it is over. There are no accounts and no history. |
 
 There are no keys or passwords in these files, and the server needs none.
@@ -49,6 +50,10 @@ npx wrangler deploy
 You get an address that ends in `.workers.dev`. Open it in your browser: it says that it is an invite server of the game.
 
 Keep **Cloudflare Access** off for this program. Otherwise players have to log in at Cloudflare.
+
+## Keep it up to date
+
+Version 1.6 of the game added matches on your own network. A server from before that does not know them: the lobby then says so, and only the invite link works. Update your fork, and deploy again if that doesn't happen by itself. The matches in the list stay.
 
 ## How much it can take
 

@@ -60,6 +60,7 @@ The user guide shows [all 62 arenas](USER-GUIDE.md#13-all-62-arenas).
 - Matches with up to 16 players
 - Your own [rules](USER-GUIDE.md#rules) for every mode: limits, rounds, sudden death, and a vote for the next arena
 - Online matches: choose one from the list of public matches, or invite everybody with one link
+- Matches on your own network: at home, at work or at a LAN party, the others [find them by themselves](USER-GUIDE.md#play-on-your-own-network)
 - Online matches start for everybody at the same time: click when you are ready, then 3, 2, 1
 - Team voice and chat, in the match and in the lobby, with a mute button for every player
 - Spectator mode with four views
@@ -125,7 +126,7 @@ These are the standard rules. You can [change them](USER-GUIDE.md#rules).
 
 **Instagib** works in every mode: everybody has the same rifle, and one hit is always deadly.
 
-**Play online:** open **Multiplayer** at the top and join one of the open matches. Or click **Host a match** and send your invite link to all your friends: whoever opens it is in. You decide if your match is public, public with a code, or private. The user guide explains it [step by step](USER-GUIDE.md#9-play-online).
+**Play online:** open **Multiplayer** at the top and join one of the open matches. Or click **Host a match** and send your invite link to all your friends: whoever opens it is in. You decide if your match is public, public with a code, private, or only for your own network. The user guide explains it [step by step](USER-GUIDE.md#9-play-online).
 
 **Talk and chat:** in a match your team hears you, and in the lobby everybody does. You can mute every player, turn voice or chat off completely, and put your own messages on keys. See [Talk and chat](USER-GUIDE.md#10-talk-and-chat).
 
