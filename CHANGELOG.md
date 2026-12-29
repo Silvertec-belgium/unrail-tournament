@@ -4,6 +4,27 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.8 (30 December 2026)
+
+**One hundred arenas, and Domination.** The map pack Classics grows from 12 to 50 arenas: for everybody who played Unreal Tournament in 1999 there is now one for every arena on the disc. Domination is back too, as the fifth mode.
+
+**38 new arenas in Classics**
+- None of them is a copy. You recognise the kind of place and the way it plays, but each one is built from nothing, with its own layout, look and name.
+- **Capture the flag (4):** Far Relay, Last Dive, Leak Rate, Slow Fire.
+- **Deathmatch (19):** Backwash, Buried Court, Closed Sundays, Cold Storage, Deep End, Full Circle, Last Cable Car, Long Orbit, Lost Pages, Low Season, Open All Night, Redshift, Return to Sender, Scrap Value, Sixteen Sides, Thin Air, Third Rail, Upside Down, Violet Hour. Full Circle is made for two.
+- **Domination (10):** Blast Radius, Cold Derrick, Dry Powder, False Ruin, Nobody Drives, Quicksilver, Rent Due, Sixth Ladle, Two Suns, Water Steps. You can also choose them for Team deathmatch and Deathmatch.
+- **Assault (5):** Do Not Touch, Green Heart, Low Tide, Nonstop, Quiet Please. Each one has its own three objectives.
+
+![The 38 new arenas of version 1.8 in the map pack Classics](docs/classics-1.8.jpg)
+
+**New mode: Domination**
+- Two teams and three points. Run over a point and it is yours, until somebody of the other team runs over it.
+- Each point you hold gives your team 1 point every 5 seconds. The first team with 100 points wins.
+- The top of the screen shows who holds which point, and each point shows its name and colour through the walls.
+- The bots take points and defend them. It works online, with instagib, and with your own rules.
+
+![A Domination match](docs/match-domination.jpg)
+
 ## 1.7 (29 December 2026)
 
 **Closer to Unreal Tournament from 1999, and less lag.** Hits push, the Gaff teleports the way the teleport weapon of 1999 did, and a deep fall hurts. Online you see the others almost where they really are.

@@ -1,6 +1,6 @@
 # UNR[AI]L TOURNAMENT
 
-A free arena shooter that runs in your browser. Play against bots or online with friends, in 62 arenas and four modes, with normal weapons or instagib. This is version 1.7.
+A free arena shooter that runs in your browser. Play against bots or online with friends, in 100 arenas and five modes, with normal weapons or instagib. This is version 1.8.
 
 ### [▶ Play UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/)
 
@@ -12,15 +12,17 @@ A free arena shooter that runs in your browser. Play against bots or online with
 
 ## Gallery
 
-**Four modes, with or without instagib**
+**Five modes, with or without instagib**
 
 | Capture the flag | Team deathmatch |
 |---|---|
 | ![Capture the flag in the arena Fairweather: the blue flag on its stand](docs/match-flag-taken.jpg) | ![Team deathmatch in the rain in the arena Lantern Row](docs/match-team-deathmatch.jpg) |
+| **Domination** | **Deathmatch** |
+| ![A Domination match: three points in the arena, and who holds them at the top of the screen](docs/match-domination.jpg) | ![Deathmatch above the city at night, in the arena Thin Air](docs/match-classics.jpg) |
 | **Assault** | **Instagib** |
 | ![Two red fighters set the powder keg at the sea wall of Lagoon Fort](docs/match-assault-powder.jpg) | ![Orange instagib shots in the arena Stormcrown](docs/match-instagib.jpg) |
 
-**62 arenas, each built for its own mode**
+**100 arenas, each built for its own mode**
 
 | Ropeway | Sunless King |
 |---|---|
@@ -32,7 +34,7 @@ A free arena shooter that runs in your browser. Play against bots or online with
 | **Thunderhold** | **Ceiling Zero** |
 | ![A castle on a rock that floats above a purple storm](docs/arena-thunderhold.jpg) | ![The top of a skyscraper at night, above a city full of lights](docs/arena-ceiling-zero.jpg) |
 
-The user guide shows [all 62 arenas](USER-GUIDE.md#13-all-62-arenas).
+The user guide shows [all 100 arenas](USER-GUIDE.md#13-all-100-arenas).
 
 **Choose the time of day and the weather**
 
@@ -54,7 +56,7 @@ The user guide shows [all 62 arenas](USER-GUIDE.md#13-all-62-arenas).
 
 ## What is in it
 
-- 62 arenas: 20 for Capture the flag, 14 for Team deathmatch, 14 for Deathmatch and 14 for Assault
+- 100 arenas: 24 for Capture the flag, 14 for Team deathmatch, 33 for Deathmatch, 10 for Domination and 19 for Assault. 50 of them are in the map pack Classics, for everybody who played Unreal Tournament in 1999
 - 10 fighters and 13 weapons
 - Bots at five levels, from Noob to Godlike, who play as a team
 - Matches with up to 16 players
