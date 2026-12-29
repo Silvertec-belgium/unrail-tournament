@@ -9,17 +9,25 @@ const MEET = {
     if (!o || typeof o !== 'object') return; if (Array.isArray(o.own)) this.own = o.own.slice(0, 12).map(s => ({ n: txt(s?.n, 24), u: this.addr(s?.u) })).filter(s => s.u); this.pick = num(o.pick, 0, this.own.length) | 0; if (['pub', 'code', 'priv'].includes(o.kind)) this.kind = o.kind; this.pw = txt(o.pw, 24); this.ask = !!o.ask; if (/^[a-z0-9]{24}$/.test(o.tk)) this.tk = o.tk;
   },
   // --- servers
-  get all() { return [{ n: 'Standard server', u: HOME_SERVER, std: 1 }, ...this.own].filter(s => s.u); },
-  get server() { return this.pick ? this.own[this.pick - 1] : HOME_SERVER ? this.all[0] : null; },
+  get all() { return [{ n: 'Standard server', u: HOME_SERVER, std: 1 }, ...this.own, { n: 'Your network', u: this.lan, lan: 1 }].filter(s => s.u); },
+  // the game as a program (app/ in the repository) is also an invite server for the own network. It takes over when the chosen server does not answer
+  lan: '', at: [],
+  // browsers hide the address on the home network. Our own program knows it, and tells it only to players on that network
+  get ips() { return this.lan && (this.H ? this.H.u : this.via) === this.lan ? this.at : []; },
+  async near() {
+    if (location.protocol !== 'http:') return; const u = location.host; try { const o = await (await fetch('/v1/hello', { signal: AbortSignal.timeout(3000), cache: 'no-store' })).json(); if (o?.game !== 'unrail' || !o.lan) return; this.lan = u; if (Array.isArray(o.home)) this.at = o.home.filter(a => /^\d{1,3}(\.\d{1,3}){3}$/.test(a)).slice(0, 4); } catch { return; }
+    const stay = () => this.dial(u, 'app', m => ['cut', 'down', 'no'].includes(m.t) && setTimeout(stay, 3000)); stay(); this.draw();
+  },
+  get server() { return this.pick ? this.own[this.pick - 1] : HOME_SERVER ? this.all[0] : this.lan ? this.all.at(-1) : null; },
   named(u) { return this.all.find(s => s.u === u)?.n || u; },
   addr(s) { const m = /^(?:(?:wss?|https?):\/\/)?([a-z0-9](?:[a-z0-9.-]{0,120}[a-z0-9])?(?::\d{2,5})?)(?:\/.*)?$/i.exec(String(s ?? '').trim()); return m ? m[1].toLowerCase() : ''; },
   // a server in a link of somebody else has to be an ordinary place on the internet: not a number, not this computer, nothing at home
   far(u) { return /^([a-z0-9-]+\.)+[a-z]{2,24}(:\d{2,5})?$/.test(u) && !/\.(local|localhost|internal|intranet|lan|home|corp|private|arpa|test|invalid)(:\d+)?$/.test(u); },
-  url(u, p, web) { const here = /^(localhost|127\.0\.0\.1)(:|$)/.test(u); return `${web ? 'http' : 'ws'}${here ? '' : 's'}://${u}/v1/${p}`; },
+  url(u, p, web) { const here = u === this.lan || /^(localhost|127\.0\.0\.1)(:|$)/.test(u); return `${web ? 'http' : 'ws'}${here ? '' : 's'}://${u}/v1/${p}`; },
   async test(u) { try { const r = await fetch(this.url(u, 'hello', 1), { signal: AbortSignal.timeout(7000), credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' }), o = await r.json(); return o?.game === 'unrail'; } catch { return false; } },
   // a line to a server. on(message) hears everything; "down" means that it never answered, "cut" that it stopped
   dial(u, path, on) {
-    let w, t, up = 0, end = 0; const l = { say: o => { try { if (w.readyState !== 1) return false; w.send(JSON.stringify(o)); return true; } catch { return false; } }, stop() { end = 1; clearInterval(t); clearTimeout(slow); try { w.close(); } catch { } }, get up() { return !end && w.readyState === 1; } }, off = why => { if (end) return; l.stop(); on({ t: why }); }, slow = setTimeout(() => up || off('down'), 9000);
+    let w, t, up = 0, end = 0; const l = { say: o => { try { if (w.readyState !== 1) return false; w.send(JSON.stringify(o)); return true; } catch { return false; } }, stop() { end = 1; clearInterval(t); clearTimeout(slow); try { w.close(); } catch { } }, get up() { return !end && w.readyState === 1; } }, off = why => { if (end) return; l.stop(); on({ t: why }); }, slow = setTimeout(() => up || off('down'), this.lan && u !== this.lan ? 4000 : 9000);
     try { w = new WebSocket(this.url(u, path)); } catch { setTimeout(() => off('down')); return l; } w.onopen = () => { up = 1; t = setInterval(() => { try { w.send('p'); } catch { } }, 45000); }; w.onclose = () => off(up ? 'cut' : 'down');
     w.onmessage = e => { if (end || typeof e.data !== 'string' || e.data.length > 6e5 || e.data === 'q') return; let m; try { m = JSON.parse(e.data); } catch { return; } if (!m || typeof m !== 'object') return; if (m.t === 'no') l.stop(); on(m); }; return l;
   },
@@ -33,7 +41,7 @@ const MEET = {
   get v() { return CARD.slice(0, -1); },
 
   // --- the link
-  link(h = this.H) { const b = /^http/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin + location.pathname.replace(/index\.html$/, '') : PAGE; return h?.code ? `${b}#join/${h.id}-${h.code}${h.u === HOME_SERVER ? '' : '@' + h.u}` : ''; },
+  link(h = this.H) { if (h?.code && h.u === this.lan) return `http://${/^localhost|^127/.test(this.lan) && this.at?.[0] ? this.at[0] + ':' + this.lan.split(':')[1] : this.lan}/#join/${h.id}-${h.code}@${this.at?.[0] || 'localhost'}:${this.lan.split(':')[1]}`; const b = /^http/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin + location.pathname.replace(/index\.html$/, '') : PAGE; return h?.code ? `${b}#join/${h.id}-${h.code}${h.u === HOME_SERVER ? '' : '@' + h.u}` : ''; },
   // finds an invite in whatever was pasted
   find(s) { const m = /(?:#join\/|^\s*)([a-z2-9]{5})-?([a-z2-9]{6})(?:@([a-z0-9.:-]{3,130}))?(?![a-z0-9@-])/i.exec(String(s)); if (!m) return null; const u = m[3] ? this.addr(m[3].replace(/[.:-]+$/, '')) : HOME_SERVER; return { id: m[1].toLowerCase(), code: m[2].toLowerCase(), u }; },
 
@@ -49,7 +57,7 @@ const MEET = {
         case 'code': if (/^[a-z2-9]{6}$/.test(m.code)) h.code = m.code; this.pass(); break; case 'listed': h.full = !m.ok; break;
         case 'new': this.let(h, m); break; case 'ask': if (h.G.size < 40) h.G.set(m.g, { g: m.g, nm: txt(m.nm, 16) || 'Player', w: !!m.w, tok: m.tok, ask: 1 }); if (cur === 'match') call(`${txt(m.nm, 16) || 'Somebody'} wants to join`); break; case 'left': { const g = h.G.get(m.g); if (g && !g.i) h.G.delete(m.g); break; }
         case 'card': this.answer(h, m); break;
-        case 'no': case 'down': case 'cut': { const lost = m.t === 'no' && ['gone', 'end', 'again', 'late'].includes(m.why); if (m.why === 'other') { h.st = 'down'; break; } if (lost) { h.key = ''; h.id = h.code = ''; } h.st = h.key && h.n < 2 ? 'back' : 'down'; if (++h.n < 9) h.t = setTimeout(() => mine() && this.start(h), lost && h.n < 2 ? 200 : Math.min(60000, 1500 * 2 ** h.n)); break; }
+        case 'no': case 'down': case 'cut': { const lost = m.t === 'no' && ['gone', 'end', 'again', 'late'].includes(m.why); if (m.why === 'other') { h.st = 'down'; break; } if (m.t === 'down' && !h.key && this.lan && h.u !== this.lan) return this.start({ u: this.lan, st: 'wait', G: new Map(), n: 0, id: '', code: '' }); if (lost) { h.key = ''; h.id = h.code = ''; } h.st = h.key && h.n < 2 ? 'back' : 'down'; if (++h.n < 9) h.t = setTimeout(() => mine() && this.start(h), lost && h.n < 2 ? 200 : Math.min(60000, 1500 * 2 ** h.n)); break; }
       } this.draw();
     }); const say = () => { if (!mine()) return; if (!h.l.up) return void (h.w = setTimeout(say, 40)); h.l.say(h.key ? { t: 'back', key: h.key } : { ...this.set(), t: 'open', v: this.v }); }; clearTimeout(h.w); say(); this.draw();
   },
@@ -71,7 +79,7 @@ const MEET = {
   fresh() { this.H?.l.say({ t: 'code' }); },
 
   // --- the guest. st: warn (another server), look, inv (the invitation), code (type the code), in, wait (the host decides), conn, bad
-  visit(o) { this.leave(); if (!o.u) return this.fail({}, 'none'); const j = this.J = { ...o, st: 'look' }; if (!this.all.some(s => s.u === o.u)) { if (!this.far(o.u)) return this.fail(j, 'place'); j.st = 'warn'; return this.draw(); } this.knock(j); },
+  visit(o) { this.leave(); if (this.lan && /^(localhost|\d+(\.\d+){3}):\d+$/.test(o.u)) o = { ...o, u: this.lan }; /* a match on the own network: our own program knows the way */ if (!o.u) return this.fail({}, 'none'); const j = this.J = { ...o, st: 'look' }; if (!this.all.some(s => s.u === o.u)) { if (!this.far(o.u)) return this.fail(j, 'place'); j.st = 'warn'; return this.draw(); } this.knock(j); },
   trust(keep) { const j = this.J; if (j?.st !== 'warn') return; if (keep && this.own.length < 12) { this.own.push({ n: j.u.slice(0, 24), u: j.u }); save(); } this.knock(j); },
   // straight from the list, without the page of the invitation
   enter(o, w) { this.leave(); const j = this.J = { ...o, st: 'in', go: 1, w }; this.knock(j); },
