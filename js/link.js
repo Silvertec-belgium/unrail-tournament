@@ -1,7 +1,7 @@
-// Lines between the pages of the players (WebRTC), straight from computer to computer. At home they stay on your own network.
+// Lines between the pages of the players (WebRTC), straight from computer to computer. At home they stay on your own network. Only for somebody who cannot be reached that way, a line goes over the invite server: relay() here and OVER in meet.js.
 // The first line of a new player needs an invite from the host and a reply from the player: an invite server passes them on (meet.js), or people do it by hand. All other lines are arranged over that one.
 // Channels: "s" positions, where a late one may be lost; "e" shots and hits, all of them and in order; "h" talk with the lobby. Voices come on top of that (voice.js).
-const ICE = { iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }] }, CARD = 'KT13-'; // stun: tells a computer its own address on the internet; only needed for players outside your home
+const ICE = { iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' }] }, CARD = 'KT14-'; // stun: tells a computer its own address on the internet; only needed for players outside your home
 // plain letters, digits, + and /: chat programs turn _ and * into italics and bold
 const b64 = { on: a => btoa(String.fromCharCode(...a)).replace(/=+$/, ''), off: s => Uint8Array.from(atob(s), c => c.charCodeAt(0)) };
 const card = { // a connection description as one short piece of text
@@ -23,14 +23,24 @@ const card = { // a connection description as one short piece of text
 };
 const gathered = pc => new Promise(r => { if (pc.iceGatheringState === 'complete') return r(); const t = setTimeout(r, 3000); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); r(); } }); });
 class Links {
-  constructor(o) { Object.assign(this, o); this.L = new Map(); this.open = new Map(); this.tr = {}; } // o: me, tell(id, signal), hear(message), hub(id, message), up(id), down(id)
+  constructor(o) { Object.assign(this, o); this.L = new Map(); this.open = new Map(); this.tr = {}; } // o: me, tell(id, signal), hear(message), hub(id, message), up(id), down(id, bye)
+  // --- a line over the invite server, for somebody who cannot be reached directly. It looks like any other line. Everything that has to be said is put in one message, FAR times a second
+  relay(id, post) {
+    const l = this.blank(id), old = this.L.get(id); l.hand = l.rl = 1; l.q = []; for (const k of ['s', 'e', 'h']) l[k] = { readyState: 'open', bufferedAmount: 0, send: s => { const m = JSON.parse(s); if (m.t === 's') { const i = l.q.findIndex(q => q[0] === k && q[1].t === 's' && q[1].i === m.i); if (i >= 0) { const [o] = l.q.splice(i, 1); if (o[1].h && !m.h) m.h = o[1].h; } } l.q.push([k, m]); } }; // of positions only the newest counts
+    l.post = () => { if (!l.q.length) return; const s = JSON.stringify(l.q); l.q = []; post(s); }; this.L.set(id, l); if (old) this.shut(old); l.ok = true; this.tr[id] = 0; this.ping(l); this.up(id); return l;
+  }
+  heard(id, s) { const l = this.L.get(id); if (!l?.rl) return; let q; try { q = JSON.parse(s); } catch { return; } if (Array.isArray(q)) for (const [k, m] of q.slice(0, 400)) if (m && typeof m === 'object' && ['s', 'e', 'h'].includes(k) && this.L.get(id) === l) this.take(l, k, m); }
+  get far() { return [...this.L.values()].filter(l => l.rl); }
   blank(id) { return { id, pc: null, ok: false, ms: 0, tries: this.tr[id] || 0, ice: [], at: performance.now() }; }
   wire(l) {
     const pc = l.pc, chan = (k, id, o) => {
       const c = l[k] = pc.createDataChannel(k, { negotiated: true, id, ...o }); c.onopen = () => { if (l.ok || l.dead || !['s', 'e', 'h'].every(q => l[q].readyState === 'open') || this.L.get(l.id) !== l) return; l.ok = true; l.at = performance.now(); this.tr[l.id] = 0; this.ping(l); this.up(l.id); if (this.L.get(l.id) === l) VOX.join(l); }; c.onclose = () => this.lost(l);
-      c.onmessage = e => { if (typeof e.data !== 'string' || e.data.length > 65536 || this.L.get(l.id) !== l) return; l.at = performance.now(); let m; try { m = JSON.parse(e.data); } catch { return; } if (!m || typeof m !== 'object') return; if (k === 'h') return m.t === 'bye' ? this.lost(l) : m.t === 'vx' ? VOX.got(l, m) : this.hub(l.id, m); if (m.t === 'p') return void this.out(l, 's', { t: 'q', n: m.n }); if (m.t === 'q') { const d = performance.now() - num(m.n, 0, 1e12); if (d >= 0 && d < 5000) l.ms = l.ms ? l.ms * .7 + d * .3 : Math.max(.1, d); return; } if (m.t === 's' || m.t === 'e') { m.i = l.id; this.hear(m); } };
+      c.onmessage = e => { if (typeof e.data !== 'string' || e.data.length > 65536 || this.L.get(l.id) !== l) return; let m; try { m = JSON.parse(e.data); } catch { return; } if (m && typeof m === 'object') this.take(l, k, m); };
     }; chan('s', 1, { ordered: false, maxRetransmits: 0 }); chan('e', 2); chan('h', 3);
-    pc.onconnectionstatechange = () => { if (pc.connectionState === 'closed' || (pc.connectionState === 'failed' && (l.ok || !l.hand))) this.lost(l); };
+    pc.onconnectionstatechange = () => { if (pc.connectionState === 'closed' || (pc.connectionState === 'failed' && (l.ok || !l.hand || MEET.tkt))) this.lost(l); };
+  }
+  take(l, k, m) {
+    l.at = performance.now(); if (k === 'h') return m.t === 'bye' ? this.lost(l, 1) : m.t === 'vx' ? VOX.got(l, m) : this.hub(l.id, m); if (m.t === 'p') return void this.out(l, 's', { t: 'q', n: m.n }); if (m.t === 'q') { const d = performance.now() - num(m.n, 0, 1e12); if (d >= 0 && d < 5000) l.ms = l.ms ? l.ms * .7 + d * .3 : Math.max(.1, d); return; } if (m.t === 's' || m.t === 'e') { m.i = l.id; this.hear(m); }
   }
   // --- by hand
   // now and then a browser is not ready to make a connection yet, and half a second later it is
@@ -40,7 +50,7 @@ class Links {
   async reply1(o, nm, home) { this.drop(o.i); const l = this.blank(o.i); l.hand = 1; l.far = card.far(o); l.pc = new RTCPeerConnection(ICE); this.wire(l); this.L.set(o.i, l); await l.pc.setRemoteDescription({ type: 'offer', sdp: card.sdp(o) }); await l.pc.setLocalDescription(); await gathered(l.pc); return card.write({ t: 'r', k: o.k, i: this.me, nm }, l.pc.localDescription.sdp, home); }
   async accept(o) { const l = this.open.get(o.k); if (!l) return false; this.open.delete(o.k); this.drop(o.i); l.id = o.i; l.at = performance.now(); l.mine = 1; l.far = card.far(o); this.L.set(o.i, l); await l.pc.setRemoteDescription({ type: 'answer', sdp: card.sdp(o) }); return true; }
   // people need time to copy and paste, and a browser stops trying after some seconds: so keep trying until the other side is there
-  nudge() { for (const l of [...this.L.values()]) if (l.hand && !l.ok) { if (l.mine && performance.now() - l.at > 45000) this.lost(l); else for (const c of l.far || []) l.pc.addIceCandidate({ candidate: c, sdpMid: '0' }).catch(() => { }); } }
+  nudge() { for (const l of [...this.L.values()]) if (l.hand && !l.ok && l.pc) { if (l.mine && performance.now() - l.at > 45000) this.lost(l); else for (const c of l.far || []) l.pc.addIceCandidate({ candidate: c, sdpMid: '0' }).catch(() => { }); } }
   // --- arranged over the lobby
   sync(ids) { for (const [id, l] of [...this.L]) if (!ids.includes(id) && !l.hand && performance.now() - l.at > 3000) this.drop(id); for (const id of ids) if (!this.L.has(id)) this.make(id); }
   make(id) {
@@ -55,12 +65,14 @@ class Links {
     } catch { }
   }
   async late(l) { for (const c of l.ice.splice(0)) try { await l.pc.addIceCandidate(c); } catch { } }
-  lost(l) { if (this.L.get(l.id) !== l || l.dead) return; const id = l.id; if (l.ok || l.hand) { this.drop(id); return this.down(id); } l.dead = 1; if (l.first && l.tries < 4) { this.tr[id] = l.tries + 1; l.t = setTimeout(() => { if (this.L.get(id) === l) { this.drop(id); this.make(id); } }, 1500 * (l.tries + 1)); } }
+  // bye: the other side said that it leaves. Without that the line just went dead
+  lost(l, bye) { if (this.L.get(l.id) !== l || l.dead) return; const id = l.id; if (l.ok || l.hand) { this.drop(id); return this.down(id, bye, l.rl); } l.dead = 1; if (l.first && l.tries < 4) { this.tr[id] = l.tries + 1; l.t = setTimeout(() => { if (this.L.get(id) === l) { this.drop(id); this.make(id); } }, 1500 * (l.tries + 1)); } }
   shut(l) { l.ok = false; l.dead = 1; clearTimeout(l.t); try { l.pc?.close(); } catch { } }
   drop(id) { const l = this.L.get(id); if (l) { this.L.delete(id); this.shut(l); } }
-  stop() { const L = [...this.L.values(), ...this.open.values()]; for (const l of this.L.values()) if (l.ok) this.out(l, 'h', { t: 'bye' }); this.L.clear(); this.open.clear(); for (const l of L) { l.dead = 1; setTimeout(() => this.shut(l), 300); } } // the goodbye needs a moment to leave
+  stop() { const L = [...this.L.values(), ...this.open.values()]; for (const l of this.L.values()) if (l.ok) { this.out(l, 'h', { t: 'bye' }); l.post?.(); } this.L.clear(); this.open.clear(); for (const l of L) { l.dead = 1; setTimeout(() => this.shut(l), 300); } } // the goodbye needs a moment to leave
   out(l, k, o) { try { if (k === 's' && l.s.bufferedAmount > 32768) return true; l[k].send(typeof o === 'string' ? o : JSON.stringify(o)); return true; } catch { return false; } }
   ping(l) { this.out(l, 's', { t: 'p', n: Math.round(performance.now() * 10) / 10 }); }
-  pings() { for (const l of [...this.L.values()]) if (l.ok) { if (performance.now() - l.at > 14000) this.lost(l); else this.ping(l); } }
+  // a direct line that is silent for 5.5 s is replaced by one over the server. Not while arenas load: then a computer can stand still for a moment. A line over the server has nothing to go back to, so it waits longer
+  pings() { for (const l of [...this.L.values()]) if (l.ok) { if (performance.now() - l.at > (l.id === NET.boss && MEET.tkt && !l.rl && !NET.game?.gate ? 5500 : 14000)) this.lost(l); else this.ping(l); } }
   send(k, ids, s) { const rest = []; for (const id of ids) { const l = this.L.get(id); if (!l?.ok || !this.out(l, k, s)) rest.push(id); } return rest; } // returns who has no direct line
 }

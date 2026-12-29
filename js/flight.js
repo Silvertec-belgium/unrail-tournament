@@ -5,7 +5,7 @@
 //        v: [when, which point, how long] it is worked on, c: when the charge is [taken, set, blown up], gun: it is shot at
 // Everything on the page keeps its place; only the big title makes way for the objective.
 $('play').querySelector('h1').insertAdjacentHTML('afterend', '<div id="aso"><small></small><h2></h2><div class="ch"><button type="button" id="asop">Pause</button><div id="asoc" role="group" aria-label="Objectives"></div></div><div id="how"></div></div>');
-// What to do, in a few words, for the three objectives of every arena: [attack, defend]. The seconds are those of the arena files and of SETS in goals.js
+// What to do, in a few words, for the two or three objectives of every arena: [attack, defend]. The seconds are those of the arena files and of SETS in goals.js
 const HOWTO = (() => {
   const ring = 'Step into the ring too, or shoot them', aim = 'Shoot them before they can aim', car = 'Shoot the carrier, or step into the ring too', off = x => `Shoot them away from the ${x}`;
   return {
@@ -20,8 +20,8 @@ const HOWTO = (() => {
     keep: [['Shoot both chains off the gate', aim], ['Stand 5 seconds at each winch', off('winches')], ['Carry the powder to the pillar, stand 8 seconds', car]],
     ward: [['Stand in the ring for 9 seconds', ring], ['Stand 4 seconds at each switch', off('switches')], ['Carry the charge to the thing, stand 8 seconds', car]],
     deep: [['Stand 8 seconds at each wheel', off('wheels')], ['Shoot both locks at the great lamp', aim], ['Carry the charge to the machine, stand 8 seconds', car]],
-    ice: [['Stand 4 seconds at each generator', off('generators')], ['Carry the charge to the door, stand 8 seconds', car], ['Stand 12 seconds in front of the drill', ring]],
-    gun: [['Shoot both locks beside the shutter', aim], ['Stand 4 seconds at each valve', off('valves')], ['Stand 12 seconds by the firing desk', ring]],
+    ice: [['Shoot all four terminals, in any order', aim], ['Stand 10 seconds under the great pump', ring]],
+    gun: [['Shoot the compressor, below deck at the stern', aim], ['Stand 10 seconds in the control room', ring]],
     widow: [['Stand 8 seconds at each winch', off('winches')], ['Shoot both locks beside the door', aim], ['Stand in the ring for 12 seconds', ring]],
   };
 })();
@@ -29,7 +29,7 @@ const FL = { all: null, on: null, u: 0, k: 0, go: 0, stop: false, s: null, map: 
 asset('flights.json').then(u => fetch(u)).then(r => r.json()).then(j => { FL.all = j; }).catch(console.warn);
 const flightWords = k => {
   FL.k = k; const s = FL.s?.[k - 1], w = s && HOWTO[FL.map][k - 1], [a, b] = $('aso').children; a.textContent = s ? `Objective ${k} of ${FL.s.length}` : 'Assault'; b.textContent = s ? s.n : MI[RULE.map].n;
-  $('how').innerHTML = (w ? [`<b class="A">Attack</b> ${w[0]}`, `<b class="B">Defend</b> ${w[1]}`] : ['The attack starts here', 'Three objectives, one after the other']).map(q => `<p>${q}</p>`).join('');
+  $('how').innerHTML = (w ? [`<b class="A">Attack</b> ${w[0]}`, `<b class="B">Defend</b> ${w[1]}`] : ['The attack starts here', `${['', 'One objective', 'Two objectives', 'Three objectives'][FL.s?.length] || 'Three objectives'}, one after the other`]).map(q => `<p>${q}</p>`).join('');
 };
 const flightMark = (t, f) => { const at = f ? [0, ...f.at.map(q => q[0]), f.end] : null; [...$('asoc').children].forEach((e, j) => { press1(e, j === FL.k); e.lastChild.style.width = at ? Math.max(0, Math.min(1, (t - at[j]) / (at[j + 1] - at[j]))) * 100 + '%' : 0; }); };
 const press1 = (e, v) => { const s = String(v); if (e.getAttribute('aria-pressed') !== s) e.setAttribute('aria-pressed', s); };

@@ -8,7 +8,7 @@ This is a hobby project, so there are no dates and no promises. The order can ch
 |---|---|---|
 | 🔴 | [Very short term](#very-short-term) | Fair Assault matches, and testing on real computers |
 | 🟠 | [Middle term](#middle-term) | Bots, objectives and new arenas |
-| 🔵 | [Long term](#long-term) | Phones, tablets and gamepads |
+| 🔵 | [Long term](#long-term) | Phones, tablets, gamepads and a game server for your own network |
 | ⚪ | [Extremely long term](#extremely-long-term) | Big ideas that may never happen |
 
 🐞 is a problem that has to be solved. ✨ is something new or better.
@@ -16,7 +16,7 @@ This is a hobby project, so there are no dates and no promises. The order can ch
 ## Very short term
 
 - 🐞 **[Assault: the attackers win almost every round.](https://github.com/Silvertec-belgium/unrail-tournament/issues/1)** A good defence must be able to hold an objective. In version 1.1 the first objectives take longer, the defenders come back sooner, and they have better starting places. In version 1.3 bots on Godlike hold most attacks, but on Easy and Normal the attackers still win every time.
-- ✨ **[Test online matches between real computers.](https://github.com/Silvertec-belgium/unrail-tournament/issues/3)** At home and over the internet, with more people, with the new invite links and the public list, and with voice and chat. You can help with this one.
+- ✨ **[Test online matches between real computers.](https://github.com/Silvertec-belgium/unrail-tournament/issues/3)** At home, on a company network and over the internet, with more people, and with voice and chat. New in version 1.6: matches on your own network, and playing over the server when a direct connection is blocked. You can help with this one.
 - ✨ **[Test the speed on real graphics cards and laptops.](https://github.com/Silvertec-belgium/unrail-tournament/issues/4)** A fast gaming PC is done. Slower computers and laptops are still missing. Run the full test and share your result.
 - ✨ **[Test in Safari and on a Mac.](https://github.com/Silvertec-belgium/unrail-tournament/issues/5)** Chrome, Edge and Firefox work on Linux, and the game runs on Windows. Safari and the Mac have not been tried yet.
 
@@ -25,12 +25,13 @@ This is a hobby project, so there are no dates and no promises. The order can ch
 - ✨ **[Better balance between the bot levels.](https://github.com/Silvertec-belgium/unrail-tournament/issues/6)** Every level should be a clear and fair step up from the one before.
 - ✨ **[More realistic objectives in the Assault arenas.](https://github.com/Silvertec-belgium/unrail-tournament/issues/7)** You should see what to do without reading it.
 - ✨ **[A map pack with arenas from real photos.](https://github.com/Silvertec-belgium/unrail-tournament/issues/8)** Now there are two map packs: "Claude AI" and "Classics".
-- ✨ **[More arenas for Team deathmatch, Deathmatch and Assault.](https://github.com/Silvertec-belgium/unrail-tournament/issues/9)** Version 1.5 has eleven new ones. Capture the flag now has 20, the other modes 14 each.
+- ✨ **[More arenas for Team deathmatch, Deathmatch and Assault.](https://github.com/Silvertec-belgium/unrail-tournament/issues/9)** Version 1.5 brought eleven new ones, and 1.6 built those again so that they feel more like the arenas of 1999. Capture the flag now has 20, the other modes 14 each.
 
 ## Long term
 
 - ✨ **[Play on phones and tablets.](https://github.com/Silvertec-belgium/unrail-tournament/issues/11)** With controls for touch and menus for small screens.
 - ✨ **[Play with a gamepad.](https://github.com/Silvertec-belgium/unrail-tournament/issues/12)**
+- ✨ **[A small game server for your own network.](https://github.com/Silvertec-belgium/unrail-tournament/issues/36)** It could run on a Raspberry Pi, so that everybody finds the matches without internet too. Version 1.6 has matches on your network, but they need internet to find each other.
 
 ## Extremely long term
 

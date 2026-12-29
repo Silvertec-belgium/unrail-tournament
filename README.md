@@ -1,6 +1,6 @@
 # UNR[AI]L TOURNAMENT
 
-A free arena shooter that runs in your browser. Play against bots or online with friends, in 62 arenas and four modes, with normal weapons or instagib. This is version 1.5.
+A free arena shooter that runs in your browser. Play against bots or online with friends, in 62 arenas and four modes, with normal weapons or instagib. This is version 1.6.
 
 ### [▶ Play UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/)
 
@@ -29,8 +29,8 @@ A free arena shooter that runs in your browser. Play against bots or online with
 | ![A glass house at the bottom of the sea](docs/arena-lanternfish.jpg) | ![A castle in the snow at night](docs/arena-wolfgate.jpg) |
 | **Stormcrown** | **Last Curtain** |
 | ![A castle that floats above a thunderstorm](docs/arena-stormcrown.jpg) | ![A theatre with red seats and a stage](docs/arena-last-curtain.jpg) |
-| **Last Light** | **Ballast** |
-| ![A lighthouse on a rock in the sea, in the rain](docs/arena-last-light.jpg) | ![Five balloons above the clouds, with wooden decks and rope bridges under them](docs/arena-ballast.jpg) |
+| **Thunderhold** | **Ceiling Zero** |
+| ![A castle on a rock that floats above a purple storm](docs/arena-thunderhold.jpg) | ![The top of a skyscraper at night, above a city full of lights](docs/arena-ceiling-zero.jpg) |
 
 The user guide shows [all 62 arenas](USER-GUIDE.md#13-all-62-arenas).
 
@@ -60,6 +60,7 @@ The user guide shows [all 62 arenas](USER-GUIDE.md#13-all-62-arenas).
 - Matches with up to 16 players
 - Your own [rules](USER-GUIDE.md#rules) for every mode: limits, rounds, sudden death, and a vote for the next arena
 - Online matches: choose one from the list of public matches, or invite everybody with one link
+- Matches on your own network: at home, at work or at a LAN party, the others [find them by themselves](USER-GUIDE.md#play-on-your-own-network)
 - Online matches start for everybody at the same time: click when you are ready, then 3, 2, 1
 - Team voice and chat, in the match and in the lobby, with a mute button for every player
 - Spectator mode with four views
@@ -119,13 +120,13 @@ You can change all keys, and choose between QWERTY, AZERTY and QWERTZ.
 | **Capture the flag** | Bring the enemy flag home while your own flag is on its stand. The first team with 3 flags wins |
 | **Team deathmatch** | Red against blue. The first team with 50 kills wins |
 | **Deathmatch** | Everyone alone. The first player with 30 kills wins |
-| **Assault** | Take three objectives against the clock. Then the sides change |
+| **Assault** | Take the objectives against the clock. Then the sides change |
 
 These are the standard rules. You can [change them](USER-GUIDE.md#rules).
 
 **Instagib** works in every mode: everybody has the same rifle, and one hit is always deadly.
 
-**Play online:** open **Multiplayer** at the top and join one of the open matches. Or click **Host a match** and send your invite link to all your friends: whoever opens it is in. You decide if your match is public, public with a code, or private. The user guide explains it [step by step](USER-GUIDE.md#9-play-online).
+**Play online:** open **Multiplayer** at the top and join one of the open matches. Or click **Host a match** and send your invite link to all your friends: whoever opens it is in. You decide if your match is public, public with a code, private, or only for your own network. The user guide explains it [step by step](USER-GUIDE.md#9-play-online).
 
 **Talk and chat:** in a match your team hears you, and in the lobby everybody does. You can mute every player, turn voice or chat off completely, and put your own messages on keys. See [Talk and chat](USER-GUIDE.md#10-talk-and-chat).
 
@@ -143,11 +144,13 @@ You need a free GitHub account, and what you post is public. The [roadmap](ROADM
 
 ## Privacy
 
-The game has no accounts, no cookies and no trackers. Your settings stay in your own browser. When you play online, the computers connect directly, so the other players can find out your internet address (IP address). To make that connection, the game asks a public server of Cloudflare for your address. That happens only when you host or join a match.
+The game has no accounts, no cookies and no trackers. Your settings stay in your own browser. When you play online, most computers connect directly, so the other players can find out your internet address (IP address). To make that connection, the game asks a public server of Cloudflare for your address. That happens only when you host or join a match.
 
-The list of public matches and the invite links use a small [invite server](server/README.md). The game contacts it only when you open the page **Join**, open an invite link, or host a match. It sees your internet address, as every website does, and the name you play with. It passes on the first contact between two players and deletes a match when it is over. The match, your voice and the chat never go over it.
+The list of public matches and the invite links use a small [invite server](server/README.md). The game contacts it only when you open **Multiplayer** or the page **Join**, open an invite link, or host a match. It sees your internet address, as every website does, and the name you play with. It passes on the first contact between two players and deletes a match when it is over. A match for your own network is shown to people with the same internet address or with your network code. The server keeps both only in a scrambled form.
 
-The game uses your microphone only after you click **Turn on** and allow it in your browser. Your voice goes straight to the computers of your team, or of everybody in the lobby. Voices and chat are not recorded, and they don't pass through a server.
+The match normally goes straight from computer to computer. Only for a player who cannot connect directly do the match and the chat go over the invite server. It passes them on without keeping them. Voices never go over it.
+
+The game uses your microphone only after you click **Turn on** and allow it in your browser. Your voice goes straight to the computers of your team, or of everybody in the lobby. Voices and chat are not recorded. Voices never pass through a server. Chat does only for players who play over the invite server.
 
 ## Credits and licences
 

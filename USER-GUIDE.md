@@ -158,7 +158,7 @@ Everyone alone. Every kill is 1 point, and killing yourself costs 1. The first p
 
 ![Two red fighters set the powder keg at the sea wall of Lagoon Fort](docs/match-assault-powder.jpg)
 
-One team attacks and has to take three objectives, one after the other. The other team defends. Each attack takes 5 minutes at most. Then the sides change. The team that took the most objectives wins, and with a tie the faster one.
+One team attacks and has to take two or three objectives, one after the other. The other team defends. Each attack takes 5 minutes at most. Then the sides change. The team that took the most objectives wins, and with a tie the faster one.
 
 When you choose an Assault arena, the menu shows you the objectives before you start. A red fighter does each one, and below the buttons you read what the attackers and the defenders have to do. Click an objective to jump to it.
 
@@ -170,7 +170,7 @@ There are four kinds of objectives:
 |---|---|---|
 | **A gold ring**<br><img src="docs/objectives/ring.jpg" width="160" alt="A fighter stands in a gold ring that slowly fills up"> | Stand in it until the time is full. | Step into the ring too, or shoot them. |
 | **Switches, winches, valves or levers**<br><img src="docs/objectives/switch.jpg" width="160" alt="A fighter stands next to a valve"> | Stand next to each one for a few seconds, in any order. | Shoot them away from it. |
-| **A lock, chain, door or coffin**<br><img src="docs/objectives/lock.jpg" width="160" alt="A fighter shoots at one of the two chains of a gate"> | Shoot it until it breaks. | Shoot them before they can aim. |
+| **A lock, chain, door, coffin or terminal**<br><img src="docs/objectives/lock.jpg" width="160" alt="A fighter shoots at one of the two chains of a gate"> | Shoot it until it breaks. | Shoot them before they can aim. |
 | **A charge, a keg or powder**<br><img src="docs/objectives/charge.jpg" width="160" alt="A fighter runs to a powder keg in a small gold ring"> | Run through it to pick it up, and carry it to the ring at the target. It is put down there. Stay in the ring with your team for 8 seconds, then get away, because it explodes 4 seconds later. | Shoot the carrier, or step into the ring too. |
 
 **More about the charge**
@@ -315,6 +315,7 @@ Open **Multiplayer**. On the right you see open matches, and you can join one st
 - Click **Join** and you are in, also when the match has already started.
 - **A lock** means that the match asks for a code. You get it from the host.
 - Is a match full? Then you can **Watch**.
+- Matches on your own network are at the top, under **On your network**. More about them under [Play on your own network](#play-on-your-own-network).
 
 **Did you get an invite link?** Open it, choose your name and fighter, and click **Join**. If you play from the ZIP, paste the link under **Got an invite?**.
 
@@ -329,6 +330,7 @@ Open **Multiplayer**. On the right you see open matches, and you can join one st
    | **Public** | Yes | Everybody |
    | **Public with a code** | Yes, with a lock | Whoever knows your code, or has your link |
    | **Private** | No | Only whoever has your link |
+   | **Local network** | No. Only people on your network see it | Everybody on [your network](#play-on-your-own-network), or whoever has your link |
 
 2. Choose the arena and the rules, and open the lobby.
 3. Click **Copy the link** and send it to your friends. It is the same link for everybody.
@@ -341,16 +343,43 @@ Open **Multiplayer**. On the right you see open matches, and you can join one st
 | ![The page to host a match: public, public with a code or private](docs/host.jpg) | ![The lobby, with the invite link, the two teams and the chat](docs/lobby.jpg) |
 
 - **Ask me first:** you decide about everybody who wants to join. During the match you see the question under **Players** in the menu.
-- **Change:** make your match public or private, also while you are in the lobby.
+- **Change:** choose again who can join, also while you are in the lobby.
 - **Remove:** takes a player out of the match. They can't come back into it with the same browser.
 - **New link:** the old link stops working. Whoever is in stays in.
 - If you leave, another player becomes the host, and the link keeps working.
 - Bots fill the empty places. In the team modes you can also choose **Humans versus bots**: all people in one team.
 - Until the match starts, everybody can change between playing and watching.
 
+### Play on your own network
+
+For a match at home, at work or at a LAN party. The others find it by themselves, without a link.
+
+1. The host chooses **Local network** under **Who can join?** and opens the lobby.
+2. The others open **Multiplayer** or **Join a match**. The match is there, under **On your network**.
+
+**How does the game know who is on your network?** The invite server shows the match to everybody with the same internet address. At home that is everybody. A web page may not look around on your network by itself, so this needs internet for a moment. The match itself goes straight between your computers. If your network doesn't allow that, it goes over the invite server.
+
+**Do some people not see the match?** Then your network uses several internet addresses, as many companies do. Use a network code:
+
+1. The host clicks **Make a network code**. The game makes one, such as `tiger-7k2m9x`.
+2. The host clicks **Copy link with the code** and sends it to the others.
+3. They open the link and click **Save**. Or they type the code under **Network code** on the page **Join**.
+
+Everybody does this only once. The browser remembers the code, also for the next matches. **New code** replaces it, and people with the old code don't see your matches any more.
+
+![The page to host a match on the local network, with a network code](docs/local-network.jpg)
+
+- **Do you share your internet with strangers?** In a hotel, a student house or on a mobile network, somebody you don't know can have the same internet address and see your match. Turn on **Ask me first** in the lobby, or make the match private.
+- **Does your network keep its computers apart?** Guest Wi-Fi and some company networks do that. You can still play: the match then goes [over the server](#does-it-not-work), without voice.
+
+**No internet?** There are two ways:
+
+- **A phone:** share the internet of a phone with all computers (a hotspot). The match is then on the list again. The list uses very little data, and the match stays between the computers.
+- **By hand:** everybody starts the game from the [ZIP](#1-start), and all computers are on the same network. The host opens a lobby, clicks **Connect by hand** and copies an invite for each player. The player pastes it under **Got an invite?** and gives the reply code back. You can pass the codes on in a shared folder or on a USB stick.
+
 ### Your own invite server
 
-The game comes with a standard server for the list and the links. You don't have to do anything for it. If you want to be independent, you can [set up your own](server/README.md), also for free.
+The game comes with a standard server for the list, the links and the matches on your network. You don't have to do anything for it. If you want to be independent, you can [set up your own](server/README.md), also for free.
 
 Add it under **Options**, **Sound and more**, **Invite server**. The game tests the address and remembers it. The server you choose there is used for the matches you host. Under **Join** you see the public matches of all your servers.
 
@@ -360,12 +389,15 @@ If a link uses a server that you don't know, the game first shows you its addres
 
 ### Does it not work?
 
-- At home, everybody has to be on the same network, not on a guest Wi-Fi.
-- Over the internet it works with most home connections. Some company, school and mobile networks block it.
-- **Without the server:** if it doesn't answer, you can still let friends in by hand. In the lobby, click **Connect by hand** and **Copy an invite**. Your friend pastes that code under **Got an invite?** and sends you the reply code back. Paste it and click **Let them in**. One code is for one player.
+- At home, a direct connection needs everybody on the same network, not on a guest Wi-Fi.
+- **A match on your network is not in the list?** Somebody may use a VPN or mobile internet, or your network uses several internet addresses. Use a [network code](#play-on-your-own-network), or send the invite link.
+- Over the internet the computers connect directly with most home connections. If a network blocks that, the game tries the invite server by itself after a few seconds. In the lobby it then says "over the server" next to that player. They have no voice, but they can chat.
+- **"There is no direct line to the host, and the free time over the server is used up for today":** try again the next day (the count starts again at midnight UTC), or use another network. A direct connection always works.
+- **"Cannot reach the invite server":** the network, a firewall or a security program may be blocking it. Playing at work or at school? Check first if it is allowed there.
+- **Without the server:** if the game can't reach it, you can still let friends in by hand. In the lobby, click **Connect by hand** and **Copy an invite**. Your friend pastes that code under **Got an invite?** and sends you the reply code back. Paste it and click **Let them in**. One code is for one player.
 - Does that not work at home either? The host and the player can fill in **My address at home** under **Help with connecting**, before they make the codes.
 
-> The computers of the players connect directly, so the other players can find out your internet address (IP address). In a public match these are people you don't know. If you don't want that, play a private match with people you trust. There is no protection against cheating.
+> Most computers connect directly, so the other players can find out your internet address (IP address). Players who cannot connect directly play over the invite server. It passes the match on and does not keep it. In a public match these are people you don't know. If you don't want that, play a private match with people you trust. There is no protection against cheating.
 
 ## 10. Talk and chat
 
@@ -409,7 +441,7 @@ Open the menu with **Esc**. There you see all players. For each teammate you set
 
 What you mute stays muted until you leave the match.
 
-> Voices go straight from computer to computer, just like the rest of the game. Nothing is recorded, and there is no server.
+> Voices go straight from computer to computer and never over a server. Nothing is recorded.
 
 ## 11. Watch a match
 
@@ -520,11 +552,13 @@ The two big switches turn off all voices or all chat. Below them you find:
 
 ![The Arenas tab](docs/arenas.jpg)
 
-There are two map packs. **Classics** has 12 arenas made after the ideas of well-known arenas of Unreal Tournament from 1999. They are not copies: each one has its own layout, look and name. The other 50 are in the map pack **Claude AI**. You can run to every flag without jumping. In the **Arenas** tab you can look around in each one before you play.
+There are two map packs. **Classics** has 12 arenas for everybody who played Unreal Tournament in 1999. You will recognise the kind of place and the way it plays. They are not copies: each one is built from nothing, with its own layout, look and name. The other 50 are in the map pack **Claude AI**. You can run to every flag without jumping. In the **Arenas** tab you can look around in each one before you play.
 
 ![The twelve arenas of the map pack Classics](docs/classics.jpg)
 
-Some floors in Classics move, and you can ride on them: the crane in Battery Row, the wheel of Sternwheel, and two baskets in Ballast. In Ballast everything also weighs less, so you jump further and fall more slowly.
+Some floors in Classics move, and you can ride on them. There are lifts in Rainwatch, Ceiling Zero, Sump Deck, In Transit, Thunderhold and Crush Depth. In Black Canvas a cargo floor goes down into the hold, and a basket goes up to the crow's nest. You can always take the stairs instead, except to the crow's nest and the tops of the towers in Thunderhold.
+
+In Coolant a tube takes you from the highest floor to a balcony above the red flag, and there is no way back through it. In Narrow Crown a portal behind each flag leads to a cave beside the hall.
 
 [Capture the flag (20)](#arenas-for-capture-the-flag) · [Team deathmatch (14)](#arenas-for-team-deathmatch) · [Deathmatch (14)](#arenas-for-deathmatch) · [Assault (14)](#arenas-for-assault)
 
@@ -533,7 +567,7 @@ Some floors in Classics move, and you can ride on them: the crane in Battery Row
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
 |---|---|:---:|
 | <img src="docs/arenas/slag.jpg" width="240" alt="Black Pour"> | **Black Pour**<br>The last cast was never finished. One ladle at each end is still pouring, and the channel down the middle of the hall has not cooled in thirty years. | 16 |
-| <img src="docs/arenas/dye.jpg" width="240" alt="Dyehouse"> | **Dyehouse**<br>They made one colour here, and nobody ever wrote down what went into it. The vats are still full, the cloth is still wet, and it does not wash out. Run the slanting gallery if you are fast, or the long bends if you are clever. | 16 |
+| <img src="docs/arenas/dye.jpg" width="240" alt="Coolant"> | **Coolant**<br>The plant has been running by itself for sixty years. Nobody knows what it powers, and nobody dares to switch it off. One flag stands in the middle of the coolant and the other on the highest floor. Mind the green. It is warm, and it is not water. | 16 |
 | <img src="docs/arenas/ember.jpg" width="240" alt="Emberline"> | **Emberline**<br>The last freight train stopped halfway across the fire and never moved again. Run through the wagons, over their roofs, or down on the black rock where one wrong jump is the end. | 16 |
 | <img src="docs/arenas/abbey.jpg" width="240" alt="Evensong"> | **Evensong**<br>Two abbeys on either side of one graveyard. The bells of both are still rung every evening, and nobody has ever seen who does it. | 16 |
 | <img src="docs/arenas/fair.jpg" width="240" alt="Fairweather"> | **Fairweather**<br>A weather station that stopped predicting and started deciding. Noon, evening and a night of rain pass over it in four minutes, and then it begins again. | 16 |
@@ -542,15 +576,15 @@ Some floors in Classics move, and you can ride on them: the crane in Battery Row
 | <img src="docs/arenas/lead.jpg" width="240" alt="Leadwater"> | **Leadwater**<br>A listening post on stilts in a marsh. It has rained here since the day it opened, and the men who were sent to listen heard nothing else. | 12 |
 | <img src="docs/arenas/sluice.jpg" width="240" alt="Long Sluice"> | **Long Sluice**<br>A canal city with its canal run dry. Two lock forts, 150 metres from flag to flag, and four lanes between them. | 16 |
 | <img src="docs/arenas/face.jpg" width="240" alt="Long Stare"> | **Long Stare**<br>Two towers on a rock in orbit. Two paths cross in the middle, both without cover, and somebody is always at a window. In each tower, [three portals go up and three come back down](#the-portals-in-long-stare). | 16 |
-| <img src="docs/arenas/polder.jpg" width="240" alt="Low Country"> | **Low Country**<br>Everything here lies below the sea, and this pumping station is the reason you can stand in it. The wheels have never stopped, not for one night. Behind each of them hangs a flag. Mind your voice: in fog, everybody sounds close. | 16 |
 | <img src="docs/arenas/metro.jpg" width="240" alt="Low Line"> | **Low Line**<br>Two stations of a metro line that is on no map. The lights still work and one train still runs, but it never stops here. | 16 |
 | <img src="docs/arenas/elder.jpg" width="240" alt="Nameless Choir"> | **Nameless Choir**<br>Whoever built this had six of everything and no use for daylight. The stones still hum, all on one note, and it stops when you listen. | 14 |
-| <img src="docs/arenas/ribs.jpg" width="240" alt="Ribcage"> | **Ribcage**<br>Whatever lay down here was longer than a street. The diggers counted ribs for a month, hung their lamps between them, and then one morning they all went home. The red flag is in its head. The blue one is at the other end. | 16 |
+| <img src="docs/arenas/tallow.jpg" width="240" alt="Narrow Crown"> | **Narrow Crown**<br>These halls are older than the stairs that lead to them. Whoever built them kept a lake of fire under the floor and laid the crown on a ledge above it, one foot wide. The builders are gone. The fire is not, and the crown is still there. | 14 |
+| <img src="docs/arenas/ribs.jpg" width="240" alt="Older Stone"> | **Older Stone**<br>Somebody built temples in the dark, a mile under a dead moon, and then left without a word. Nobody can read the signs. Everybody can read the bridges: they are narrow, they are old, and they are the only way over. | 16 |
+| <img src="docs/arenas/polder.jpg" width="240" alt="Rainwatch"> | **Rainwatch**<br>An outpost in a marsh, on the wettest world anybody ever claimed. The roof was never finished and the pumps never catch up. Soldiers who are sent here ask what they did wrong. Then they hear the rain, and after a week they stop hearing it. | 16 |
 | <img src="docs/arenas/rope.jpg" width="240" alt="Ropeway"> | **Ropeway**<br>One gorge, two monasteries dug into opposite corners, and a village that lives from the river between them. Take the cable car if you dare to stand still for that long. | 16 |
 | <img src="docs/arenas/runoff.jpg" width="240" alt="Runoff"> | **Runoff**<br>The plant still cools a reactor that was taken away years ago. The basins glow, the pumps hum, and each flag stands on an island that you can only reach over a bridge. | 14 |
 | <img src="docs/arenas/wreck.jpg" width="240" alt="Saltwreck"> | **Saltwreck**<br>The sea left this harbour and never came back. The lamps still burn. | 16 |
 | <img src="docs/arenas/ring.jpg" width="240" alt="Solstice Ring"> | **Solstice Ring**<br>An old observatory broken off its mountain, kept in the air by newer machines, under a sun that has stopped halfway through its eclipse. Two bases at the open ends of the ring, four ways between them. | 16 |
-| <img src="docs/arenas/tallow.jpg" width="240" alt="Tallow"> | **Tallow**<br>Ninety thousand candles a week, and not one of them was ever lit in here. The vat in the middle is still on the boil. Across it is the quickest way to the other side, in full light. Round it is the arcade, where nobody sees you, or who else is there. | 16 |
 | <img src="docs/arenas/dam.jpg" width="240" alt="Winterlock"> | **Winterlock**<br>A dam frozen solid between two stone keeps. Fight on the crest in the wind, among the generators inside the wall, on the open ice, or along the catwalk over the drop. | 16 |
 
 ### The portals in Long Stare
@@ -579,18 +613,18 @@ You start on any side of your tower, in the hall or on the first floor. Behind e
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
 |---|---|:---:|
-| <img src="docs/arenas/cells.jpg" width="240" alt="Battery Row"> | **Battery Row**<br>Every battery that anybody ever threw away ends up here, and is boiled until it gives back what it has left. The crane runs by itself. It carries a floor from one side to the other and has never checked whether somebody was standing on it. | 14 |
 | <img src="docs/arenas/bilge.jpg" width="240" alt="Bilge Nine"> | **Bilge Nine**<br>The lowest deck of a freighter that has not seen a harbour in eleven years. Whatever leaks out of the eight decks above comes together here, and it has begun to glow. | 14 |
 | <img src="docs/arenas/volt.jpg" width="240" alt="Blackstart"> | **Blackstart**<br>A power station that went dark years ago. Tonight somebody started one of the three machines, and the fire under the boiler is burning again. | 16 |
 | <img src="docs/arenas/pens.jpg" width="240" alt="Cold Harbour"> | **Cold Harbour**<br>A pen for two submarines under a metre of concrete. The water was let out years ago and the boats were left standing on their blocks. | 16 |
-| <img src="docs/arenas/letter.jpg" width="240" alt="Dead Letter"> | **Dead Letter**<br>Every letter without an address comes here, and the night shift reads all of them before they go into the machine. Some are for you. Six rooms on two floors, short corridors between them, and two chutes that only know one direction. | 12 |
 | <img src="docs/arenas/gaol.jpg" width="240" alt="Headcount"> | **Headcount**<br>A round prison, built so that one guard in the middle could see every cell. One Tuesday all the doors opened by themselves. | 16 |
 | <img src="docs/arenas/glass.jpg" width="240" alt="Hothouse"> | **Hothouse**<br>Somebody keeps the boilers of this palm house burning in the middle of a winter that will not end. Warm and green inside, blue and white outside, and only a pane of glass between you and whoever is watching. | 16 |
+| <img src="docs/arenas/letter.jpg" width="240" alt="In Transit"> | **In Transit**<br>It takes eleven minutes to bring new fighters to their first match. Somebody worked out that this is long enough for a match on the way. Two halls, three corridors that all meet in the middle, and nobody has ever made the whole trip in peace. | 10 |
 | <img src="docs/arenas/lantern.jpg" width="240" alt="Lantern Row"> | **Lantern Row**<br>A night market that grew under a monorail nobody ever repaired. Fight between the stalls, across the roofs, or up through the wagon that hangs from the broken line. | 16 |
-| <img src="docs/arenas/light.jpg" width="240" alt="Last Light"> | **Last Light**<br>The coast it was built for fell into the sea a century ago, and nobody told the keeper. He still lights the lamp every evening. It goes round and round over the empty water, and sometimes, for one second, over you. | 12 |
 | <img src="docs/arenas/quarry.jpg" width="240" alt="Palecut"> | **Palecut**<br>A marble quarry at noon. They cut it down in three great steps, began on a giant, and left before he had his second eye. | 16 |
 | <img src="docs/arenas/root.jpg" width="240" alt="Roothold"> | **Roothold**<br>The ground station of a dead space elevator. The cable still goes up out of sight, the glass has gone, and the forest has moved in. | 16 |
 | <img src="docs/arenas/storm.jpg" width="240" alt="Stormcrown"> | **Stormcrown**<br>Somebody lifted this castle off its hill, and it has hung above the same thunderstorm ever since. The rain falls on it from above and the lightning looks at it from below. | 14 |
+| <img src="docs/arenas/cells.jpg" width="240" alt="Sump Deck"> | **Sump Deck**<br>Nobody on board remembers what this deck was for. There is a pool in the middle that glows, there are three walkways over it, and there is a high ledge where somebody always lies in wait. The crew calls it the quiet deck, and never goes there. | 14 |
+| <img src="docs/arenas/light.jpg" width="240" alt="Thunderhold"> | **Thunderhold**<br>Somebody built a castle here, and then the ground went away. The rock stayed up, with the walls, the towers and the fires on it. Nobody knows who still lights them. The storm below has been going on ever since, and it is always hungry. | 14 |
 | <img src="docs/arenas/tide.jpg" width="240" alt="Tidegate"> | **Tidegate**<br>A black stone court that the sea took back, built round a gate that still works. Causeways cross the shallows, two covered terraces look down on them, and the gate throws you out on the other side. | 16 |
 | <img src="docs/arenas/vesper.jpg" width="240" alt="Vesper Station"> | **Vesper Station**<br>A stone cloister carried into orbit, garden and all. Steel hoops stand over the court, the sun throws hard black shadows through them, and the landing piers end in nothing. | 16 |
 
@@ -598,8 +632,9 @@ You start on any side of your tower, in the hall or on the first floor. Behind e
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
 |---|---|:---:|
-| <img src="docs/arenas/ballast.jpg" width="240" alt="Ballast"> | **Ballast**<br>Five balloons tied together, and a village that hangs under them. They left because of the taxes and never came down again. Up here everything weighs less, and that includes you. Jump, and you will have time to regret it. | 8 |
 | <img src="docs/arenas/bell.jpg" width="240" alt="Bellmaker"> | **Bellmaker**<br>An eight-sided foundry with one bell that is too big for any tower. It still hangs over the pit where it was cast, and the metal below it is still warm. | 8 |
+| <img src="docs/arenas/paddle.jpg" width="240" alt="Black Canvas"> | **Black Canvas**<br>A three-master with black sails and no port on her papers. Nobody has ever seen her crew, only her lanterns. The guns are run out, the captain's table is laid, and somebody keeps the basket to the crow's nest going all night long. | 10 |
+| <img src="docs/arenas/ballast.jpg" width="240" alt="Ceiling Zero"> | **Ceiling Zero**<br>The owner of the highest tower in the city never liked gardens. So the top three floors became this: steel, stairs, and a hole in the middle to look down. Guests come up by lift. The clouds come in by themselves. | 10 |
 | <img src="docs/arenas/core.jpg" width="240" alt="Core Temple"> | **Core Temple**<br>Somebody sank a reactor into the floor of a stepped stone hall and roofed it in steel. Two ramps, two open stairs, one gallery, and an open shaft in the middle that you do not want to be pushed into. | 8 |
 | <img src="docs/arenas/stacks.jpg" width="240" alt="Drowned Stacks"> | **Drowned Stacks**<br>A library that let the lake in. The water comes to your knees and slows you down, so the ones who live longest know the galleries. | 16 |
 | <img src="docs/arenas/cold.jpg" width="240" alt="Hookline"> | **Hookline**<br>A slaughterhouse on the night shift. Nobody works here any more, but the rail never stopped, and it still brings something round. | 8 |
@@ -608,7 +643,6 @@ You start on any side of your tower, in the hall or on the first floor. Behind e
 | <img src="docs/arenas/dome.jpg" width="240" alt="Meridian"> | **Meridian**<br>The astronomers left, the telescope did not. It still follows something across the slit in the dome, very slowly, and nobody has dared to look through it. | 14 |
 | <img src="docs/arenas/kiln.jpg" width="240" alt="Night Kiln"> | **Night Kiln**<br>A tile works that never stops, on three levels round a single furnace. The fire lights the floor, the arcades stay dark, and the lofts see everything except what is under them. | 12 |
 | <img src="docs/arenas/salt.jpg" width="240" alt="Saltbone"> | **Saltbone**<br>Four chapels cut out of the salt by miners, for the people who never came up again. Even the lamps are made of salt. | 6 |
-| <img src="docs/arenas/paddle.jpg" width="240" alt="Sternwheel"> | **Sternwheel**<br>She ran aground in the summer, with a full bar and forty card players aboard. Nobody ever stopped the engine. The wheel still turns, and if you stand on it, it will take you from the mud to the roof without asking for a ticket. | 10 |
 | <img src="docs/arenas/clock.jpg" width="240" alt="The Thirteenth Hour"> | **The Thirteenth Hour**<br>Inside a clock tower that counts one hour too many. The works still turn, and the gears are the floor: stand still and you end up somewhere else. | 16 |
 | <img src="docs/arenas/cistern.jpg" width="240" alt="Undertow"> | **Undertow**<br>A brick cistern under a city that has forgotten it. Two floors of arches stand in the dark water, and the drain in the middle still pulls. | 12 |
 | <img src="docs/arenas/roof.jpg" width="240" alt="Updraft"> | **Updraft**<br>Three roofs and a needle, three hundred metres above a city that never turns its lamps off. The air is thin and the gravity has been turned down, so a jump takes you further than you meant. | 8 |
@@ -617,10 +651,12 @@ You start on any side of your tower, in the hall or on the first floor. Behind e
 
 All Assault arenas are for up to 16 players.
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | The three objectives |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | The objectives |
 |---|---|---|
 | <img src="docs/arenas/rig.jpg" width="240" alt="Black Tide"> | **Black Tide**<br>The drill hit something four kilometres down, and it hit back. | 1. Valves: one on each side of the west yard<br>2. Pump hall: shoot both pressure locks beside the far gate<br>3. Drill: hold the floor under the derrick for 12 seconds |
 | <img src="docs/arenas/seal.jpg" width="240" alt="Break the Seal"> | **Break the Seal**<br>Somebody buried a reactor in this mountain and shut it behind a gate the size of a house. | 1. Cross the bridge: take the ring at the far side. Over the top, or up from the canyon floor<br>2. Break the seal: shoot it until it gives<br>3. Shut down the reactor: throw two switches, one on each side of it, in any order |
+| <img src="docs/arenas/gun.jpg" width="240" alt="Broadside"> | **Broadside**<br>She was sold for scrap in spring, and the scrap yard never got her. Now she lies at a quiet quay with her boilers warm and her guns turned to the town. The bar is still open. Finish your drink, cross the planks, and turn the guns the other way. | 1. Break the compressor: shoot it, below deck at the stern<br>2. Fire the guns: stand in the control room for 10 seconds |
+| <img src="docs/arenas/ice.jpg" width="240" alt="Crush Depth"> | **Crush Depth**<br>The company says the station is empty. The company also says there is no station. The boat puts you down on the sea floor, a hundred steps away, with a lamp and a gun. The way in is from below: two pools, and whoever is waiting beside them. | 1. Shut down the station: shoot all four terminals, in any order<br>2. Let the sea in: stand under the great pump for 10 seconds |
 | <img src="docs/arenas/freight.jpg" width="240" alt="Dawn Convoy"> | **Dawn Convoy**<br>Five harvest wagons, each as wide as a street, crossing a salt flat in the last dark before dawn. | 1. Get aboard: take the signal ring in the second wagon<br>2. Break the door locks: shoot two locks: one on the door inside, one on the roof<br>3. Stop the engine: hold the brake at the front for ten seconds |
 | <img src="docs/arenas/silo.jpg" width="240" alt="Dead Hand"> | **Dead Hand**<br>Nobody has answered this telephone for thirty years, and the missile was built to go off by itself when that happens. | 1. Blast door: throw a switch in both generator huts<br>2. Inner lock: carry the charge down the tunnels to the guard hall<br>3. Countdown: hold the console behind the missile for 12 seconds |
 | <img src="docs/arenas/mine.jpg" width="240" alt="Heartlode"> | **Heartlode**<br>The miners dug for silver and found something that was still growing. | 1. Cross the chasm: take the ring on the far side. By the bridge, the ore line, or the ledge below<br>2. Break the crystal: carry the blasting charge from the works to the passage<br>3. Silence the heart: hold the deck in front of the stone for twelve seconds |
@@ -628,10 +664,8 @@ All Assault arenas are for up to 16 players.
 | <img src="docs/arenas/widow.jpg" width="240" alt="Iron Widow"> | **Iron Widow**<br>The war ended without her. | 1. Quay: turn the winch below each crane<br>2. After deck: shoot both locks beside the armoured door<br>3. Bridge: hold it for 12 seconds |
 | <img src="docs/arenas/fort.jpg" width="240" alt="Lagoon Fort"> | **Lagoon Fort**<br>A white fort is sinking into a warm lagoon. | 1. Breach the wall: carry the powder keg from the beach to the gate. It is heavy, so stay together<br>2. Open the water gate: hold the winch, up on the left gallery<br>3. Take the bell room: hold the floor above the dock for fourteen seconds, under the bell |
 | <img src="docs/arenas/deep.jpg" width="240" alt="Lanternfish"> | **Lanternfish**<br>Three glass houses at the bottom of the sea, joined by glass passages. | 1. Dock: turn a wheel on each side of the boat<br>2. Garden: shoot both locks at the great lamp<br>3. Machine: carry the charge to the last house |
-| <img src="docs/arenas/gun.jpg" width="240" alt="Long Gun"> | **Long Gun**<br>It was built to hit a city on the other side of the mountains, and then the war was over by lunch. Nobody took the shell out. Tonight somebody has filled the boilers. Get into the tunnel, let the pressure out and take the control room before it says its one word. | 16 |
 | <img src="docs/arenas/ward.jpg" width="240" alt="Quiet Ward"> | **Quiet Ward**<br>All patients were moved out in one night, and all staff the night after. | 1. Washroom: hold the drain in the middle for 9 seconds<br>2. Power: pull a switch on both galleries of the ward<br>3. Laboratory: carry the charge down to what grew there |
 | <img src="docs/arenas/tomb.jpg" width="240" alt="Sunless King"> | **Sunless King**<br>He forbade the sun to look at him, so they buried him under a temple and buried the temple under the desert. | 1. Temple door: carry the powder in from the camp<br>2. The way down: pull a stone lever on both galleries<br>3. The coffin: shoot it until the seal breaks |
-| <img src="docs/arenas/ice.jpg" width="240" alt="Thin Ice"> | **Thin Ice**<br>They are drilling through three metres of ice and four hundred of water, for something that showed up on the radar in October. In November it moved. Now it knocks. Put out the lights of the village, get into the drill house and stop the drill. | 16 |
 | <img src="docs/arenas/keep.jpg" width="240" alt="Wolfgate"> | **Wolfgate**<br>The road up is snowed in, the wolves have the woods, and somebody has lit every fire in the castle. | 1. The gate: two chains, across the bridge<br>2. Portcullis: turn a winch on both walls of the yard<br>3. The pillar: carry the powder into the great hall |
 
 ## 14. Something doesn't work?
@@ -644,7 +678,7 @@ All Assault arenas are for up to 16 players.
 | There is no sound | Click once in the game. Browsers only allow sound after a click. Then look at the volume under **Sound and more** |
 | Double-clicking `index.html` doesn't start the game | Unzip the whole ZIP first, and keep all files in the same folder |
 | Nobody hears you | Look at your microphone at the top left of the match. Is it crossed out? Press **V**. If the menu says that your browser blocks the microphone, click the icon in front of the address of the page and allow it. Then test it under **Options**, **Voice and chat**, **Microphone** |
-| A player says "no voice" | There is no direct line between your two computers, for example because of a company network. You can still chat |
+| A player says "no voice" | There is no direct line between your two computers, for example because of a company network, or because one of you plays over the server. You can still chat |
 | Your friend can't join | Check that you both have the same version number at the top right of the menu, and that the match is not full. If a link doesn't work any more, ask the host for the new one. See also the tips under [Play online](#does-it-not-work) |
 
 Chrome, Edge and Firefox were tested. Safari, phones and tablets were not.
