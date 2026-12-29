@@ -74,7 +74,7 @@ const GOALS = {
     const m = this.thing; m.visible = go && !!it && !['in', 'set'].includes(it.st) && !it.by?.me; if (m.visible) { const c = it.st === 'carry'; m.kind(!c, 1.4, c ? 3.1 : 2.3); m.position.copy(it.p); if (!c) m.position.y += .06; m.show(0, t); } // a ring of light round it wherever it lies
   },
   setGoals() { // once for every arena: the marks and the models
-    this.stages = stagesOf(this.sc); this.brks = []; this.props = []; this.ring = new T.Group(); this.ring.visible = false; this.sc.add(this.ring); this.marks = [0, 1, 2].map(() => sign(SPOTC)); this.thing = sign(SPOTC); this.ring.add(...this.marks, this.thing);
+    this.stages = stagesOf(this.sc); this.brks = []; this.props = []; this.ring = new T.Group(); this.ring.visible = false; this.sc.add(this.ring); this.marks = [0, 1, 2, 3].map(() => sign(SPOTC)); this.thing = sign(SPOTC); this.ring.add(...this.marks, this.thing);
     this.stages.forEach((s, i) => { if (s.item) { s.thing = MODEL[s.kind](); s.thing.visible = false; this.sc.add(s.thing); } else if (s.kind) for (const q of s.pts) { if (q.bare) continue; const o = MODEL[s.kind](), e = { s: i, i: q.i, o, at: 0 }; o.position.copy(q.p); o.rotation.y = q.f || 0; o.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); this.sc.add(o); if (o.size) { const [w, h, d] = o.size, c = Math.abs(Math.cos(q.f || 0)) > .7, x = c ? w : d, z = c ? d : w, g = new T.BoxGeometry(x, h, z).toNonIndexed(); g.translate(q.p.x, q.p.y + h / 2, q.p.z); Object.assign(e, { p: q.p.clone().setY(q.p.y + h / 2), d: [x / 2, h / 2, z / 2], tree: new T.MeshBVH(new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(g.attributes.position.array.slice(), 3))) }); } this.props.push(e); } });
   },
   // --- computer players

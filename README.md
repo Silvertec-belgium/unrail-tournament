@@ -1,6 +1,6 @@
 # UNR[AI]L TOURNAMENT
 
-A free arena shooter that runs in your browser. Play against bots or online with friends, in 62 arenas and four modes, with normal weapons or instagib. This is version 1.5.
+A free arena shooter that runs in your browser. Play against bots or online with friends, in 62 arenas and four modes, with normal weapons or instagib. This is version 1.6.
 
 ### [▶ Play UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/)
 
@@ -29,8 +29,8 @@ A free arena shooter that runs in your browser. Play against bots or online with
 | ![A glass house at the bottom of the sea](docs/arena-lanternfish.jpg) | ![A castle in the snow at night](docs/arena-wolfgate.jpg) |
 | **Stormcrown** | **Last Curtain** |
 | ![A castle that floats above a thunderstorm](docs/arena-stormcrown.jpg) | ![A theatre with red seats and a stage](docs/arena-last-curtain.jpg) |
-| **Last Light** | **Ballast** |
-| ![A lighthouse on a rock in the sea, in the rain](docs/arena-last-light.jpg) | ![Five balloons above the clouds, with wooden decks and rope bridges under them](docs/arena-ballast.jpg) |
+| **Thunderhold** | **Ceiling Zero** |
+| ![A castle on a rock that floats above a purple storm](docs/arena-thunderhold.jpg) | ![The top of a skyscraper at night, above a city full of lights](docs/arena-ceiling-zero.jpg) |
 
 The user guide shows [all 62 arenas](USER-GUIDE.md#13-all-62-arenas).
 
@@ -120,7 +120,7 @@ You can change all keys, and choose between QWERTY, AZERTY and QWERTZ.
 | **Capture the flag** | Bring the enemy flag home while your own flag is on its stand. The first team with 3 flags wins |
 | **Team deathmatch** | Red against blue. The first team with 50 kills wins |
 | **Deathmatch** | Everyone alone. The first player with 30 kills wins |
-| **Assault** | Take three objectives against the clock. Then the sides change |
+| **Assault** | Take the objectives against the clock. Then the sides change |
 
 These are the standard rules. You can [change them](USER-GUIDE.md#rules).
 
