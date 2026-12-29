@@ -72,6 +72,7 @@ class Links {
   stop() { const L = [...this.L.values(), ...this.open.values()]; for (const l of this.L.values()) if (l.ok) { this.out(l, 'h', { t: 'bye' }); l.post?.(); } this.L.clear(); this.open.clear(); for (const l of L) { l.dead = 1; setTimeout(() => this.shut(l), 300); } } // the goodbye needs a moment to leave
   out(l, k, o) { try { if (k === 's' && l.s.bufferedAmount > 32768) return true; l[k].send(typeof o === 'string' ? o : JSON.stringify(o)); return true; } catch { return false; } }
   ping(l) { this.out(l, 's', { t: 'p', n: Math.round(performance.now() * 10) / 10 }); }
-  pings() { for (const l of [...this.L.values()]) if (l.ok) { if (performance.now() - l.at > (l.id === NET.boss && MEET.tkt ? 5500 : 14000)) this.lost(l); else this.ping(l); } }
+  // a direct line that is silent for 5.5 s is replaced by one over the server. Not while arenas load: then a computer can stand still for a moment. A line over the server has nothing to go back to, so it waits longer
+  pings() { for (const l of [...this.L.values()]) if (l.ok) { if (performance.now() - l.at > (l.id === NET.boss && MEET.tkt && !l.rl && !NET.game?.gate ? 5500 : 14000)) this.lost(l); else this.ping(l); } }
   send(k, ids, s) { const rest = []; for (const id of ids) { const l = this.L.get(id); if (!l?.ok || !this.out(l, k, s)) rest.push(id); } return rest; } // returns who has no direct line
 }
