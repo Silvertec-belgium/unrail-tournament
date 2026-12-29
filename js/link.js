@@ -23,12 +23,12 @@ const card = { // a connection description as one short piece of text
 };
 const gathered = pc => new Promise(r => { if (pc.iceGatheringState === 'complete') return r(); const t = setTimeout(r, 3000); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); r(); } }); });
 class Links {
-  constructor(o) { Object.assign(this, o); this.L = new Map(); this.open = new Map(); this.tr = {}; } // o: me, tell(id, signal), hear(message), hub(id, message), up(id), down(id)
+  constructor(o) { Object.assign(this, o); this.L = new Map(); this.open = new Map(); this.tr = {}; } // o: me, tell(id, signal), hear(message), hub(id, message), up(id), down(id, bye)
   blank(id) { return { id, pc: null, ok: false, ms: 0, tries: this.tr[id] || 0, ice: [], at: performance.now() }; }
   wire(l) {
     const pc = l.pc, chan = (k, id, o) => {
       const c = l[k] = pc.createDataChannel(k, { negotiated: true, id, ...o }); c.onopen = () => { if (l.ok || l.dead || !['s', 'e', 'h'].every(q => l[q].readyState === 'open') || this.L.get(l.id) !== l) return; l.ok = true; l.at = performance.now(); this.tr[l.id] = 0; this.ping(l); this.up(l.id); if (this.L.get(l.id) === l) VOX.join(l); }; c.onclose = () => this.lost(l);
-      c.onmessage = e => { if (typeof e.data !== 'string' || e.data.length > 65536 || this.L.get(l.id) !== l) return; l.at = performance.now(); let m; try { m = JSON.parse(e.data); } catch { return; } if (!m || typeof m !== 'object') return; if (k === 'h') return m.t === 'bye' ? this.lost(l) : m.t === 'vx' ? VOX.got(l, m) : this.hub(l.id, m); if (m.t === 'p') return void this.out(l, 's', { t: 'q', n: m.n }); if (m.t === 'q') { const d = performance.now() - num(m.n, 0, 1e12); if (d >= 0 && d < 5000) l.ms = l.ms ? l.ms * .7 + d * .3 : Math.max(.1, d); return; } if (m.t === 's' || m.t === 'e') { m.i = l.id; this.hear(m); } };
+      c.onmessage = e => { if (typeof e.data !== 'string' || e.data.length > 65536 || this.L.get(l.id) !== l) return; l.at = performance.now(); let m; try { m = JSON.parse(e.data); } catch { return; } if (!m || typeof m !== 'object') return; if (k === 'h') return m.t === 'bye' ? this.lost(l, 1) : m.t === 'vx' ? VOX.got(l, m) : this.hub(l.id, m); if (m.t === 'p') return void this.out(l, 's', { t: 'q', n: m.n }); if (m.t === 'q') { const d = performance.now() - num(m.n, 0, 1e12); if (d >= 0 && d < 5000) l.ms = l.ms ? l.ms * .7 + d * .3 : Math.max(.1, d); return; } if (m.t === 's' || m.t === 'e') { m.i = l.id; this.hear(m); } };
     }; chan('s', 1, { ordered: false, maxRetransmits: 0 }); chan('e', 2); chan('h', 3);
     pc.onconnectionstatechange = () => { if (pc.connectionState === 'closed' || (pc.connectionState === 'failed' && (l.ok || !l.hand))) this.lost(l); };
   }
@@ -55,7 +55,8 @@ class Links {
     } catch { }
   }
   async late(l) { for (const c of l.ice.splice(0)) try { await l.pc.addIceCandidate(c); } catch { } }
-  lost(l) { if (this.L.get(l.id) !== l || l.dead) return; const id = l.id; if (l.ok || l.hand) { this.drop(id); return this.down(id); } l.dead = 1; if (l.first && l.tries < 4) { this.tr[id] = l.tries + 1; l.t = setTimeout(() => { if (this.L.get(id) === l) { this.drop(id); this.make(id); } }, 1500 * (l.tries + 1)); } }
+  // bye: the other side said that it leaves. Without that the line just went dead
+  lost(l, bye) { if (this.L.get(l.id) !== l || l.dead) return; const id = l.id; if (l.ok || l.hand) { this.drop(id); return this.down(id, bye); } l.dead = 1; if (l.first && l.tries < 4) { this.tr[id] = l.tries + 1; l.t = setTimeout(() => { if (this.L.get(id) === l) { this.drop(id); this.make(id); } }, 1500 * (l.tries + 1)); } }
   shut(l) { l.ok = false; l.dead = 1; clearTimeout(l.t); try { l.pc?.close(); } catch { } }
   drop(id) { const l = this.L.get(id); if (l) { this.L.delete(id); this.shut(l); } }
   stop() { const L = [...this.L.values(), ...this.open.values()]; for (const l of this.L.values()) if (l.ok) this.out(l, 'h', { t: 'bye' }); this.L.clear(); this.open.clear(); for (const l of L) { l.dead = 1; setTimeout(() => this.shut(l), 300); } } // the goodbye needs a moment to leave

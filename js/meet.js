@@ -3,16 +3,20 @@
 const HOME_SERVER = 'unrail.silvertec-belgium.workers.dev'; // the address of the standard server. There is no key or password behind it. Empty: a version of the game without one
 const PAGE = 'https://silvertec-belgium.github.io/unrail-tournament/'; // where an invite link of a downloaded copy goes
 const MEET = {
-  own: [], pick: 0, kind: 'pub', pw: '', ask: false, tk: '', H: null, J: null, next: null, eyes: new Map(), draw() { }, ui() { }, // door.js fills in the last two
-  saved() { return { own: this.own, pick: this.pick, kind: this.kind, pw: this.pw, ask: this.ask, tk: this.tk }; },
+  own: [], pick: 0, kind: 'pub', pw: '', net: '', ask: false, tk: '', H: null, J: null, next: null, eyes: new Map(), draw() { }, ui() { }, // door.js fills in the last two
+  saved() { return { own: this.own, pick: this.pick, kind: this.kind, pw: this.pw, net: this.net, ask: this.ask, tk: this.tk }; },
   load(o) {
-    if (!o || typeof o !== 'object') return; if (Array.isArray(o.own)) this.own = o.own.slice(0, 12).map(s => ({ n: txt(s?.n, 24), u: this.addr(s?.u) })).filter(s => s.u); this.pick = num(o.pick, 0, this.own.length) | 0; if (['pub', 'code', 'priv'].includes(o.kind)) this.kind = o.kind; this.pw = txt(o.pw, 24); this.ask = !!o.ask; if (/^[a-z0-9]{24}$/.test(o.tk)) this.tk = o.tk;
+    if (!o || typeof o !== 'object') return; if (Array.isArray(o.own)) this.own = o.own.slice(0, 12).map(s => ({ n: txt(s?.n, 24), u: this.addr(s?.u) })).filter(s => s.u); this.pick = num(o.pick, 0, this.own.length) | 0; if (['pub', 'code', 'priv', 'lan'].includes(o.kind)) this.kind = o.kind; this.net = this.netOf(o.net); this.pw = txt(o.pw, 24); this.ask = !!o.ask; if (/^[a-z0-9]{24}$/.test(o.tk)) this.tk = o.tk;
   },
   // --- servers
   get all() { return [{ n: 'Standard server', u: HOME_SERVER, std: 1 }, ...this.own].filter(s => s.u); },
   get server() { return this.pick ? this.own[this.pick - 1] : HOME_SERVER ? this.all[0] : null; },
   named(u) { return this.all.find(s => s.u === u)?.n || u; },
   addr(s) { const m = /^(?:(?:wss?|https?):\/\/)?([a-z0-9](?:[a-z0-9.-]{0,120}[a-z0-9])?(?::\d{2,5})?)(?:\/.*)?$/i.exec(String(s ?? '').trim()); return m ? m[1].toLowerCase() : ''; },
+  // --- the network code. The server shows a match "On your network" to everybody with the same internet address. Who has another address needs the same code once
+  netOf(s) { return /(?:^|[^a-z])([a-z]{3,8}-[a-z2-9]{6})(?![a-z0-9])/i.exec(String(s ?? ''))?.[1].toLowerCase() || ''; },
+  newNet() { const w = 'amber anvil badger beacon birch cedar cobalt comet copper coral delta ember falcon flint forge granite harbor hazel iron jade kestrel lantern lynx maple marble nickel onyx otter pepper quartz raven river rocket saddle silver spruce tiger timber tundra velvet walnut willow zinc'.split(' '); return w[crypto.getRandomValues(new Uint32Array(1))[0] % w.length] + '-' + word(6); },
+  setNet(s) { this.net = s; save(); if (this.H) { this.H.net = undefined; this.tell(); } for (const e of this.eyes.values()) if (e.st === 'on') e.l.say({ t: 'net', net: s }); this.draw(); },
   // a server in a link of somebody else has to be an ordinary place on the internet: not a number, not this computer, nothing at home
   far(u) { return /^([a-z0-9-]+\.)+[a-z]{2,24}(:\d{2,5})?$/.test(u) && !/\.(local|localhost|internal|intranet|lan|home|corp|private|arpa|test|invalid)(:\d+)?$/.test(u); },
   url(u, p, web) { const here = /^(localhost|127\.0\.0\.1)(:|$)/.test(u); return `${web ? 'http' : 'ws'}${here ? '' : 's'}://${u}/v1/${p}`; },
@@ -33,19 +37,21 @@ const MEET = {
   get v() { return CARD.slice(0, -1); },
 
   // --- the link
-  link(h = this.H) { const b = /^http/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin + location.pathname.replace(/index\.html$/, '') : PAGE; return h?.code ? `${b}#join/${h.id}-${h.code}${h.u === HOME_SERVER ? '' : '@' + h.u}` : ''; },
+  get base() { return /^http/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin + location.pathname.replace(/index\.html$/, '') : PAGE; },
+  get netLink() { return `${this.base}#net/${this.net}`; },
+  link(h = this.H) { return h?.code ? `${this.base}#join/${h.id}-${h.code}${h.u === HOME_SERVER ? '' : '@' + h.u}` : ''; },
   // finds an invite in whatever was pasted
   find(s) { const m = /(?:#join\/|^\s*)([a-z2-9]{5})-?([a-z2-9]{6})(?:@([a-z0-9.:-]{3,130}))?(?![a-z0-9@-])/i.exec(String(s)); if (!m) return null; const u = m[3] ? this.addr(m[3].replace(/[.:-]+$/, '')) : HOME_SERVER; return { id: m[1].toLowerCase(), code: m[2].toLowerCase(), u }; },
 
   // --- the host
   info() { const h = NET.hub, c = h?.cfg; if (!c) return null; return { name: c.name, nick: h.who.get(h.me)?.name || NET.nick, m: c.m, map: c.map, ig: c.ig ? 1 : 0, vs: c.vs ? 1 : 0, lim: c.lim, min: c.min, n: h.players(), max: h.room, w: h.watchers(), on: h.on ? 1 : 0 }; },
-  set() { return { t: 'set', f: this.info(), kind: this.kind, ask: this.ask ? 1 : 0, ...(this.kind === 'code' ? { pw: this.pw } : {}) }; },
+  set() { return { t: 'set', f: this.info(), kind: this.kind, ask: this.ask ? 1 : 0, ...(this.kind === 'code' ? { pw: this.pw } : this.kind === 'lan' ? { net: this.H?.net ?? this.net } : {}) }; },
   // open the door: a new lobby on the server, or back to the one we had
   start(again) {
     const s = this.server; if (!again) this.halt(); if (!NET.hub || !s) return this.draw(); const h = this.H = again || { u: s.u, st: 'wait', G: new Map(), n: 0, id: '', code: '' }; h.l?.stop(); clearTimeout(h.t); h.st = h.key ? h.st : 'wait'; const mine = () => this.H === h;
     h.l = this.dial(h.u, h.key ? 'host/' + h.id : 'host', m => {
       if (!mine()) return; switch (m.t) {
-        case 'open': if (!/^[a-z2-9]{5}$/.test(m.id) || !/^[a-z2-9]{6}$/.test(m.code)) return; Object.assign(h, { id: m.id, code: m.code, key: String(m.key), heir: String(m.heir), st: 'on', n: 0, told: '' }); this.tell(); this.pass(); break;
+        case 'open': if (!/^[a-z2-9]{5}$/.test(m.id) || !/^[a-z2-9]{6}$/.test(m.code)) return; Object.assign(h, { id: m.id, code: m.code, key: String(m.key), heir: String(m.heir), st: 'on', poor: this.kind === 'lan' && !!m.kind && m.kind !== 'lan', /* a server of an older version does not know networks */ n: 0, told: '' }); this.tell(); this.pass(); break;
         case 'code': if (/^[a-z2-9]{6}$/.test(m.code)) h.code = m.code; this.pass(); break; case 'listed': h.full = !m.ok; break;
         case 'new': this.let(h, m); break; case 'ask': if (h.G.size < 40) h.G.set(m.g, { g: m.g, nm: txt(m.nm, 16) || 'Player', w: !!m.w, tok: m.tok, ask: 1 }); if (cur === 'match') call(`${txt(m.nm, 16) || 'Somebody'} wants to join`); break; case 'left': { const g = h.G.get(m.g); if (g && !g.i) h.G.delete(m.g); break; }
         case 'card': this.answer(h, m); break;
@@ -57,9 +63,9 @@ const MEET = {
   // the server hears of a change at most once in two seconds
   tell() { const h = this.H; if (!h) return; if (!NET.hub) return this.halt(); h.more = NET.hub.who.size > 1; this.pass(); if (h.st !== 'on' || h.q) return; const o = this.set(), s = JSON.stringify(o); if (s === h.told) return; h.told = s; h.l.say(o); h.q = setTimeout(() => { h.q = 0; this.tell(); }, 2000); },
   // whoever would take over the lobby gets what is needed to keep the same link
-  pass() { const h = this.H, k = NET.hub; if (!h?.key || !k) return; const c = [...k.who.values()].find(c => c.id !== k.me && c.send), s = c && JSON.stringify([c.id, h.heir, h.code, this.kind, this.pw, this.ask]); if (!c || h.to === s) return; h.to = s; c.send({ t: 'srv', u: h.u, id: h.id, code: h.code, key: h.heir, kind: this.kind, pw: this.kind === 'code' ? this.pw : '', ask: this.ask ? 1 : 0 }); },
-  got(m) { const u = this.addr(m.u); this.next = u && (this.all.some(s => s.u === u) || this.via === u) && /^[a-z2-9]{5}$/.test(m.id) && /^[a-z2-9]{24}$/.test(m.key) ? { u, id: m.id, code: String(m.code), key: m.key, kind: ['pub', 'code'].includes(m.kind) ? m.kind : 'priv', pw: txt(m.pw, 24), ask: !!m.ask } : null; },
-  heir() { const n = this.next; this.next = null; if (!n || !NET.hub) return; this.kind = n.kind; this.pw = n.pw; this.ask = n.ask; this.H = null; this.start({ u: n.u, st: 'back', G: new Map(), n: 0, id: n.id, code: n.code, key: n.key }); },
+  pass() { const h = this.H, k = NET.hub; if (!h?.key || !k) return; const c = [...k.who.values()].find(c => c.id !== k.me && c.send), s = c && JSON.stringify([c.id, h.heir, h.code, this.kind, this.pw, h.net ?? this.net, this.ask]); if (!c || h.to === s) return; h.to = s; c.send({ t: 'srv', u: h.u, id: h.id, code: h.code, key: h.heir, kind: this.kind, pw: this.kind === 'code' ? this.pw : '', net: this.kind === 'lan' ? h.net ?? this.net : '', ask: this.ask ? 1 : 0 }); },
+  got(m) { const u = this.addr(m.u); this.next = u && (this.all.some(s => s.u === u) || this.via === u) && /^[a-z2-9]{5}$/.test(m.id) && /^[a-z2-9]{24}$/.test(m.key) ? { u, id: m.id, code: String(m.code), key: m.key, kind: ['pub', 'code', 'lan'].includes(m.kind) ? m.kind : 'priv', pw: txt(m.pw, 24), net: this.netOf(m.net), ask: !!m.ask } : null; },
+  heir() { const n = this.next; this.next = null; if (!n || !NET.hub) return; this.kind = n.kind; this.pw = n.pw; this.ask = n.ask; this.H = null; this.start({ u: n.u, net: n.net, st: 'back', G: new Map(), n: 0, id: n.id, code: n.code, key: n.key }); },
   async let(h, m) { // somebody may come in: make an invite for them
     const g = h.G.get(m.g) || { g: m.g, nm: txt(m.nm, 16) || 'Player', w: !!m.w, tok: m.tok }; g.ask = 0; h.G.set(m.g, g); const k = NET.hub; if (!k) return; if (g.w ? k.watchers() >= SEATS : k.players() >= k.room) { h.G.delete(g.g); return h.l.say({ t: 'no', g: g.g, why: g.w ? 'seats' : 'size' }); }
     try { const s = await NET.invite(); if (this.H === h) h.l.say({ t: 'card', g: g.g, s }); } catch (e) { console.warn(e); h.l.say({ t: 'no', g: g.g }); h.G.delete(g.g); }
@@ -78,7 +84,7 @@ const MEET = {
   leave() { const j = this.J; this.J = null; if (!j) return; clearTimeout(j.t); j.l?.stop(); if (j.card && !NET.game) NET.quit(); },
   fail(j, why, s) { clearTimeout(j.t); j.l?.stop(); if (j.card && !NET.game) NET.quit(); this.J = { ...j, st: 'bad', why, s, l: null, card: 0 }; this.draw(); },
   go(w, pw) { const j = this.J; if (!j) return; j.w = w ?? j.w; j.go = 1; if (pw !== undefined) j.pw = pw; j.st = 'in'; if (j.l?.up) this.beg(j); else this.knock(j); this.draw(); },
-  async beg(j) { const tok = await this.tok(j.u, j.id); if (this.J !== j) return; j.l.say({ t: 'in', v: this.v, nm: NET.nick, w: j.w ? 1 : 0, tok, ...(j.code ? { code: j.code } : j.pw !== undefined ? { pw: j.pw } : {}) }); },
+  async beg(j) { const tok = await this.tok(j.u, j.id); if (this.J !== j) return; j.l.say({ t: 'in', v: this.v, nm: NET.nick, w: j.w ? 1 : 0, tok, ...(j.code ? { code: j.code } : j.pw !== undefined ? { pw: j.pw } : {}), ...(this.net && !j.code ? { net: this.net } : {}) }); },
   knock(j) {
     if (!j.go) j.st = 'look'; j.l?.stop(); const mine = () => this.J === j; j.l = this.dial(j.u, 'join/' + j.id, async m => {
       if (!mine()) return; switch (m.t) {
@@ -95,11 +101,16 @@ const MEET = {
   // --- the list of public matches, open as long as you look at it
   watch(on) {
     if (!on) { for (const e of this.eyes.values()) { e.l?.stop(); clearTimeout(e.t); } this.eyes.clear(); return; } const S = this.all.map(s => s.u); for (const [u, e] of this.eyes) if (!S.includes(u)) { e.l?.stop(); clearTimeout(e.t); this.eyes.delete(u); }
-    for (const u of S) if (!this.eyes.has(u)) { const e = { u, st: 'wait', R: new Map(), n: 0 }; this.eyes.set(u, e); this.eye(e); }
+    for (const u of S) if (!this.eyes.has(u)) { const e = { u, st: 'wait', R: new Map(), X: new Map(), n: 0 }; this.eyes.set(u, e); this.eye(e); }
   },
   eye(e) {
-    const mine = () => this.eyes.get(e.u) === e, put = o => { const f = this.facts(o); if (!f || !/^[a-z2-9]{5}$/.test(o.id) || (e.R.size >= 600 && !e.R.has(o.id))) return; if (o.v !== this.v) { e.R.delete(o.id); return; } e.R.set(o.id, { ...f, id: o.id, u: e.u, lock: !!o.lock }); };
-    e.l = this.dial(e.u, 'list', m => { if (!mine()) return; if (m.t === 'all' && Array.isArray(m.l)) { e.R.clear(); e.st = 'on'; e.n = 0; m.l.slice(0, 600).forEach(o => o && put(o)); } else if (m.t === 'set' && m.o) put(m.o); else if (m.t === 'del') e.R.delete(m.id); else if (['no', 'down', 'cut'].includes(m.t)) { e.st = 'down'; e.R.clear(); e.t = setTimeout(() => mine() && this.eye(e), Math.min(60000, 4000 * 2 ** e.n++)); } this.draw(); });
+    const mine = () => this.eyes.get(e.u) === e, put = o => {
+      if (!/^[a-z2-9]{5}$/.test(o.id)) return; if (o.v !== this.v) { e.R.delete(o.id); const n = /^KT(\d{1,4})$/.exec(o.v)?.[1]; if (n && (e.X.size < 600 || e.X.has(o.id))) e.X.set(o.id, +n > +this.v.slice(2) ? 'new' : 'old'); return; } // looked at first: this version may not know the arenas of a newer one
+      e.X.delete(o.id); const f = this.facts(o); if (!f || (e.R.size >= 600 && !e.R.has(o.id))) return; e.R.set(o.id, { ...f, id: o.id, u: e.u, lock: !!o.lock, lan: !!o.lan });
+    };
+    e.l = this.dial(e.u, 'list', m => { if (!mine()) return; if (m.t === 'all' && Array.isArray(m.l)) { e.R.clear(); e.X.clear(); e.st = 'on'; e.n = 0; if (this.net) e.l.say({ t: 'net', net: this.net }); m.l.slice(0, 600).forEach(o => o && put(o)); } else if (m.t === 'set' && m.o) put(m.o); else if (m.t === 'del') { e.R.delete(m.id); e.X.delete(m.id); } else if (['no', 'down', 'cut'].includes(m.t)) { e.st = 'down'; e.R.clear(); e.X.clear(); e.t = setTimeout(() => mine() && this.eye(e), Math.min(60000, 4000 * 2 ** e.n++)); } this.draw(); });
   },
-  get rows() { return [...this.eyes.values()].flatMap(e => [...e.R.values()]); }
+  get rows() { return [...this.eyes.values()].flatMap(e => [...e.R.values()]); },
+  // public matches that run in a newer ('new') or an older ('old') version of the game: you cannot join them, but you should know that they are there
+  other(k) { return [...this.eyes.values()].reduce((n, e) => n + [...e.X.values()].filter(v => v === k).length, 0); }
 };

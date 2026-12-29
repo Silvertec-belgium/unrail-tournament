@@ -7,18 +7,22 @@ const NET = {
   state: 'wait', me: '', game: null, hub: null, boss: '', links: null, wait: null, sit: false, nick: '', home: '', early: {}, outs: new Set(), on: () => { }, say: () => { }, link: () => { },
   start() { this.state = window.RTCPeerConnection ? 'on' : 'none'; this.me = 'p' + word(9); beat(2000, () => this.pulse()); this.on(); addEventListener('pagehide', () => this.links?.stop()); addEventListener('beforeunload', e => { if (this.game?.P.length > 1) e.preventDefault(); }); },
   // every two seconds, also while the window is hidden
-  pulse() { const l = this.links; if (!l) return; l.pings(); l.nudge(); if (this.state === 'lost' && performance.now() - this.since > 25000) this.drop('The connection to the match was lost'); },
-  lines() { this.links = new Links({ me: this.me, tell: (to, d) => this.put({ t: 'sig', to, d }), hear: m => m.t === 's' ? this.game?.state(m) : this.game?.news(m), hub: (id, m) => this.talk(id, m), up: id => this.up(id), down: id => this.down(id) }); },
+  pulse() {
+    const l = this.links; if (!l) return; l.pings(); l.nudge(); if (this.wait && !this.game && !this.hub && l.L.get(this.boss)?.ok) this.put(this.hello()); // the lobby did not answer yet: say hello again
+    if (this.state === 'lost' && performance.now() - this.since > 25000) this.drop('The connection to the match was lost');
+  },
+  lines() { this.links = new Links({ me: this.me, tell: (to, d) => this.put({ t: 'sig', to, d }), hear: m => m.t === 's' ? this.game?.state(m) : this.game?.news(m), hub: (id, m) => this.talk(id, m), up: id => this.up(id), down: (id, bye) => this.down(id, bye) }); },
   put(o) { if (this.hub) { this.hub.got(this.me, JSON.parse(JSON.stringify(o))); return true; } const l = this.links?.L.get(this.boss); return !!l?.ok && this.links.out(l, 'h', o); }, // to the lobby
   hello(ar) { return { t: 'hi', nm: this.nick, f: RULE.f, ar, w: this.sit ? 1 : 0 }; },
   toMe(o) { const s = JSON.stringify(o); queueMicrotask(() => this.hub && this.got(JSON.parse(s))); },
-  to(id) { return o => { const l = this.links?.L.get(id); if (l?.ok && !(o.t === 's' && l.h.bufferedAmount > 65536)) this.links.out(l, 'h', o); }; },
+  // the channel of the lobby can be open a moment before the other two. Whoever says hello in that moment gets an answer too
+  to(id) { return o => { const l = this.links?.L.get(id); if (l?.h?.readyState === 'open' && !(o.t === 's' && l.h.bufferedAmount > 65536)) this.links.out(l, 'h', o); }; },
   talk(id, m) { // what comes in over a lobby line
     if (this.hub) { if (this.outs.has(id)) return; if (m.t !== 'hi') return this.hub.got(id, m); if (!this.hub.hi(id, m, this.to(id))) setTimeout(() => this.links?.drop(id), 1500); return; }
     if (id === this.boss) return this.got(m); if (m.t === 'hi') this.early[id] = m; // they already know that the host is gone, we do not yet
   },
   up(id) { if (this.hub) return this.link('up', id); if (id === this.boss) this.put(this.hello(this.game ? !!this.game.m : undefined)); },
-  down(id) { if (this.hub) { this.hub.gone(id); this.link('down', id); } else if (id === this.boss) { if (this.game) this.heir(); else { const w = this.wait; this.shut(); if (w) this.link('gone', id); } } this.on(); },
+  down(id, bye) { if (this.hub) { this.hub.gone(id); this.link('down', id); } else if (id === this.boss) { if (this.game) this.heir(); else { const w = this.wait; this.shut(); if (w) this.link(bye ? 'gone' : 'broke', id); } } this.on(); },
   // the page that ran the lobby is gone: the next player in the list takes the lobby over, and everybody says hello there
   heir() {
     const g = this.game, P = g.P.filter(p => p.id !== this.boss), n = P.find(p => p.me || this.links.L.get(p.id)?.ok); if (!n) return this.drop('The connection to the match was lost'); this.boss = n.id; this.state = 'lost'; this.since = performance.now(); if (!n.me) return void this.put(this.hello(!!g.m));
