@@ -42,13 +42,13 @@ function flightFit() {
   flightWords(k); if (narrow()) return; flightMid(); const r = e.getBoundingClientRect(), gap = flightNext().getBoundingClientRect().top - r.bottom; e.style.setProperty('--up', Math.max(0, Math.min(110 - gap, r.top - 66)) + 'px');
 }
 function flightShow() {
-  const a = MODES[RULE.g][3] === 'asl', m = MI[RULE.map]; $('play').classList.toggle('asl', a); if (!a) { FL.map = ''; return; } if (FL.map === m.k) return flightFit(); FL.map = m.k; FL.s = null; FL.u = FL.go = 0; $('asoc').innerHTML = ''; flightWords(0); flightFit();
+  const a = MODES[RULE.g][3] === 'asl' && !MP, m = MI[RULE.map]; $('play').classList.toggle('asl', a); if (!a) { FL.map = ''; return; } if (FL.map === m.k) return flightFit(); FL.map = m.k; FL.s = null; FL.u = FL.go = 0; $('asoc').innerHTML = ''; flightWords(0); flightFit();
   asset(`m_${m.k}.json`).then(u => fetch(u)).then(r => r.json()).then(j => { if (FL.map !== m.k) return; FL.s = j.stages; $('asoc').innerHTML = ['Start', ...j.stages.map(s => s.n)].map((n, i) => `<button type="button" data-v="${i}" aria-pressed="${!i}" title="${esc(n)}"><b>${i || n}</b>${i ? `<span>. ${esc(n)}</span>` : ''}<i></i></button>`).join(''); flightFit(); }).catch(console.warn);
 }
 $('asoc').onclick = e => { const b = e.target.closest('button'); if (!b) return; audio.play('tick'); FL.go = +b.dataset.v; flightWords(FL.go); if (FL.on) FL.u = flightAt(FL.go); else flightMark(0); };
 $('asop').onclick = () => { FL.stop = !FL.stop; $('asop').textContent = FL.stop ? 'Go on' : 'Pause'; audio.play('tick'); };
 const flightAt = k => k ? FL.all[FL.map].at[k - 1][0] : 0;
-const flightOn = () => cur === 'play' && FL.all?.[FL.map] && MODES[RULE.g][3] === 'asl' && match && match.game === 'asl' && match.mode === 'menu' && !match.net && !NET.game && !BN.on && scene === match.sc && scene.kk === FL.map;
+const flightOn = () => cur === 'play' && !MP && FL.all?.[FL.map] && MODES[RULE.g][3] === 'asl' && match && match.game === 'asl' && match.mode === 'menu' && !match.net && !NET.game && !BN.on && scene === match.sc && scene.kk === FL.map;
 const flightTime = () => { const f = FL.all[FL.map], k = f.at.filter(q => FL.u >= q[0]).length; return still.matches && k ? f.at[k - 1][2] : FL.u; }; // without movement it stands at each objective
 const flightScene = (f, t) => { let s = f.sc[0]; for (const q of f.sc) if (q.t <= t) s = q; return s; };
 const flightMix = (K, x) => { const N = K.length - 1; x = Math.max(0, Math.min(N, x)); const i = Math.min(N - 1, Math.floor(x)), u = x - i, a = K[Math.max(0, i - 1)], b = K[i], c = K[i + 1], d = K[Math.min(N, i + 2)]; return b.map((v, j) => v + .5 * u * (c[j] - a[j] + u * (2 * a[j] - 5 * v + 4 * c[j] - d[j] + u * (3 * (v - c[j]) + d[j] - a[j])))); }; // a smooth line through the points
