@@ -4,11 +4,42 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.6 (29 December 2026)
+
+**The eleven newest arenas of the map pack Classics are built again.** If you played Unreal Tournament in 1999, you should feel at home in them now: the kind of place, the way the rooms hang together and the light are much closer to the arenas you remember. They are still not copies. Each one is built from nothing, with its own layout and name. Long Stare stays as it is.
+
+![The twelve arenas of the map pack Classics](docs/classics.jpg)
+
+**Capture the flag**
+- **Coolant:** a power plant with two different ends. The red flag stands on an island in a ring of acid, the blue flag on the highest floor. A tube takes you from one to the other, but only in one direction.
+- **Rainwatch:** a wet outpost in a marsh, with two floors, thin bridges, four lifts, and a flag over the slime at each end.
+- **Older Stone:** two temples in a dark cave, with narrow bridges over the deep.
+- **Narrow Crown:** old brick halls with a lake of fire between them, and the best armour on a ledge one foot wide.
+
+**Team deathmatch**
+- **Sump Deck:** a ship with a pool of green slime in the middle, three walkways over it and a high ledge with a long view.
+- **In Transit:** a transport ship on its way through space, for small and fast matches.
+- **Thunderhold:** a castle on a rock that floats above a storm.
+
+**Deathmatch**
+- **Ceiling Zero:** the top of a skyscraper at night. Look down through the hole in the middle, but don't step in.
+- **Black Canvas:** a three-master at sea, from the hold up to the crow's nest.
+
+**Assault**
+- **Crush Depth:** a station on the sea floor. Shoot four terminals, then let the sea in.
+- **Broadside:** a warship at a quay. Break the compressor below deck, then take the control room and fire the guns.
+
+These two Assault arenas have two objectives instead of three, and new films at the end. As always, you reach every flag and every objective by running, without jumping.
+
+They replace Dyehouse, Low Country, Ribcage, Tallow, Battery Row, Dead Letter, Last Light, Ballast, Sternwheel, Thin Ice and Long Gun.
+
+You can't play online together with somebody who has 1.5 or older. Reload the page to get the new version.
+
 ## 1.5 (29 December 2026)
 
 **Eleven new arenas in the map pack Classics.** That makes 62 arenas in total. They follow the ideas of well-known arenas of Unreal Tournament from 1999, each with its own layout, look and name.
 
-![The twelve arenas of the map pack Classics](docs/classics.jpg)
+![The twelve arenas of the map pack Classics](docs/classics-1.5.jpg)
 
 **Capture the flag**
 - **Dyehouse:** two halls full of dye, joined by a slanting gallery and a long way round.
