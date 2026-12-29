@@ -52,7 +52,8 @@ class Room extends DurableObject {
   constructor(ctx, env) { super(ctx, env); ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('p', 'q')); this.pace = new WeakMap(); } // "p" is answered without waking up
   take(tag, me) { const [a, b] = Object.values(new WebSocketPair()); this.ctx.acceptWebSocket(b, [tag]); b.serializeAttachment(me); return [new Response(null, { status: 101, webSocket: a }), b]; }
   // nobody may keep the server busy: 40 messages in 10 seconds is far more than the game sends
-  calm(ws, most = 40) { const now = Date.now(), p = this.pace.get(ws) || { at: now, n: 0 }; if (now - p.at > 10e3) { p.at = now; p.n = 0; } p.n++; this.pace.set(ws, p); if (p.n <= most) return true; bye(ws, 'busy'); return false; }
+  // the relay has a count of its own: a match over it must not use up what the lobby may say
+  calm(ws, most = 40, pace = this.pace) { const now = Date.now(), p = pace.get(ws) || { at: now, n: 0 }; if (now - p.at > 10e3) { p.at = now; p.n = 0; } p.n++; pace.set(ws, p); if (p.n <= most) return true; bye(ws, 'busy'); return false; }
   alive(ws, born) { const a = this.ctx.getWebSocketAutoResponseTimestamp(ws)?.getTime() || born || 0; return Date.now() - a < 4 * MIN; }
   webSocketError(ws) { return this.webSocketClose(ws); }
 }
@@ -70,12 +71,13 @@ export class Lobby extends Room {
   }
   // --- the relay: a match for somebody whose network does not let the direct line through. "R" and then lines of text, which the server passes on without looking inside
   // from the host: the number of a guest and what is for them, by turns. To the host: the number of the guest, and what they said
+  // a second line from a guest is for the other guests on the relay ("G", who it is from, and the text). That saves the way over the host, and Cloudflare does not count what the server sends
   relay(ws, raw) {
-    const me = ws.deserializeAttachment(); if (raw.length > 262144 || !this.calm(ws, 450)) return; if (++this.frames >= 1000) this.pay().catch(e => console.warn('pay', e.message));
-    if (me?.rl) { const h = this.host(); if (h && raw.length < 32768) try { h.send(`R${me.g}\n${raw.slice(1)}`); } catch { } return; } if (!me?.in || ws !== this.host()) return;
+    const me = ws.deserializeAttachment(); if (raw.length > 262144 || !this.calm(ws, 450, this.busy)) return; if (++this.frames >= 1000) this.pay().catch(e => console.warn('pay', e.message));
+    if (me?.rl) { if (raw.length > 32767) return; const h = this.host(), n = raw.indexOf('\n'); if (h) try { h.send(`R${me.g}\n${n < 0 ? raw.slice(1) : raw.slice(1, n)}`); } catch { } if (n > 0 && me.fan) { const s = `G${me.i}\n${raw.slice(n + 1)}`; for (const w of this.ctx.getWebSockets('guest')) if (w !== ws && w.readyState === 1 && w.deserializeAttachment()?.rl) try { w.send(s); } catch { } } return; } if (!me?.in || ws !== this.host()) return;
     const L = raw.slice(1).split('\n'), G = new Map(this.ctx.getWebSockets('guest').map(w => [w.deserializeAttachment(), w]).filter(([a, w]) => a?.rl && w.readyState === 1).map(([a, w]) => ['' + a.g, w])); for (let i = 0; i + 1 < L.length; i += 2) try { G.get(L[i])?.send('R' + L[i + 1]); } catch { }
   }
-  frames = 0;
+  frames = 0; busy = new WeakMap();
   // the list keeps count for all matches together, so that the relay never eats what the list and the links need
   async pay() { const n = this.frames; this.frames = 0; if (await this.env.LIST.getByName('list').spend(n)) return true; for (const w of this.ctx.getWebSockets('guest')) if (w.deserializeAttachment()?.rl) bye(w, 'spent'); return false; }
   async plug(ws, me, o) { // a guest who was let in before asks for the relay
@@ -94,6 +96,7 @@ export class Lobby extends Room {
       case 'yes': { const g = to(), a = g?.deserializeAttachment(); if (!a || a.ok) return; g.serializeAttachment({ ...a, ok: 1, yes: 1 }); say(g, { t: 'soon', f: S.f, ...this.ticket(a.g) }); return say(ws, { t: 'new', g: a.g, nm: a.nm, w: a.w, tok: a.tok }); }
       case 'no': { const g = to(); if (g) bye(g, o.why === 'size' || o.why === 'seats' ? o.why : 'no'); return; }
       case 'out': { if (/^[a-z0-9]{16}$/.test(o.tok)) this.sql('INSERT OR REPLACE INTO bad VALUES (?, 1000000, ?)', 't' + o.tok, Date.now() + 864e5); const g = to(); this.ctx.storage.kv.delete('t' + int(o.g, 1, 1e9)); if (g) bye(g, 'out'); return; }
+      case 'rl': { const g = to(), a = g?.deserializeAttachment(); if (!a?.rl || a.i !== o.i) return; g.serializeAttachment({ ...a, fan: 1 }); return say(g, { t: 'fan' }); } // the host knows this player: they may talk to the others on the relay
       case 'end': return this.end('end');
     }
   }
@@ -112,7 +115,7 @@ export class Lobby extends Room {
     for (const w of this.ctx.getWebSockets('host')) if (w !== ws && w.deserializeAttachment()?.in) bye(w, 'other'); if (!own) { S.key = word(24); S.heir = word(24); S.own = me.who; } S.rl = o.rl ? 1 : 0; this.keep(); this.sit(ws, me);
     for (const w of this.ctx.getWebSockets('guest')) { const a = w.deserializeAttachment(); if (a?.g && !a.done) { a.ok = S.ask && !a.yes ? 0 : 1; w.serializeAttachment(a); say(ws, { t: a.ok ? 'new' : 'ask', g: a.g, nm: a.nm, w: a.w, tok: a.tok }); } } return this.tell(1);
   }
-  sit(ws, me) { ws.serializeAttachment({ ...me, in: 1, born: Date.now() }); const S = this.S; say(ws, { t: 'open', id: S.id, code: S.code, key: S.key, heir: S.heir, kind: S.kind, rl: 1 }); for (const w of this.ctx.getWebSockets('guest')) { const a = w.deserializeAttachment(); if (a?.rl && w.readyState === 1) { say(ws, { t: 'rl', g: a.g, i: a.i }); say(w, { t: 'rl' }); } } this.wake(5); }
+  sit(ws, me) { ws.serializeAttachment({ ...me, in: 1, born: Date.now() }); const S = this.S; say(ws, { t: 'open', id: S.id, code: S.code, key: S.key, heir: S.heir, kind: S.kind, rl: 2 }); for (const w of this.ctx.getWebSockets('guest')) { const a = w.deserializeAttachment(); if (a?.rl && w.readyState === 1) { say(ws, { t: 'rl', g: a.g, i: a.i }); say(w, { t: 'rl' }); } } this.wake(5); }
   // --- somebody at the door
   async knock(ws, me, o) {
     const S = this.S; if (!S) return bye(ws, 'gone'); if (o.t === 'rl') return me.g ? undefined : this.plug(ws, me, o);

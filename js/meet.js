@@ -25,7 +25,7 @@ const MEET = {
   dial(u, path, on) {
     let w, t, up = 0, end = 0; const l = { say: o => { try { if (w.readyState !== 1) return false; w.send(JSON.stringify(o)); return true; } catch { return false; } }, raw: s => { try { w.send(s); return true; } catch { return false; } }, stop() { end = 1; clearInterval(t); clearTimeout(slow); try { w.close(); } catch { } }, get up() { return !end && w.readyState === 1; } }, off = why => { if (end) return; l.stop(); on({ t: why }); }, slow = setTimeout(() => up || off('down'), 9000);
     try { w = new WebSocket(this.url(u, path)); } catch { setTimeout(() => off('down')); return l; } w.onopen = () => { up = 1; t = setInterval(() => { try { w.send('p'); } catch { } }, 45000); }; w.onclose = () => off(up ? 'cut' : 'down');
-    w.onmessage = e => { if (end || typeof e.data !== 'string' || e.data.length > 6e5 || e.data === 'q') return; if (e.data[0] === 'R') return on({ t: 'R', d: e.data.slice(1) }); let m; try { m = JSON.parse(e.data); } catch { return; } if (!m || typeof m !== 'object') return; if (m.t === 'no') l.stop(); on(m); }; return l;
+    w.onmessage = e => { if (end || typeof e.data !== 'string' || e.data.length > 6e5 || e.data === 'q') return; if (e.data[0] === 'R' || e.data[0] === 'G') return on({ t: e.data[0], d: e.data.slice(1) }); let m; try { m = JSON.parse(e.data); } catch { return; } if (!m || typeof m !== 'object') return; if (m.t === 'no') l.stop(); on(m); }; return l;
   },
   // what a server says about a match, checked: null if it makes no sense
   facts(o) {
@@ -51,7 +51,7 @@ const MEET = {
     const s = this.server; if (!again) this.halt(); if (!NET.hub || !s) return this.draw(); const h = this.H = again || { u: s.u, st: 'wait', G: new Map(), n: 0, id: '', code: '' }; h.l?.stop(); clearTimeout(h.t); h.st = h.key ? h.st : 'wait'; const mine = () => this.H === h;
     h.l = this.dial(h.u, h.key ? 'host/' + h.id : 'host', m => {
       if (!mine()) return; switch (m.t) {
-        case 'open': if (!/^[a-z2-9]{5}$/.test(m.id) || !/^[a-z2-9]{6}$/.test(m.code)) return; Object.assign(h, { rl: !!m.rl, id: m.id, code: m.code, key: String(m.key), heir: String(m.heir), st: 'on', poor: this.kind === 'lan' && !!m.kind && m.kind !== 'lan', /* a server of an older version does not know networks */ n: 0, told: '' }); this.tell(); this.pass(); break;
+        case 'open': if (!/^[a-z2-9]{5}$/.test(m.id) || !/^[a-z2-9]{6}$/.test(m.code)) return; Object.assign(h, { rl: !!m.rl, fan: m.rl > 1, id: m.id, code: m.code, key: String(m.key), heir: String(m.heir), st: 'on', poor: this.kind === 'lan' && !!m.kind && m.kind !== 'lan', /* a server of an older version does not know networks */ n: 0, told: '' }); this.tell(); this.pass(); break;
         case 'code': if (/^[a-z2-9]{6}$/.test(m.code)) h.code = m.code; this.pass(); break; case 'listed': h.full = !m.ok; break;
         case 'new': this.let(h, m); break; case 'ask': if (h.G.size < 40) h.G.set(m.g, { g: m.g, nm: txt(m.nm, 16) || 'Player', w: !!m.w, tok: m.tok, ask: 1 }); if (cur === 'match') call(`${txt(m.nm, 16) || 'Somebody'} wants to join`); break; case 'left': { const g = h.G.get(m.g); if (g && !g.i) h.G.delete(m.g); break; }
         case 'card': this.answer(h, m); break;
@@ -119,24 +119,33 @@ const MEET = {
 
 // The relay: for a player whose network does not let the direct line to the host through. The match then goes over the invite server, for that player only.
 const OVER = {
-  RATE: 15, WAIT: 7000, l: null, on: 0, n: 0,
-  begin() { if (this.on) return; this.on = 1; beat(1000 / this.RATE, () => this.post()); },
-  post() { const L = NET.links; if (!L) return; const F = L.far; if (!F.length) return; if (!NET.hub) return F.forEach(l => l.post()); const h = MEET.H; if (!h?.l?.up) return; let s = ''; for (const l of F) { l.out = t => { s += `${s ? '\n' : ''}${l.g}\n${t}`; }; l.post(); l.out = null; } if (s) { this.n++; h.l.raw('R' + s); } },
+  RATE: 15, GAP: 25, WAIT: 7000, l: null, on: 0, n: 0, at: 0, fan: 0, q: [],
+  // Cloudflare counts messages, so there are RATE a second. A shot, a hit or a death does not wait for that: it goes at once, with everything else that is ready, and the count starts again. GAP: milliseconds between two messages at least
+  begin() { if (this.on) return; this.on = 1; beat(1000 / 45, () => { const d = performance.now() - this.at; if (d >= 1000 / this.RATE - 8 || (this.hot && d >= this.GAP)) this.post(); }); },
+  // what bots shoot can wait for the next message: there is so much of it that it would eat the free time
+  urgent(m) { if (m.t !== 'e' || this.hot || !Array.isArray(m.e) || !m.e.some(e => e?.[0] === 'd' || /^p[a-z0-9]{9}$/.test(e?.[1]))) return; this.hot = 1; setTimeout(() => this.hot && this.post(), Math.max(0, this.GAP - performance.now() + this.at)); },
+  // Two players who both play over the server: what one of them does goes straight to the other, without the detour over the host. The server allows it as soon as the host has said who they are (fan). Returns who still has to get it from the host
+  wide(o, rest, P) {
+    if (!this.fan || !rest.length) return rest; const to = rest.filter(id => P.find(p => p.id === id)?.rl); if (!to.length) return rest; if (o.t === 's') this.q = this.q.filter(m => m.t !== 's'); this.q.push({ ...o, to }); this.urgent(o); return rest.filter(id => !to.includes(id));
+  },
+  fromPeer(d) { const i = d.indexOf('\n'), id = d.slice(0, i), L = NET.links; if (!L || id === NET.boss || id === NET.me || !NET.game?.P.some(p => p.id === id)) return; let q; try { q = JSON.parse(d.slice(i + 1)); } catch { return; } if (Array.isArray(q)) for (const m of q.slice(0, 400)) if (m && (m.t === 's' || m.t === 'e') && Array.isArray(m.to) && m.to.includes(NET.me)) { m.i = id; L.hear(m); } },
+  post() {
+    this.hot = 0; const L = NET.links; if (!L) return; const F = L.far; if (!F.length) return; this.at = performance.now(); if (!NET.hub) { const q = this.q; this.q = []; this.more = q.length && this.fan ? '\n' + JSON.stringify(q) : ''; F.forEach(l => l.post()); if (this.more && this.l) { this.n++; this.l.raw('R[]' + this.more); } this.more = ''; return; } const h = MEET.H; if (!h?.l?.up) return; let s = ''; for (const l of F) { l.out = t => { s += `${s ? '\n' : ''}${l.g}\n${t}`; }; l.post(); l.out = null; } if (s) { this.n++; h.l.raw('R' + s); } },
   // --- the host: one message for all relayed players together
-  guest(h, m) { const L = NET.links, g = h.G.get(m.g); if (!L || !NET.hub || !/^p[a-z0-9]{9}$/.test(m.i) || (g?.i && g.i !== m.i) || NET.outs.has(m.i)) return; this.begin(); const l = L.relay(m.i, t => l.out ? l.out(t) : h.l.raw(`R${m.g}\n${t}`)); l.g = m.g; h.G.set(m.g, { ...(g || { g: m.g }), i: m.i }); },
+  guest(h, m) { const L = NET.links, g = h.G.get(m.g); if (!L || !NET.hub || !/^p[a-z0-9]{9}$/.test(m.i) || (g?.i && g.i !== m.i) || NET.outs.has(m.i) || m.i === NET.me) return; this.begin(); const l = L.relay(m.i, t => l.out ? l.out(t) : h.l.raw(`R${m.g}\n${t}`)); l.g = m.g; h.G.set(m.g, { ...(g || { g: m.g }), i: m.i }); if (h.fan) h.l.say({ t: 'rl', g: m.g, i: m.i }); },
   fromGuest(h, d) { const i = d.indexOf('\n'), g = h.G.get(+d.slice(0, i)); if (g?.i) NET.links?.heard(g.i, d.slice(i + 1)); },
   // --- the player. next: the host is gone, wait at the server for the next one
   plug(next, n = 0) {
-    const t = MEET.tkt, L = NET.links; if (!t || !L || NET.hub) return false; if (this.l) { if (!next) return false; L.drop(NET.boss); return true; } this.begin(); let ok = 0;
+    const t = MEET.tkt, L = NET.links; if (!t || !L || NET.hub) return false; if (this.l) { if (!next) return false; L.drop(NET.boss); return true; } this.begin(); this.fan = 0; this.more = ''; let ok = 0;
     const c = this.l = MEET.dial(t.u, 'join/' + t.id, m => {
-      if (this.l !== c) return; if (m.t === 'R') return NET.links?.heard(NET.boss, m.d); if (m.t === 'lobby') return c.say({ t: 'rl', g: t.g, tk: t.tk, i: NET.me, next: next ? 1 : 0 });
-      if (m.t === 'rl') { ok = 1; NET.links?.relay(NET.boss, s => { this.n++; c.raw('R' + s); }); if (NET.game && !this.told) NET.say('No direct line. You play over the server now'); this.told = 1; }
+      if (this.l !== c) return; if (m.t === 'R') return NET.links?.heard(NET.boss, m.d); if (m.t === 'G') return this.fromPeer(m.d); if (m.t === 'fan') { this.fan = 1; return; } if (m.t === 'lobby') return c.say({ t: 'rl', g: t.g, tk: t.tk, i: NET.me, next: next ? 1 : 0 });
+      if (m.t === 'rl') { ok = 1; NET.links?.relay(NET.boss, s => { this.n++; c.raw('R' + s + this.more); this.more = ''; }); if (NET.game && !this.told) NET.say('No direct line. You play over the server now'); this.told = 1; }
       else if (['no', 'down', 'cut'].includes(m.t)) {
-        this.l = null; const l = NET.links; if (!l) return; if (ok) n = 0; if ((m.t !== 'no' || m.why === 'busy') && n < 3) return void setTimeout(() => NET.links === l && !this.l && this.plug(next, n + 1), 300 + 1200 * n); // the line to the server broke: try again
+        this.l = null; this.fan = 0; this.q = []; const l = NET.links; if (!l) return; if (ok) n = 0; if ((m.t !== 'no' || m.why === 'busy') && n < 3) return void setTimeout(() => NET.links === l && !this.l && this.plug(next, n + 1), 300 + 1200 * n); // the line to the server broke: try again
         l.drop(NET.boss); if (m.why === 'spent' && NET.game) return NET.drop(this.SPENT); if (NET.game && NET.state !== 'lost') NET.heir(); else if (!NET.game && MEET.J) MEET.fail(MEET.J, m.why === 'spent' ? 'spent' : 'line');
       }
     }); MEET.draw(); return true;
   },
   SPENT: 'There is no direct line to the host, and the free time over the server is used up for today. Try again tomorrow, or try another network.',
-  stop() { const c = this.l; this.l = null; this.told = 0; if (c) setTimeout(() => c.stop(), 200); }
+  stop() { const c = this.l; this.l = null; this.told = this.fan = 0; this.q = []; if (c) setTimeout(() => c.stop(), 200); }
 };

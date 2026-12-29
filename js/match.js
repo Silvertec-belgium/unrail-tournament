@@ -116,7 +116,11 @@ class Match {
   hurt(t, n, d, at, me, e = {}) {
     if (t.brk) { if (t.dead) return; this.fx.sparks(at, 0xff9040, 10, 6, .4); if (me.me) this.cb('mark', n); n = Math.min(n, 60); if (this.net && !this.net.host) this.net.ev(me, 'h', ['brk' + t.i, n, d]); else this.crack(n, t.i); return; }
     if (t.dead || t.gone) return; if (this.insta) n = 999; else if (me.bot && t.human) n *= LEVEL[this.level].dmg; this.fx.drops(at, d, n > 30 ? 40 : 12, 5, .7, .02); if (Math.random() < .3) this.fx.spatter(at, d, 1, 5); if (me.me) { this.cb('mark', n); t.hs = e.head === 2 ? this.t : -9; if (e.head) this.cb('head'); if (this.t - (this.ht || -9) > .07) { this.ht = this.t; audio.play('hit', n > 30 ? .5 : .3); } } if (!this.insta && this.t - (t.mt_ || -9) > .12) { t.mt_ = this.t; this.hear('meat', at, .7, 40); if (!t.me && n < t.hp && this.t - (t.ow || -9) > .7) { t.ow = this.t; this.cry(t, 'ow', .75); } }
-    if (this.net && !this.net.mine(t)) { this.net.ev(me, 'h', [t.id, Math.round(n), d, e.fx || 0]); return; } this.wound(t, n, d, me, e.fx);
+    if (this.net && !this.net.mine(t)) { this.net.ev(me, 'h', [t.id, Math.round(n), d, e.fx || 0]); if (me.me) this.foresee(t, n, d, me); return; } this.wound(t, n, d, me, e.fx);
+  }
+  // Online the computer of t decides, and that answer takes a moment. If our shot is surely deadly we show the fall at once; the points, the words and the flag wait for the answer. fore: until when we wait for it. If it never comes, t stands up again (hear() in online.js)
+  foresee(t, n, d, me) {
+    if (this.phase !== 'play' || t.dead || t.gone || !this.hits(me, t) || (!this.insta && n - Math.min(t.ar || 0, n * .6) < t.hp)) return; const ms = +this.net.ping(t.id) || 400; t.fore = this.t + Math.min(2, .5 + ms * 2 / 1000); t.dead = 3; this.fell(t, me, d, this.insta || n >= 45);
   }
   // t is ours to decide about: armour takes six tenths, then health
   wound(t, n, d, me, fx = 0) { // fx: 3 a burst or a beam knocks, 4 a clap of air throws
@@ -125,9 +129,13 @@ class Match {
   }
   // t goes down. by: a fighter, or nothing for a fall
   down(t, by, d, n = 99, from) {
-    if (t.dead || this.phase === 'film' || this.phase === 'ready') return; if (t.hp > 0) t.hp = 0; t.ld = t.guide = t.lock = null; t.dead = this.game === 'ctf' ? 3.6 : this.game === 'asl' ? (t.team === this.as.atk ? 3 : 3.5) : t.me ? 2.2 : 2.6; t.de++; t.streak = t.chain = 0; const big = this.insta || n >= 45 || !by; if (!from) this.net?.ev(t, 'd', [by?.id || '', d || V(), big ? 1 : 0]);
+    const seen = from && t.dead; /* every death of theirs is told once, so it counts, also if we show them as dead already */ if ((t.dead && !seen) || this.phase === 'film' || this.phase === 'ready') return; t.fore = 0; if (t.hp > 0) t.hp = 0; t.ld = t.guide = t.lock = null; t.dead = this.game === 'ctf' ? 3.6 : this.game === 'asl' ? (t.team === this.as.atk ? 3 : 3.5) : t.me ? 2.2 : 2.6; t.de++; t.streak = t.chain = 0; const big = this.insta || n >= 45 || !by; if (!from) this.net?.ev(t, 'd', [by?.id || '', d || V(), big ? 1 : 0]);
     const foe = !!by && (by.none || this.foe(by, t)), carry = this.game === 'ctf' && (this.fl.A.by === t || this.fl.B.by === t); this.tally(t, by, foe, carry); if (this.host()) for (const k of 'AB') if (this.fl[k].by === t) this.drop(k); if (foe && !by.none && this.phase === 'play') { by.k++; by.streak = (by.streak || 0) + 1; by.chain = this.t - (by.lastKill ?? -99) < QUICK ? (by.chain || 0) + 1 : 1; by.lastKill = this.t; if (this.host() && !this.blood && this.all.reduce((s, b) => s + b.k, 0) === 1) { this.first(by, t); this.net?.ev(this.p, 'b', [by.id, t.id]); } this.blood = 1; if (by.me) this.cb('hit', { s: by.streak, c: by.chain, n: t.n, f: carry, h: this.t - (t.hs ?? -9) < 1 }); else { const a = fast(by.chain), b = spree(by.streak); if (a || b) this.cb('deed', { n: by.n, c: this.col(by), a, b, k: by.chain, s: by.streak }); } }
-    if (by?.me && !foe && by !== t) this.cb('hint', `You killed ${t.n}, your own teammate`); this.say(by === t ? 'Own blast' : by?.n || 'The drop', t.n, by ? this.col(by) : 'C', this.col(t), 1, by && by !== t && !by.none && (by.kw || by.wp) in WS ? by.kw || by.wp : '', !!(t.me || by?.me)); if (foe && !by.me && spree(by.streak)) this.say(by.n, spree(by.streak)[0], this.col(by), '', 2); this.dying(t, by, big); const dn = this.cam.getWorldPosition(V()).distanceTo(t.p), dir = d || V(0, .3, 0);
+    if (by?.me && !foe && by !== t) this.cb('hint', `You killed ${t.n}, your own teammate`); this.say(by === t ? 'Own blast' : by?.n || 'The drop', t.n, by ? this.col(by) : 'C', this.col(t), 1, by && by !== t && !by.none && (by.kw || by.wp) in WS ? by.kw || by.wp : '', !!(t.me || by?.me)); if (foe && !by.me && spree(by.streak)) this.say(by.n, spree(by.streak)[0], this.col(by), '', 2); if (!seen) this.fell(t, by, d, big);
+  }
+  // what you see and hear of a death
+  fell(t, by, d, big) {
+    this.dying(t, by, big); const dn = this.cam.getWorldPosition(V()).distanceTo(t.p), dir = d || V(0, .3, 0);
     if (t.me) { this.cb('dead', by === t ? 0 : by?.n); this.cb('blood', 1); return; } if (!t.a) return; if (big) { this.fx.burst(t.a.id, t.team, t.p, t.yaw + PI, dir, 1); t.a.o.visible = false; t.down = 0; } else { t.down = 1; t.front = dir.x * -Math.sin(t.yaw) + dir.z * -Math.cos(t.yaw) < 0; this.fx.drops(t.p.clone().add(V(0, 1.1, 0)), dir, 60, 6, .9, .024); this.fx.spatter(t.p.clone().add(V(0, 1.1, 0)), dir, 6, 5); } if (big && dn < 5 && this.mode !== 'menu' && !(this.spec && !this.w.eye)) this.cb('blood', .7 - dn / 8);
   }
   // What a death is worth. Only the host's page counts, everybody else gets the numbers from there. A fall or your own blast costs a point, and so does a teammate
