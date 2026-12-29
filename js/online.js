@@ -7,21 +7,26 @@ const NET = {
   state: 'wait', me: '', game: null, hub: null, boss: '', links: null, wait: null, sit: false, nick: '', home: '', early: {}, outs: new Set(), on: () => { }, say: () => { }, link: () => { },
   start() { this.state = window.RTCPeerConnection ? 'on' : 'none'; this.me = 'p' + word(9); beat(2000, () => this.pulse()); this.on(); addEventListener('pagehide', () => this.links?.stop()); addEventListener('beforeunload', e => { if (this.game?.P.length > 1) e.preventDefault(); }); },
   // every two seconds, also while the window is hidden
-  pulse() { const l = this.links; if (!l) return; l.pings(); l.nudge(); if (this.state === 'lost' && performance.now() - this.since > 25000) this.drop('The connection to the match was lost'); },
-  lines() { this.links = new Links({ me: this.me, tell: (to, d) => this.put({ t: 'sig', to, d }), hear: m => m.t === 's' ? this.game?.state(m) : this.game?.news(m), hub: (id, m) => this.talk(id, m), up: id => this.up(id), down: id => this.down(id) }); },
+  pulse() {
+    const l = this.links; if (!l) return; l.pings(); l.nudge(); if (this.wait && !this.game && !this.hub && l.L.get(this.boss)?.ok) this.put(this.hello()); // the lobby did not answer yet: say hello again
+    if (this.state === 'lost' && performance.now() - this.since > 25000) this.drop('The connection to the match was lost');
+  },
+  lines() { this.links = new Links({ me: this.me, tell: (to, d) => this.put({ t: 'sig', to, d }), hear: m => m.t === 's' ? this.game?.state(m) : this.game?.news(m), hub: (id, m) => this.talk(id, m), up: id => this.up(id), down: (id, bye, far) => this.down(id, bye, far) }); },
   put(o) { if (this.hub) { this.hub.got(this.me, JSON.parse(JSON.stringify(o))); return true; } const l = this.links?.L.get(this.boss); return !!l?.ok && this.links.out(l, 'h', o); }, // to the lobby
   hello(ar) { return { t: 'hi', nm: this.nick, f: RULE.f, ar, w: this.sit ? 1 : 0 }; },
   toMe(o) { const s = JSON.stringify(o); queueMicrotask(() => this.hub && this.got(JSON.parse(s))); },
-  to(id) { return o => { const l = this.links?.L.get(id); if (l?.ok && !(o.t === 's' && l.h.bufferedAmount > 65536)) this.links.out(l, 'h', o); }; },
+  // the channel of the lobby can be open a moment before the other two. Whoever says hello in that moment gets an answer too
+  to(id) { return o => { const l = this.links?.L.get(id); if (l?.h?.readyState === 'open' && !(o.t === 's' && l.h.bufferedAmount > 65536)) this.links.out(l, 'h', o); }; },
   talk(id, m) { // what comes in over a lobby line
     if (this.hub) { if (this.outs.has(id)) return; if (m.t !== 'hi') return this.hub.got(id, m); if (!this.hub.hi(id, m, this.to(id))) setTimeout(() => this.links?.drop(id), 1500); return; }
     if (id === this.boss) return this.got(m); if (m.t === 'hi') this.early[id] = m; // they already know that the host is gone, we do not yet
   },
   up(id) { if (this.hub) return this.link('up', id); if (id === this.boss) this.put(this.hello(this.game ? !!this.game.m : undefined)); },
-  down(id) { if (this.hub) { this.hub.gone(id); this.link('down', id); } else if (id === this.boss) { if (this.game) this.heir(); else { const w = this.wait; this.shut(); if (w) this.link('gone', id); } } this.on(); },
+  // bye: they said goodbye. far: it was a line over the server
+  down(id, bye, far) { if (this.hub) { if (!bye && !far && MEET.H?.rl) this.hub.hold(id); else this.hub.gone(id); this.link('down', id); } else if (id === this.boss && !bye && OVER.plug()) return this.on(); else if (id === this.boss) { if (this.game) this.heir(); else { const w = this.wait; this.shut(); if (w) this.link(bye ? 'gone' : 'broke', id); } } this.on(); },
   // the page that ran the lobby is gone: the next player in the list takes the lobby over, and everybody says hello there
   heir() {
-    const g = this.game, P = g.P.filter(p => p.id !== this.boss), n = P.find(p => p.me || this.links.L.get(p.id)?.ok); if (!n) return this.drop('The connection to the match was lost'); this.boss = n.id; this.state = 'lost'; this.since = performance.now(); if (!n.me) return void this.put(this.hello(!!g.m));
+    const g = this.game, far = !!MEET.tkt, P = g.P.filter(p => p.id !== this.boss).sort((a, b) => far ? a.rl - b.rl : 0), n = P.find(p => far || p.me || this.links.L.get(p.id)?.ok); if (!n) return this.drop('The connection to the match was lost'); this.boss = n.id; this.state = 'lost'; this.since = performance.now(); if (!n.me) { if (!this.put(this.hello(!!g.m)) && far) OVER.plug(1); return; } OVER.stop();
     this.hub = new HUB(this.me, g.cfg, { on: g.cfg.on, r: g.cfg.r, P, g: !!g.gate }); this.hub.hi(this.me, this.hello(!!g.m), o => this.toMe(o)); for (const [id, m] of Object.entries(this.early)) if (this.links.L.get(id)?.ok) this.hub.hi(id, m, this.to(id)); this.early = {}; this.link('heir');
   },
   got(m) {
@@ -40,7 +45,7 @@ const NET = {
   async enter(s) { // a player pastes an invite and gets a reply to send back
     const o = card.read(s, 'i'); if (o.err) return o; if (o.i === this.me) return { err: 'own' }; this.quit(); this.lines(); this.boss = o.i; const L = this.links; try { const r = await L.reply(o, this.nick, this.home); if (this.links !== L) return { err: 'cut' }; this.wait = { by: o.nm, reply: r }; this.on(); return this.wait; } catch (e) { console.warn(e); this.shut(); return { err: 'cut' }; }
   },
-  shut() { const l = this.links; this.links = null; this.hub?.stop(); this.hub = null; this.boss = ''; this.wait = null; this.early = {}; l?.stop(); if (this.state === 'lost') this.state = 'on'; },
+  shut() { OVER.stop(); const l = this.links; this.links = null; this.hub?.stop(); this.hub = null; this.boss = ''; this.wait = null; this.early = {}; l?.stop(); if (this.state === 'lost') this.state = 'on'; },
   quit() { if (this.game || this.links) this.drop(); },
   drop(why) { const g = this.game; this.game = null; g?.stop(); this.shut(); if (g) TALK.leave(); VOX.leave(); if (why) this.say(why); this.on(); }
 };
@@ -55,7 +60,7 @@ class Game {
   // the lobby says what the match is, who is in it, and who is the host
   take(d) {
     const c = d.cfg || {}, g = num(c.m, 0, 3) | 0, map = num(c.map, 0, MI.length - 1) | 0; if (!MI[map].g.includes(MODES[g][3])) return; const old = this.cfg, was = this.host;
-    this.P = (Array.isArray(d.p) ? d.p : []).slice(0, 16 + SEATS).map(p => ({ w: !!p.w, nx: p.nx === undefined ? undefined : !!p.nx, id: String(p.id), nm: txt(p.nm, 16) || 'Player', f: num(p.f, 0, FIGHT.length - 1) | 0, tm: p.tm === 'B' ? 'B' : 'A', a: !!p.a, ms: num(p.ms, 0, 999), rd: !!p.rd, ld: num(p.ld, 0, 100) | 0, me: p.id === NET.me, host: p.id === d.host })); this.boss = String(d.host); this.host = this.boss === NET.me; this.tm = this.team(NET.me); this.links?.sync(this.P.filter(p => !p.me).map(p => p.id));
+    this.P = (Array.isArray(d.p) ? d.p : []).slice(0, 16 + SEATS).map(p => ({ w: !!p.w, nx: p.nx === undefined ? undefined : !!p.nx, id: String(p.id), nm: txt(p.nm, 16) || 'Player', f: num(p.f, 0, FIGHT.length - 1) | 0, tm: p.tm === 'B' ? 'B' : 'A', a: !!p.a, ms: num(p.ms, 0, 999), rl: p.rl ? 1 : 0, rd: !!p.rd, ld: num(p.ld, 0, 100) | 0, me: p.id === NET.me, host: p.id === d.host })); this.boss = String(d.host); this.host = this.boss === NET.me; this.tm = this.team(NET.me); this.links?.sync(this.P.filter(p => !p.me).map(p => p.id));
     this.gate = d.g ? { s: d.g.s === 2 ? 2 : 1, end: d.g.l ? performance.now() + num(d.g.l, 0, 60000) : 0 } : null;
     this.cfg = { name: txt(c.name, 40), m: g, map, ig: !!c.ig, lvl: num(c.lvl, 0, 4) | 0, size: num(c.size, 2, 16) | 0, lim: num(c.lim, 0, 100, GOAL[MODES[g][3]]) | 0, min: num(c.min, 0, 60, LAW.min) | 0, ...lawFix(c), ls: arenasOf(c.ls), mixed: !!c.mixed, only: !!c.only, ff: !!c.ff, gl: c.gl !== false, tod: num(c.tod, 0, 4, 0) | 0, wx: num(c.wx, 0, 6, 0) | 0, vs: !!c.vs && MODES[g][3] !== 'dm', bt: num(c.bt, 0, 14) | 0, on: c.on ? 1 : 0, r: num(c.r, 0, 1e9) | 0 }; const m = this.m; if (m && m.p.id !== NET.me) m.p.id = NET.me;
     if (m && this.host && !was) { for (const b of m.bots) { b.path = null; b.goal = null; b.gone = 0; b.anch = null; if (b.wp !== 'verdict') { b.have.add(b.wp); if (WS[b.wp].most) b.mag = Math.max(b.mag, WS[b.wp].got); } } this.loose(); m.roles?.(); if (old) m.cb('note', 'You are the host now'); }
