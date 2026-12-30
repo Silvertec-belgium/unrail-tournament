@@ -11,7 +11,7 @@ const WATCH = {
     on = !!on; if (!!this.spec === on) return; const p = this.p; p.ld = p.guide = p.anchor = p.lock = null; if (this.fl && this.host()) { for (const k of 'AB') if (this.fl[k].by === p) this.drop(k); if (this.as.it?.by === p) this.lose(); } this.unhide();
     this.spec = on; p.gone = on ? 1 : 0; p.hp = 100; p.ar = 0; p.k = p.de = p.sc = p.cap = p.streak = p.chain = 0; p.v.set(0, 0, 0);
     if (on) { const c = this.cam.getWorldPosition(V()); this.w = { view: 'auto', p: c, v: V(), who: null, eye: null, speed: 1, dist: 4, d: 4, idle: 9, s: null, last: [], seen: new Map(), z: 1, hid: new Set(), box: this.space() }; this.hold.visible = false; this.fill.intensity = this.vl.intensity = 0; }
-    else { p.dead = 1; this.w = null; this.zoom_(1); if (this.own_ && p.fid !== this.own_) this.wear(this.own_); this.own_ = null; if (p.team === 'C') p.team = 'A'; this.tintHands(); } this.all = this.list();
+    else { p.dead = 1; this.w = null; this.zoom_(1); if (this.own_ && p.fid !== this.own_) this.wear(this.own_); this.own_ = null; if (!this.sides.includes(p.team)) p.team = 'A'; this.tintHands(); } this.all = this.list();
   },
   // alone: change between playing and watching in a running match. A bot takes your place, or gives you one
   swap(on) { this.sit(on); const had = new Set(this.bots); this.crew(Math.max(0, this.size - (on ? 0 : 1))); this.teams(); for (const b of this.bots) if (!had.has(b)) this.place(b); },
@@ -40,7 +40,7 @@ const WATCH = {
     if (v === 'free') { const d = this.cam.getWorldDirection(V()); this.yaw = Math.atan2(-d.x, -d.z); this.pitch = Math.asin(Math.max(-.99, Math.min(.99, d.y))); w.v.set(0, 0, 0); this.cam.getWorldPosition(w.p).clamp(w.box.min, w.box.max); this.bump(w.p); } if (v === 'auto') w.s = null; w.view = v; w.cut = 1; this.cb('seen');
   },
   fit_(b) { return !!b && this.all.includes(b) && !b.gone; },
-  crowd() { const l = this.all.filter(b => !b.gone); return this.game === 'dm' ? l : [...l.filter(b => b.team === 'A'), ...l.filter(b => b.team === 'B')]; }, // team by team, in the order of the score board
+  crowd() { const l = this.all.filter(b => !b.gone); return SOLO(this.game) ? l : [...this.sides].flatMap(k => l.filter(b => b.team === k)); }, // team by team, in the order of the score board
   next(d) { const l = this.crowd(), w = this.w; if (!l.length) return null; let i = l.indexOf(w.who); for (let n = 0; n < l.length; n++) { i = i < 0 ? d < 0 ? l.length - 1 : 0 : (i + (d || 1) + l.length) % l.length; if (!l[i].dead) break; } return l[i]; },
   key(a, on, rep) { // true: it was for the camera
     const w = this.w, k = this.keys; if (!w) return false; if (['fwd', 'back', 'left', 'right'].includes(a)) { k[a] = on; if (on && !rep && w.view !== 'free') this.view('free'); return true; }
@@ -67,12 +67,12 @@ const WATCH = {
   },
   // what somebody sees, with their own hands and weapon in the picture
   eyes(b, dt) {
-    const w = this.w, p = this.p, k = w.cut || w.was !== b ? 1 : 1 - Math.exp(-dt * 26); w.eye = w.was = b; this.zoom_(1); this.yaw = turnTo(this.yaw, b.yaw, k); this.pitch += ((b.pitch || 0) - this.pitch) * k; w.p.copy(b.p); w.p.y += 1.62 + (b.so || 0); this.put_(w.p, this.yaw, this.pitch + this.rec * .016); this.hide(b); this.own_ ??= p.fid;
+    const w = this.w, p = this.p, k = w.cut || w.was !== b ? 1 : 1 - Math.exp(-dt * 26); w.eye = w.was = b; this.zoom_(1); this.yaw = turnTo(this.yaw, b.yaw, k); this.pitch += ((b.pitch || 0) - this.pitch) * k; w.p.copy(b.p); w.p.y += (b.fake ? .4 : b.cr > .5 ? 1 : 1.62) + (b.so || 0); this.put_(w.p, this.yaw, this.pitch + this.rec * .016); this.hide(b); this.own_ ??= p.fid;
     p.v.copy(b.v); p.g = b.g; p.air = b.air; p.dead = 0; p.two = 0; if (p.team !== b.team || p.fid !== b.fid) { const id = b.fid; if (w.ask !== id) { w.ask = id; loadFighter(id, 0).then(() => { w.ask = ''; if (this.w === w && w.eye?.fid === id && p.fid !== id) { this.wear(id); this.tintHands(); } }, console.warn); } if (p.fid === b.fid) { p.team = b.team; this.tintHands(); w.ask = ''; } } if (b.wp !== p.wp) this.wield(b.wp); this.fill.intensity = p.fid === b.fid ? 2.2 : 0;
   },
   kicked(b) { if (this.w?.eye === b) this.rec = mode(b.wp, 0).cd > .3 ? 1 : .32; b.fired = this.t; }, // somebody shoots
   // a body is left out of the picture while the camera is inside it
-  hide(b) { this.w.hid.add(b); if (b.a) b.a.o.visible = false; b.bl.visible = false; },
+  hide(b) { this.w.hid.add(b); if (b.a) b.a.o.visible = false; if (b.bl) b.bl.visible = false; },
   unhide() { const h = this.w?.hid; if (!h?.size) return; for (const b of h) if (b.a && !(b.dead && !b.down)) b.a.o.visible = true; h.clear(); },
   near_(p) { for (const b of this.all) if (!b.gone && !b.dead && Math.hypot(b.p.x - p.x, b.p.z - p.z) < .95 && p.y > b.p.y - .4 && p.y < b.p.y + 2.3) this.hide(b); },
   // --- the camera that directs itself. It looks for whoever is worth watching, picks an angle that sees them, holds it for some seconds and cuts to another
@@ -81,7 +81,7 @@ const WATCH = {
     if (b.dead || b.gone) return -99; const w = this.w, t = this.t; let s = RND(0, 2) + (this.bearer(b) ? 6 : 0) + (t - (b.lastKill ?? -99) < 3 ? 3 : 0) + (t - (b.fired ?? -99) < 1.2 ? 1.5 : 0) + (t - (b.pain ?? -99) < 1.5 ? 1.5 : 0) + (b.human ? 2 : 0) + Math.min(2, (b.streak || 0) * .4) - 3.5 * Math.max(0, 1 - (t - (w.seen.get(b) ?? -99)) / 20);
     let n = 0; for (const o of this.all) if (!o.dead && !o.gone && this.foe(b, o)) { const d = o.p.distanceTo(b.p); if (d < 22) n = Math.max(n, 2.5 * (1 - d / 30)); } s += n; if (this.game === 'asl' && this.phase === 'play' && b.p.distanceTo(this.obj().p) < 16) s += 1.5; return s;
   },
-  star() { if (this.still) { const l = this.all.filter(b => !b.gone && !b.dead && (this.game === 'dm' ? b.id === this.win : !(this.win in this.score) || b.team === this.win)); if (l.length) return l.sort((a, b) => b.sc - a.sc)[0]; } let best = null, bs = -50; for (const b of this.all) { const s = this.worth(b); if (s > bs) { bs = s; best = b; } } return best; },
+  star() { if (this.still) { const l = this.all.filter(b => !b.gone && !b.dead && (SOLO(this.game) ? b.id === this.win : !(this.win in this.score) || b.team === this.win)); if (l.length) return l.sort((a, b) => b.sc - a.sc)[0]; } let best = null, bs = -50; for (const b of this.all) { const s = this.worth(b); if (s > bs) { bs = s; best = b; } } return best; },
   // a place for a camera beside the way of somebody, as at a sports match: it sees them now and a moment from now
   stand(b) {
     const G = this.graph, a = b.p.clone().add(V(0, 1.1, 0)), n = a.clone().addScaledVector(V(b.v.x, 0, b.v.z), 1.1), at = V(); let best = null, bs = -1e9; const L = []; for (let i = 0; i < G.n; i++) { const d = G.p[i].distanceTo(b.p); if (d > 6 && d < 17 && G.room[i] > .6) L.push(i); }

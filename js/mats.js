@@ -1,4 +1,5 @@
 // Shared materials, loaded from the tileable sheets in tex/.
+const mixin = (C, o) => Object.defineProperties(C.prototype, Object.getOwnPropertyDescriptors(o)); // adds methods to a class from another file, with its getters
 const T = THREE, PI = Math.PI, TAU = PI * 2, V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 const FINE = { glaze: 3, hexa: 1.6, brick: 1.4, lattice: 2, subway: 2, herring: 2, velvet: 2 }; // small patterns repeat more often
 // a picture from inside this file; the texture is there at once and fills in when the picture is unpacked
@@ -22,14 +23,15 @@ const KIT = {
 const pbr = (n, o = {}) => { const m = pbr0(n, o); if (m.metalnessMap && m.metalnessMap === m.roughnessMap && m.aoMap === m.roughnessMap) m.defines = { ...m.defines, ORM: '' }; return m; }, pbr0 = (n, o = {}) => new T.MeshStandardMaterial({ map: tx(n + '_c.jpg', 1), normalMap: tx(n + '_n.jpg'), roughnessMap: tx(n + '_o.jpg'), metalnessMap: tx(n + '_o.jpg'), aoMap: tx(n + '_o.jpg'), roughness: 1, metalness: 1, ...o });
 // An instagib shot has the same orange for everybody, so that a beam never tells which team fired it
 const SHOT = 0xff6a00, SILVER = 0xc4d2e0; // SILVER: the Tithe Rail, neutral for the same reason
-const TEAM = { A: 0xff2a14, B: 0x1e78ff, C: 0xffb020 }, COAT = { A: 0xb01208, B: 0x0c3fa8, C: 0xb87c0a };
+const TEAM = { A: 0xff2a14, B: 0x1e78ff, C: 0xffb020, G: 0x22d83c, Y: 0xffc21a }, COAT = { A: 0xb01208, B: 0x0c3fa8, C: 0xb87c0a, G: 0x0c7a1c, Y: 0xb88a04 };
 // The eyes come with a clear outer shell, painted as one plain spot in the corner of the picture. It would hide the iris, so it is left out
 function eyeball(id) { const m = new T.MeshStandardMaterial({ map: tx(EYES.includes(id) ? `eye_${id}_c.jpg` : 'eye_c.jpg', 1), roughness: .12, color: 0xcccccc }); m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'if(vMapUv.x>.855&&vMapUv.y>.855)discard;\n#include <map_fragment>'); }; m.customProgramCacheKey = () => 'eye'; return m; }
 const BTINT = { vane: 0x8a6c50, sable: 0x5a463c, ixia: 0x54605e, kate: 0x96583a };
 const EYES = ['vane', 'sable', 'ixia', 'kate', 'hallow', 'null', 'brannoch', 'teodor'], FEM = ['vane', 'sable', 'ixia', 'kate'];
 // The clothes that are dyed in the colour of the team, so that you see from afar and from behind who is with you. No glow. In Deathmatch everybody wears their own colours
-const DYE = { A: 0xd8200f, B: 0x1650d8 }, WORN = { vane: ['camo', 'canvas2'], null: ['white'], sable: ['coat'], brannoch: ['quilt'], ixia: ['coat', 'suit'], teodor: ['coat'], kate: ['canvas', 'mail'] };
+const DYE = { A: 0xd8200f, B: 0x1650d8, G: 0x129a28, Y: 0xe6a800 }, WORN = { vane: ['camo', 'canvas2'], null: ['white'], sable: ['coat'], brannoch: ['quilt'], ixia: ['coat', 'suit'], teodor: ['coat'], kate: ['canvas', 'mail'] };
 function fmats(id, team = 'A') {
+  if (BOSS[id]) { const m = fmats(BOSS[id].of, team); for (const k in m) { const q = m[k]; if (!q.color || q.isShaderMaterial) continue; if (/glow|hot|eye|lens|glass|visor/.test(k)) { q.color.set(0x000000); q.emissive?.set(0xffa21a); q.emissiveMap = null; q.emissiveIntensity = 5; } else if (/brass|gold|paint|white|scale|hazard|robe|scarf/.test(k)) { q.color.set(0xd9a03a); q.metalness = 1; q.roughness = .55; } else if (/steel|alloy|gun|suit|mail|skin/.test(k)) { q.color.set(0x24222a); q.metalness = 1; q.roughness = .5; } else { q.color.multiplyScalar(.16); } } return m; }
   const c = new T.Color(TEAM[team]);
   const s = pbr('sk_' + (SKIN[id] || id), { metalness: 0 }); if (FEM.includes(id)) s.normalScale.set(.45, .45); s.map.flipY = s.normalMap.flipY = s.roughnessMap.flipY = false;
   const card = (f, c = 0x40342c) => new T.MeshStandardMaterial({ map: tx(f, 1), alphaTest: .35, side: T.DoubleSide, roughness: .7, color: c });

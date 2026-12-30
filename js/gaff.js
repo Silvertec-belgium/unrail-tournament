@@ -9,7 +9,7 @@ Object.assign(Match.prototype, {
   // no anchor of b lies about any more, or without b: nobody's. Every computer does this for itself
   weigh(b) { for (const q of this.fx.sh || []) if (q.kind === 'anchor' && (!b || q.by === b)) q.end(); },
   // who may hit whose anchor: opponents. In Deathmatch your own shots count as well
-  prey(q, by) { return !!by && !!q.by && (this.game === 'dm' || by.team !== q.by.team); },
+  prey(q, by) { return !!by && !!q.by && (SOLO(this.game) || by.team !== q.by.team); },
   // the first body in the way of a flying anchor
   block_(b, o, d, len) { let r = null, l = len; for (const t of this.all) { if (t === b || t.dead || t.gone || t.me && this.mode === 'menu') continue; for (const h of [.3, .9, 1.5]) { const c = t.p.clone(); c.y += h; c.sub(o); const k = c.dot(d); if (k > 0 && k <= l + .4 && c.addScaledVector(d, -k).length() < .5) { l = Math.min(l, k); r = t; break; } } } return r; },
   // what arms.js asks about anchors, for a shot of b. real: this computer decides what it hits

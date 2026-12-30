@@ -1,6 +1,6 @@
 # UNR[AI]L TOURNAMENT
 
-A free arena shooter that runs in your browser. Play against bots or online with friends, in 100 arenas and five modes, with normal weapons or instagib. This is version 1.8.
+A free arena shooter that runs in your browser. Play against bots or online with friends, in 103 arenas and six modes, or climb the ladders of the tournament. With normal weapons or instagib. This is version 1.9.
 
 ### [▶ Play UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrail-tournament/)
 
@@ -12,7 +12,7 @@ A free arena shooter that runs in your browser. Play against bots or online with
 
 ## Gallery
 
-**Five modes, with or without instagib**
+**Six modes, with or without instagib**
 
 | Capture the flag | Team deathmatch |
 |---|---|
@@ -21,8 +21,10 @@ A free arena shooter that runs in your browser. Play against bots or online with
 | ![A Domination match: three points in the arena, and who holds them at the top of the screen](docs/match-domination.jpg) | ![Deathmatch above the city at night, in the arena Thin Air](docs/match-classics.jpg) |
 | **Assault** | **Instagib** |
 | ![Two red fighters set the powder keg at the sea wall of Lagoon Fort](docs/match-assault-powder.jpg) | ![Orange instagib shots in the arena Stormcrown](docs/match-instagib.jpg) |
+| **The tournament** | **Four teams** |
+| ![The tournament: the ladders at the top, the matches on the left, and the match you play next](docs/tournament.jpg) | ![Four teams in Team deathmatch: red, blue, green and gold](docs/match-four-teams.jpg) |
 
-**100 arenas, each built for its own mode**
+**103 arenas, each built for its own mode**
 
 | Ropeway | Sunless King |
 |---|---|
@@ -34,11 +36,21 @@ A free arena shooter that runs in your browser. Play against bots or online with
 | **Thunderhold** | **Ceiling Zero** |
 | ![A castle on a rock that floats above a purple storm](docs/arena-thunderhold.jpg) | ![The top of a skyscraper at night, above a city full of lights](docs/arena-ceiling-zero.jpg) |
 
-The user guide shows [all 100 arenas](USER-GUIDE.md#13-all-100-arenas).
+Swim and dive in the three newest ones:
+
+![The three new arenas: High Water, Blue Hole and Hold Your Breath](docs/water-1.9.jpg)
+
+The user guide shows [all 103 arenas](USER-GUIDE.md#13-all-103-arenas).
 
 **Choose the time of day and the weather**
 
 ![The arena Gristmoor at dawn, by day, in the snow and in a thunderstorm at night](docs/time-and-weather.jpg)
+
+**Modern, or as in 1999**
+
+| Modern HUD | Classic HUD |
+|---|---|
+| ![The Modern HUD in a match](docs/hud-modern.jpg) | ![The Classic HUD in the same match](docs/hud-classic.jpg) |
 
 **Choose a fighter, look at the weapons, or watch a match**
 
@@ -56,16 +68,21 @@ The user guide shows [all 100 arenas](USER-GUIDE.md#13-all-100-arenas).
 
 ## What is in it
 
-- 100 arenas: 24 for Capture the flag, 14 for Team deathmatch, 33 for Deathmatch, 10 for Domination and 19 for Assault. 50 of them are in the map pack Classics, for everybody who played Unreal Tournament in 1999
+- 103 arenas: 25 for Capture the flag, 14 for Team deathmatch, 35 for Deathmatch and Last man standing, 10 for Domination and 19 for Assault. 50 of them are in the map pack Classics, for everybody who played Unreal Tournament in 1999
 - 10 fighters and 13 weapons
-- Bots at five levels, from Noob to Godlike, who play as a team
-- Matches with up to 16 players
-- Your own [rules](USER-GUIDE.md#rules) for every mode: limits, rounds, sudden death, and a vote for the next arena
+- A tournament with seven ladders, 49 matches and a champion at the top
+- Bots at eight levels, from Noob to Godlike, who play as a team and follow your [orders](USER-GUIDE.md#orders-messages-and-gestures-the-wheel). Every fighter plays in their own way
+- Matches with up to 16 players in every arena, in two, three or four teams
+- A shield belt, triple damage, invisibility and jump boots
+- Swim, dive, crouch, and play dead
+- Your own [rules](USER-GUIDE.md#rules) for every mode: limits, rounds, sudden death, hardcore, game speed, five mutators, and a vote for the next arena
 - Online matches: choose one from the list of public matches, or invite everybody with one link
 - Matches on your own network: at home, at work or at a LAN party, the others [find them by themselves](USER-GUIDE.md#play-on-your-own-network)
 - Online matches start for everybody at the same time: click when you are ready, then 3, 2, 1
 - Team voice and chat, in the match and in the lobby, with a mute button for every player
 - Spectator mode with four views
+- A song of its own for every arena
+- A modern HUD, or a classic one as in 1999
 - Dawn, day, dusk and night, with sun, clouds, rain, thunderstorms, snow or fog
 - A test that finds the best graphics settings for your computer
 
@@ -75,7 +92,7 @@ The user guide shows [all 100 arenas](USER-GUIDE.md#13-all-100-arenas).
 
 ## Play on your own computer
 
-1. **[Download the game as a ZIP](https://github.com/Silvertec-belgium/unrail-tournament/archive/refs/heads/main.zip)** (about 250 MB). This is always the newest version, the same as in the browser.
+1. **[Download the game as a ZIP](https://github.com/Silvertec-belgium/unrail-tournament/archive/refs/heads/main.zip)** (about 450 MB). This is always the newest version, the same as in the browser.
 2. Unzip the whole file.
 3. Open the folder and double-click `index.html`.
 
@@ -109,10 +126,12 @@ This is the short version. The **[full user guide](USER-GUIDE.md)** explains eve
 | **Left** and **right mouse button** | Main fire and second fire |
 | **Space** | Jump |
 | **Tap a direction twice** | Dodge |
+| **C** and **F** | Crouch, and play dead |
 | **Mouse wheel**, or **1** to **9**, **0**, **-** and **=** | Choose a weapon |
 | **Tab** | Scoreboard |
 | **V** | Microphone off and on, in an online match |
-| **T**, **Enter** and **C** | Type to your team, type to everybody, and ready-made messages |
+| **Z** | The wheel: orders for your bots, ready-made messages and gestures |
+| **T** and **Enter** | Type to your team, and to everybody |
 | **Esc** | Menu |
 
 You can change all keys, and choose between QWERTY, AZERTY and QWERTZ.
@@ -122,6 +141,8 @@ You can change all keys, and choose between QWERTY, AZERTY and QWERTZ.
 | **Capture the flag** | Bring the enemy flag home while your own flag is on its stand. The first team with 3 flags wins |
 | **Team deathmatch** | Red against blue. The first team with 50 kills wins |
 | **Deathmatch** | Everyone alone. The first player with 30 kills wins |
+| **Last man standing** | Everybody has 10 lives. The last one left wins |
+| **Domination** | Hold the three points. The first team with 100 points wins |
 | **Assault** | Take the objectives against the clock. Then the sides change |
 
 These are the standard rules. You can [change them](USER-GUIDE.md#rules).

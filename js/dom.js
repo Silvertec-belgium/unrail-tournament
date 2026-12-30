@@ -19,7 +19,7 @@ Object.assign(Match.prototype, {
   dotsOf(k) { return this.dots.filter(q => q.own === k).length; },
   domin(dt) {
     if (this.game !== 'dom') return; for (const q of this.dots) q.o.show(this.t, dt, q.hot); if (this.phase !== 'play') return;
-    for (const q of this.dots) { let a = null, b = null; for (const f of this.all) if (!f.dead && !f.gone && !(f.me && this.mode === 'menu') && Math.hypot(f.p.x - q.p.x, f.p.z - q.p.z) < REACH && Math.abs(f.p.y - q.p.y) < 2.3) f.team === 'A' ? a ||= f : b ||= f; q.hot = a && b ? 1 : 0; const w = a && b ? null : a || b; if (w && w.team !== q.own && this.host()) this.took(q, w.team, w); }
+    for (const q of this.dots) { let a = null, b = null; for (const f of this.all) if (!f.dead && !f.gone && !f.fake && !(f.me && this.mode === 'menu') && Math.hypot(f.p.x - q.p.x, f.p.z - q.p.z) < REACH && Math.abs(f.p.y - q.p.y) < 2.3) f.team === 'A' ? a ||= f : b ||= f; q.hot = a && b ? 1 : 0; const w = a && b ? null : a || b; if (w && w.team !== q.own && this.host()) this.took(q, w.team, w); }
     if (!this.host() || this.mode === 'menu') return; for (const k of 'AB') { this.dacc[k] += dt * this.dotsOf(k) / HOLD; while (this.dacc[k] >= 1) { this.dacc[k]--; this.score[k]++; } }
   },
   took(q, k, b, quiet) {
@@ -30,9 +30,9 @@ Object.assign(Match.prototype, {
   dotsIn(l, quiet) { if (this.game === 'dom' && Array.isArray(l)) this.dots.forEach((q, i) => { const v = l[i]; if (!Array.isArray(v)) return; const k = v[0] === 'A' || v[0] === 'B' ? v[0] : ''; if (k !== q.own) this.took(q, k, v[1] ? this.net?.who(v[1]) : null, quiet); }); },
   // --- computer players. Now and then each side deals out the work: who takes which point, and who stays with one that is already ours
   dealDots(dt) {
-    if (this.game !== 'dom' || this.phase !== 'play' || (this.jobt = (this.jobt || 0) - dt) > 0) return; this.jobt = .8; const L = LEVEL[this.level], live = this.all.filter(b => !b.dead && !b.gone && !(b.me && this.mode === 'menu')), G = this.graph;
+    if (this.game !== 'dom' || this.phase !== 'play' || (this.jobt = (this.jobt || 0) - dt) > 0) return; this.jobt = .8; const L = this.lv, live = this.all.filter(b => !b.dead && !b.gone && !(b.me && this.mode === 'menu')), G = this.graph;
     for (const k of 'AB') {
-      const us = live.filter(b => b.team === k), M = us.filter(b => b.bot || (b.me && this.mode === 'auto')), left = new Set(M), foes = live.filter(b => b.team !== k), W = [], way = (b, q) => { const d = b.p.distanceTo(q.p) + Math.abs(b.p.y - q.p.y) * 2; return d - (b.dot === q ? 14 : 0); };
+      const us = live.filter(b => b.team === k), M = us.filter(b => b.bot && !b.order || (b.me && this.mode === 'auto')), left = new Set(M), foes = live.filter(b => b.team !== k && !b.fake), W = [], way = (b, q) => { const d = b.p.distanceTo(q.p) + Math.abs(b.p.y - q.p.y) * 2; return d - (b.dot === q ? 14 : 0); };
       for (const q of this.dots) { const f = foes.filter(e => e.p.distanceTo(q.p) < 14 && (e.sh < .8 || us.some(u => u.foe === e))).length, ours = us.filter(u => u.human && !M.includes(u) && u.p.distanceTo(q.p) < 9).length; W.push(q.own === k ? { q, job: 'hold', n: Math.max(0, (f ? Math.min(3, f + 1) : L.smart > .4 && M.length > 3 ? 1 : 0) - ours), v: f ? 2 : 0 } : { q, job: 'take', n: Math.max(1, 1 + Math.min(2, f) - ours), v: 1 }); }
       W.sort((a, b) => b.v - a.v); const give = (w, n) => { for (let i = 0; i < n && left.size; i++) { let best = null, bd = 1e9; for (const b of left) { const d = way(b, w.q); if (d < bd) { bd = d; best = b; } } left.delete(best); if (best.dot !== w.q || best.djob !== w.job) { best.dot = w.q; best.djob = w.job; if (Math.random() < L.team) best.gt = Math.min(best.gt, L.wake * RND(.2, .6)); } } };
       for (const w of W) give(w, w.n); const T_ = W.filter(w => w.job === 'take'); let i = 0; while (left.size) give(T_.length ? T_[i++ % T_.length] : W[i++ % W.length], 1); // the others go along, first of all to what is not ours yet

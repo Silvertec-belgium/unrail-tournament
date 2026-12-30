@@ -7,7 +7,7 @@ Everything you can do in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.githu
 1. [Start](#1-start)
 2. [Move, shoot and all other keys](#2-move-shoot-and-all-other-keys)
 3. [Choose a match](#3-choose-a-match)
-4. [The five modes and instagib](#4-the-five-modes-and-instagib)
+4. [The six modes, instagib and the tournament](#4-the-six-modes-instagib-and-the-tournament)
 5. [Weapons](#5-weapons)
 6. [Fighters](#6-fighters)
 7. [Bots](#7-bots)
@@ -16,7 +16,7 @@ Everything you can do in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.githu
 10. [Talk and chat](#10-talk-and-chat)
 11. [Watch a match](#11-watch-a-match)
 12. [Options: keys, mouse, graphics, HUD, sound and voice](#12-options-keys-mouse-graphics-hud-sound-and-voice)
-13. [All 100 arenas](#13-all-100-arenas)
+13. [All 103 arenas](#13-all-103-arenas)
 14. [Something doesn't work?](#14-something-doesnt-work)
 
 > **Adults only.** The game shows graphic blood and dismemberment. You can show less of it in the [options](#sound-and-more).
@@ -26,7 +26,7 @@ Everything you can do in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.githu
 There are two ways to play. You don't have to install anything and you don't need an account.
 
 - **In your browser:** open the [game](https://silvertec-belgium.github.io/unrail-tournament/) in a recent version of Chrome, Edge or Firefox. The first visit downloads about 40 MB. After that, each arena is downloaded when you pick it, usually a few MB.
-- **On your own computer:** [download the ZIP](https://github.com/Silvertec-belgium/unrail-tournament/archive/refs/heads/main.zip) (about 250 MB), unzip the whole file, and double-click `index.html` in the folder. Keep the folder together. It works without an internet connection. Big versions, such as 1.0, stay available under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases).
+- **On your own computer:** [download the ZIP](https://github.com/Silvertec-belgium/unrail-tournament/archive/refs/heads/main.zip) (about 450 MB), unzip the whole file, and double-click `index.html` in the folder. Keep the folder together. It works without an internet connection. Big versions, such as 1.0, stay available under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases).
 
 You need a keyboard, a mouse and a computer with a graphics card. Do you play on Windows? Then first [set your browser to "High performance"](#windows-set-your-browser-to-high-performance), so that it uses your strongest graphics card.
 
@@ -39,6 +39,7 @@ There are two start screens. The first two tabs at the top take you from one to 
 | ![The start screen Singleplayer, with the modes on the right and the fighters at the bottom](docs/start.jpg) | ![The start screen Multiplayer, with the open matches on the right](docs/multiplayer.jpg) |
 | **Play** starts a match against bots | **Host a match** starts an [online match](#9-play-online), for friends or for everybody |
 | **Spectate** lets you [watch](#11-watch-a-match) a match between bots | **Join a match** shows the whole list of public matches. On the right you can join one straight away, or paste an invite link |
+| **Tournament** opens the [ladders](#the-tournament) | |
 
 The other tabs at the top take you to the options, the match, the arenas, the weapons and the fighters. You can open them during a match too, under **Esc**. At the top right you see which version of the game you have.
 
@@ -50,29 +51,42 @@ The other tabs at the top take you to the options, the match, the arenas, the we
 | **Mouse** | Look around and aim |
 | **Left mouse button** | Main fire |
 | **Right mouse button** | Second fire |
-| **Space** | Jump |
+| **Space** | Jump, and swim up |
+| **C** | [Crouch](#crouch-walk-play-dead-and-swim), and swim down |
+| **Left Shift** | Walk without noise |
+| **F** | [Play dead](#crouch-walk-play-dead-and-swim). Press it again to stand up |
 | **Tap a direction twice** | Dodge: a fast jump to that side, from the ground |
 | **Mouse wheel** | Next or previous weapon. On a touchpad, one swipe is one weapon |
 | **1** to **9**, **0**, **-** and **=** | Choose a [weapon](#5-weapons) |
 | **Q** | The Gaff. Press it again to put it away |
 | **Tab** | Scoreboard |
-| **T**, **Enter**, **V** and **C** | [Talk and chat](#10-talk-and-chat) in an online match |
+| **Z**, or the middle mouse button | [The wheel](#orders-messages-and-gestures-the-wheel): orders for your bots, ready-made messages and gestures |
+| **U**, **I**, **O** and **P** | [Gestures](#orders-messages-and-gestures-the-wheel): wave, taunt, and two victory dances |
+| **T**, **Enter** and **V** | [Talk and chat](#10-talk-and-chat) in an online match |
 | **G** | Start the match without waiting, before an online match, only for the host |
 | **Esc** | Menu. Alone, the match pauses. Online, it goes on. In **Options**, **Esc** takes you back into the match. In [full screen](#full-screen), hold it to leave full screen |
 
 You can change every key in the [options](#keys), and choose between QWERTY, AZERTY and QWERTZ.
 
+### Crouch, walk, play dead and swim
+
+- **Crouch:** hold **C**. You are smaller and slower, you fit under low things, and nobody hears you.
+- **Walk:** hold **Left Shift**. You go at half speed and make no noise.
+- **Play dead:** press **F**. You fall down like somebody who was killed. Opponents and bots walk past, but a shot still hurts you. Press **F** again to stand up. That takes a moment, and you cannot shoot while you lie there.
+- **Swim:** in deep water you go where you look. **Space** takes you up and **C** takes you down. You have air for 20 seconds, and the screen shows how much is left. After that you lose health until you come up.
+- **Lava and slime:** they take your health bit by bit. Get out as fast as you can: near the edge you can pull yourself up.
+
 ## 3. Choose a match
 
 On the right side of **Singleplayer** you set up the match:
 
-- **Mode:** Capture the flag, Team deathmatch, Deathmatch, Assault or Domination. Most arenas belong to one mode. The ten for Domination also work for Team deathmatch and Deathmatch.
+- **Mode:** Capture the flag, Team deathmatch, Deathmatch, Assault, Domination or Last man standing. Most arenas belong to one mode. The ten for Domination also work for Team deathmatch and Deathmatch, and Last man standing uses the arenas for Deathmatch.
 - **Instagib:** on or off, in every mode.
 - **Arena:** click it to open the arena window. The arenas stand in alphabetical order. Search for a name or a word such as "snow", or show one map pack.
 - **Time of day and weather:** see below.
-- **Bots:** how good they are, from Noob to Godlike.
+- **Bots:** how good they are, in eight levels from Noob to Godlike.
 - **Rules:** how you win, what comes after the match, and how you play. See [Rules](#rules).
-- **Players:** up to 16, or fewer in a small arena. Bots fill all places.
+- **Players:** up to 16, in every arena. Every mode remembers its own number. The standard is 5 against 5 in the team modes and 10 players in Deathmatch. Below it you see for how many players the arena is ideal. That is only advice. Bots fill all places.
 
 | The arena window, with a search for "snow" | One arena, with its map and viewpoints |
 |---|---|
@@ -98,7 +112,11 @@ Click **Rules** to change them, for a match alone and for a match you host. Each
 
 | Rule | Modes | What you can choose | Standard |
 |---|---|---|---|
-| **Score limit** | All but Assault | 1 to 10 captures, 10 to 100 kills, 5 to 100 points in Deathmatch, 20 to 300 in Domination, or no limit | 3, 50, 30 and 100 |
+| **Players** | All | 2 to 16. Every mode remembers its own number | 5 against 5, and 10 in Deathmatch and Last man standing |
+| **Teams** | Team deathmatch | 2, 3 or 4: red, blue, green and gold | 2 |
+| **Bots follow your level** | All | On: they get better when you win, and weaker when you lose | Off |
+| **Come back with a click** | All, against bots | On: you choose the moment yourself | Off |
+| **Score limit** | All but Assault | 1 to 10 captures, 10 to 100 kills, 5 to 100 points in Deathmatch, 20 to 300 in Domination, the number of lives in Last man standing, or no limit | 3, 50, 30, 100 and 10 lives |
 | **Time limit** | All but Assault | 5 to 30 minutes, or no limit | 10 minutes |
 | **Rounds in the same arena** | All but Assault | 1, best of 3 or best of 5 | 1 |
 | **Equal scores when the time is up** | All but Assault | Sudden death or a draw | Sudden death |
@@ -106,14 +124,27 @@ Click **Rules** to change them, for a match alone and for a match you host. Each
 | **Each team attacks** | Assault | Once, twice or 3 times | Once |
 | **Both teams were stopped** | Assault | One more attack each, or a draw | Draw |
 | **Next arena** | All | Vote, my list or the same arena | Vote |
-| **Friendly fire** | All but Deathmatch | On or off | Off |
-| **Push teammates** | All but Deathmatch | On or off | On |
+| **Game speed** | All | 50% to 200% | 100% |
+| **Hardcore** | All | On: all damage is one and a half times higher | Off |
+| **Power-ups** | All but Last man standing | On or off: the shield belt, triple damage, invisibility and the jump boots | On |
+| **Friendly fire** | The team modes | On or off | Off |
+| **Push teammates** | The team modes | On or off | On |
 | **Flag light** | Capture the flag | On or off | On |
 | **Gaff** | Capture the flag and Domination, also with instagib | On or off | On |
 | **Weapons stay** | All | On, or a weapon is gone for 30 seconds after somebody took it | On |
 | **Fall damage** | All | On or off | On |
 
 A match always has a score limit or a time limit. If you switch off both, the other one comes back.
+
+**Mutators** change how a match feels. You can switch on several at the same time:
+
+| Mutator | What it does |
+|---|---|
+| **Low gravity** | You jump far, and you come down slowly |
+| **Only the Tithe Rail** | Everybody has the long rifle, and nothing else lies in the arena |
+| **Fat or thin** | Kills make you wider and easier to hit, deaths make you thinner |
+| **Invisible fighters** | You see hardly more than a shimmer |
+| **High jumps** | Every jump is a big one |
 
 | Rounds: the marks beside the clock | Sudden death |
 |---|---|
@@ -149,7 +180,7 @@ After the match you see the scores for 8 seconds. Then everybody has 20 seconds 
 
 ![The window My arenas, with four arenas in order](docs/arena-list.jpg)
 
-## 4. The five modes and instagib
+## 4. The six modes, instagib and the tournament
 
 ### Capture the flag
 
@@ -165,11 +196,22 @@ You also collect points for yourself: 7 for a captured flag, 5 for stopping the 
 
 Red against blue. Every kill is 1 point for you and for your team. The first team with 50 points wins.
 
+In the [rules](#rules) you can also choose three or four teams: red, blue, green and gold. With 16 players that is four teams of four.
+
+![Four teams in Team deathmatch: red, blue, green and gold](docs/match-four-teams.jpg)
+
 ### Deathmatch
 
 ![First Blood in a Deathmatch in the arena Bellmaker](docs/match-deathmatch.jpg)
 
 Everyone alone. Every kill is 1 point, and killing yourself costs 1. The first player with 30 points wins.
+
+### Last man standing
+
+Everyone alone, and everybody starts with 10 lives. You have almost every weapon from the start, and nothing lies in the arena: no health, no armour and no ammo. Every death costs a life. Without lives left you watch the others. Whoever is the last one wins.
+
+- The screen shows how many lives you have. The scoreboard shows the lives of the others.
+- In the [rules](#rules) you change the number of lives. With a time limit, the one with the most lives wins.
 
 ### Domination
 
@@ -220,6 +262,26 @@ After each round of Assault you see a short film of how it ended. Alone, you can
 
 ![The stone king breaks and falls onto his coffin in Sunless King](docs/assault-end-film.jpg)
 
+### The tournament
+
+![The tournament: the ladders at the top, the matches on the left, and the match you play next](docs/tournament.jpg)
+
+Click **Tournament** under **Singleplayer**. You play against bots, one match after the other. Win a match and the next one opens.
+
+| Ladder | Matches | |
+|---|:---:|---|
+| **Deathmatch** | 10 | From a handful of fighters to a full arena |
+| **Domination** | 8 | Hold the points longer than the other team |
+| **Capture the flag** | 9 | Take their flag home, and keep yours |
+| **Assault** | 7 | Attack once, defend once |
+| **Team deathmatch** | 6 | Two teams first, and later four. You don't need this one for the final |
+| **Last man standing** | 5 | You don't need this one for the final either |
+| **The final** | 4 | Opens when you have won the first four ladders |
+
+- You choose the level of the bots yourself. They get stronger as you climb.
+- The game remembers which matches you won. You can play every open match as often as you like.
+- At the end of the final stands **The Collector**, who has never lost.
+
 ### Instagib
 
 ![Orange instagib shots in the arena Stormcrown](docs/match-instagib.jpg)
@@ -249,7 +311,7 @@ You start with the Pilebuck and the Magpie. You find the other weapons and the a
 | 7 | **Stitcher**<br>Fast repeater that hits at once.<br><img src="docs/weapons/stitcher.jpg" width="200" alt="Stitcher"> | A fast, fairly straight row of bullets. | Faster still, and all over the place. | 10 to 14 a bullet |
 | 8 | **Hailpipe**<br>Four pipes and a hopper of scrap.<br><img src="docs/weapons/hailpipe.jpg" width="200" alt="Hailpipe"> | Eight hot chips at once, deadly up close. They bounce once. | A lobbed shell that bursts into chips. | 16 a chip, 70 for the shell |
 | 9 | **Ninepin**<br>Nine-chamber launcher. Keep your cross on somebody for a second and your charges follow them.<br><img src="docs/weapons/ninepin.jpg" width="200" alt="Ninepin"> | A flying charge. Hold to load up to six side by side, and press the other button meanwhile to send them in a tight spiral. | The same, but they roll and bounce and go off after two seconds. | 75 at the centre, 80 for the rolling ones, less further out |
-| 0 | **Tithe Rail**<br>Long rifle with split magnetic rails.<br><img src="docs/weapons/tithe-rail.jpg" width="200" alt="Tithe Rail"> | One instant, dead straight shot. | Hold for the scope. | 45 a hit, 100 on the head |
+| 0 | **Tithe Rail**<br>Long rifle with split magnetic rails.<br><img src="docs/weapons/tithe-rail.jpg" width="200" alt="Tithe Rail"> | One instant, dead straight shot. | The scope. Hold to zoom in further, up to eight times, and let go to stop there. Press again to go back. | 45 a hit, 100 on the head |
 | - | **Gaff**<br>Winch and anchor. In Capture the flag and Domination everybody has one.<br><img src="docs/weapons/gaff.jpg" width="200" alt="Gaff"> | Throws the anchor. Press again to call it back. Opponents can break it. | Takes you to where the anchor is, also in the air. You lose the flag if you carry it. | None, but deadly for whoever stands where you arrive, teammates too |
 | = | **Tocsin**<br>The big bell. One in each arena, two in Long Stare and none in Assault. One shell, then it is gone.<br><img src="docs/weapons/tocsin.jpg" width="200" alt="Tocsin"> | A slow shell that clears everything within thirteen metres. It can be shot down. | You steer the shell yourself and set it off with a click. Your body stands still meanwhile. | Up to 280 |
 | | **Verdict**<br>The instagib rifle. You only get it when instagib is on.<br><img src="docs/weapons/verdict.jpg" width="200" alt="Verdict"> | One beam, one hit, one kill, at any distance. | None. It has a single job. | Always deadly |
@@ -269,6 +331,8 @@ Your shot stops at the teammate. Be careful near an edge: you can also push some
 
 In the **Weapons** tab you can look at each weapon from close by and see it fire.
 
+Whoever dies drops the weapon in their hand, with what was still in it. Anybody can take it for 15 seconds. That is also a way to get a second Magpie.
+
 A weapon that you pick up stays there for the others. You can take each weapon once in every life. After that you find ammo for it.
 
 ### Health, armour and ammo
@@ -284,6 +348,21 @@ You start with 100 health and no armour. Run over something to pick it up. It co
 | **Heavy armour**<br><img src="docs/items/heavy-armour.jpg" width="140" alt="Heavy armour"> | 150 armour. One in each arena, three in Long Stare | 60 seconds |
 | **Ammo**<br><img src="docs/items/ammo.jpg" width="140" alt="Ammo"> | Rounds for one weapon | 30 seconds |
 | **The Tocsin**<br><img src="docs/items/tocsin.jpg" width="140" alt="The Tocsin"> | The big bell, with one shell | 100 seconds |
+
+### Shield belt and power-ups
+
+![The four new pickups, and a fighter who wears the shield belt](docs/power-ups.jpg)
+
+Every arena has one place for each of them, except in Last man standing. You hear it in the whole arena when somebody takes one.
+
+| What | What it does | Comes back after |
+|---|---|---|
+| **Shield belt** | 150 points that stop all damage until they are gone. You glow while you wear it | 60 seconds |
+| **Triple damage** | Your shots do three times the damage, for 30 seconds. You glow purple | 120 seconds |
+| **Invisibility** | The others see hardly more than a shimmer, for 45 seconds | 120 seconds |
+| **Jump boots** | Your next three jumps are huge | 60 seconds |
+
+You see on the right of the screen what you have, and how long it lasts. In the [rules](#rules) you can switch them off.
 
 | Small vials | The big health pack |
 |---|---|
@@ -338,11 +417,28 @@ Below you see them in their own clothes, as in Deathmatch. Each one holds a weap
 |---|---|
 | **Noob** | Runs at half your speed, notices you late and misses most shots |
 | **Easy** | Runs at 70% of your speed. Shoots back, but is slow to aim and often misses |
+| **Fair** | Knows the arena, but gives you time to aim |
 | **Normal** | An average player. Hits you when you run straight, misses when you dodge |
+| **Skilled** | Makes you work for every point |
 | **Hard** | A practised player. Quick, keeps moving and aims ahead of you |
+| **Master** | Rarely wastes a shot. You need the good weapons |
 | **Godlike** | A champion. Fast hands and few mistakes, so keep dodging |
 
 From Normal, the bots are as fast as you. In the team modes they work together: some attack, some defend, and they help whoever carries the flag.
+
+- **Not sure which level you need?** Switch on **Bots follow your level** in the [rules](#rules).
+- **Every fighter plays in their own way.** Hallow, Null, Sable and Kate rush at you, Vane and Teodor wait with the long rifle, Ixia never stands still, and the others keep calm. Everybody has favourite weapons too.
+- **They write a line now and then,** after a kill or when their team should know something, such as "They took our flag". You can turn the lines after a kill off under **Options**, **Voice and chat**, **Chat**.
+
+### Orders, messages and gestures: the wheel
+
+![The orders for your bots, around the crosshair](docs/orders.jpg)
+
+Hold **Z**, move the mouse to a line and let go. Or hold **Z** and press a number. The right mouse button turns to the next page:
+
+- **Orders:** **Attack**, **Defend**, **Cover me**, **Hold this place** or **Do as you like**. They go to all bots of your team. Do you look at one bot while you open the wheel? Then the order is only for that one. The bot answers in the chat.
+- **Messages:** ready-made sentences for other people, in an online match. See [Messages without typing](#messages-without-typing).
+- **Gestures:** wave, taunt, and two victory dances. During a dance the camera turns around you. They also have their own keys: **U**, **I**, **O** and **P**.
 
 ## 8. Announcers, fast kills and killing sprees
 
@@ -475,7 +571,7 @@ Online you can talk with your team, and type to your team or to everybody. In th
 | **V** | Turns your microphone off and on |
 | **T** | Type to your team |
 | **Enter** | Type to everybody |
-| **C** | The message wheel: ready-made sentences |
+| **Z** | The message wheel: ready-made sentences |
 | **Tab** and a number | Mutes a teammate, voice and chat together. The same number undoes it |
 
 ### Your voice
@@ -495,7 +591,7 @@ Press **T** or **Enter**, type, and press **Enter** again. **Tab** switches betw
 
 ![The message wheel in Capture the flag, with eight sentences around the crosshair](docs/message-wheel.jpg)
 
-- **The message wheel:** hold **C**, move the mouse to a sentence and let go. Or hold **C** and press a number. The sentences follow the mode. In Assault they name the objective of that moment, such as "Go for the sea wall".
+- **The message wheel:** hold **Z**, move the mouse to a sentence and let go. Or hold **Z** and press a number. The right mouse button turns to the orders for your bots and to the gestures. The sentences follow the mode. In Assault they name the objective of that moment, such as "Go for the sea wall".
 - **Your own messages:** one key sends one sentence. A few are ready: **G** tells your team how much health you have, **B** says "Good game!" to everybody. In the [options](#voice-and-chat) you make your own, for every mode or for one mode.
 
 ### Too loud, or too much?
@@ -540,6 +636,10 @@ Sensitivity, speed, smoothing, acceleration and an inverted camera. The page sho
 ![The graphics options, with the arena behind it to see the difference](docs/options-graphics.jpg)
 
 Choose **Low**, **Medium**, **High** or **Ultra**, or set everything yourself. When you change something, the camera goes to a place where you can see the difference, and you can switch between before and after.
+
+**Halos** is a glow around every lamp, the way games drew them in 1999. Choose **Off**, **Soft** or **Strong**. Soft is the standard.
+
+![Halos around the lamps](docs/halos.jpg)
 
 **Best for my computer** finds good settings for you:
 
@@ -588,15 +688,33 @@ This needs a recent browser: Chrome, Edge, Firefox from version 151 or Safari fr
 
 ### HUD
 
-The HUD is what you see on the screen during a match, such as your health, your ammo and the score. Show everything, only the basics or only the crosshair, or choose every part yourself. You can also change the size and the crosshair. Under **Voice and chat** you choose what you see of voices and chat, and how big the chat text is.
+The HUD is what you see on the screen during a match, such as your health, your ammo and the score. First choose the style: **Modern HUD**, or **Classic HUD** for everybody who misses 1999. The Classic HUD has a colour of your choice, or the colour of your team.
+
+![The Classic HUD in a match](docs/hud-classic.jpg)
+
+Show everything, only the basics or only the crosshair, or choose every part yourself. You can also change the size and the crosshair. Under **Voice and chat** you choose what you see of voices and chat, and how big the chat text is.
 
 Every kind of match has its own HUD. Under the picture you choose the mode, and normal weapons or instagib. The picture and the switches then show exactly the parts of that match. When you hide a part, it is hidden in every match that has it.
 
+Under **Top of the screen** you choose how you see **who killed whom**: with a picture of the weapon, or in words, such as "Tansy took a blade to Quill".
+
 ![The HUD options: the parts of Capture the flag with normal weapons, with the buttons for the other matches under the picture](docs/options-hud.jpg)
+
+![The same page with the Classic HUD: its colour, and the parts it shows](docs/options-hud-classic.jpg)
 
 ![The HUD of the modes, with normal weapons on the left and instagib on the right](docs/hud-modes.jpg)
 
+### Weapons
+
+![The tab Weapons in the options, with your own order](docs/options-weapons.jpg)
+
+- **Your weapon:** on the right, in the centre, on the left or hidden.
+- **Take a better one in hand:** when you pick up a weapon that stands higher in your list, you hold it at once. Switch it off to decide yourself.
+- **Your order:** the best one on top. Use the arrows to move a weapon up or down. The game follows this order when you pick up a weapon, and when the one in your hand is empty.
+
 ### Sound and more
+
+Every arena has a song of its own. Under **Sound**, **Music in a match** you can also choose the ten songs of the older versions, mixed.
 
 Volume, the announcer, your player name, and how much blood you want to see: **Full** or **Reduced**. Here you also find who recorded the sounds, and the buttons **Save to a file** and **Load settings**.
 
@@ -611,25 +729,31 @@ The two big switches turn off all voices or all chat. Below them you find:
 - **Chat:** messages from everybody, or only from your team.
 - **Message wheel:** click a sentence to change it, for each mode. **Team** or **All** says who gets it.
 - **Your own messages:** click the square to choose a key, and type a sentence. **my health** and **my weapon** are filled in when you send it.
-- **Keys for talking:** other keys for **V**, **T**, **Enter** and **C**.
+- **Keys for talking:** other keys for **V**, **T**, **Enter** and **Z**.
 
-## 13. All 100 arenas
+<a id="13-all-100-arenas"></a>
+
+## 13. All 103 arenas
 
 ![The Arenas tab](docs/arenas.jpg)
 
-There are two map packs. **Classics** has 50 arenas for everybody who played Unreal Tournament in 1999. You will recognise the kind of place and the way it plays. They are not copies: each one is built from nothing, with its own layout, look and name. The other 50 are in the map pack **Claude AI**. You can run to every flag without jumping. In the **Arenas** tab you can look around in each one before you play.
+There are two map packs. **Classics** has 50 arenas for everybody who played Unreal Tournament in 1999. You will recognise the kind of place and the way it plays. They are not copies: each one is built from nothing, with its own layout, look and name. The other 53 are in the map pack **Claude AI**. You can run to every flag without jumping. In the **Arenas** tab you can look around in each one before you play.
 
 ![The 38 new arenas of version 1.8 in the map pack Classics](docs/classics-1.8.jpg)
+
+New in version 1.9 are three arenas with deep water, all in the map pack Claude AI: High Water, Blue Hole and Hold Your Breath. You can swim and dive there, but you never have to: every flag and every weapon place is reachable on foot, except a few extras at the bottom.
+
+![The three new arenas: High Water, Blue Hole and Hold Your Breath](docs/water-1.9.jpg)
 
 Some floors in Classics move, and you can ride on them. There are lifts in Backwash, Long Orbit, Lost Pages, Sixth Ladle, Dry Powder, Blast Radius, Water Steps, Rainwatch, Ceiling Zero, Sump Deck, In Transit, Thunderhold and Crush Depth. In Black Canvas a cargo floor goes down into the hold, and a basket goes up to the crow's nest. You can always take the stairs instead, except to the crow's nest and the tops of the towers in Thunderhold.
 
 In Coolant a tube takes you from the highest floor to a balcony above the red flag, and there is no way back through it. In Narrow Crown a portal behind each flag leads to a cave beside the hall.
 
-[Capture the flag (24)](#arenas-for-capture-the-flag) · [Team deathmatch (14)](#arenas-for-team-deathmatch) · [Deathmatch (33)](#arenas-for-deathmatch) · [Domination (10)](#arenas-for-domination) · [Assault (19)](#arenas-for-assault)
+[Capture the flag (25)](#arenas-for-capture-the-flag) · [Team deathmatch (14)](#arenas-for-team-deathmatch) · [Deathmatch (35)](#arenas-for-deathmatch) · [Domination (10)](#arenas-for-domination) · [Assault (19)](#arenas-for-assault)
 
 ### Arenas for Capture the flag
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Ideal up to |
 |---|---|:---:|
 | <img src="docs/arenas/slag.jpg" width="240" alt="Black Pour"> | **Black Pour**<br>The last cast was never finished. One ladle at each end is still pouring, and the channel down the middle of the hall has not cooled in thirty years. | 16 |
 | <img src="docs/arenas/dye.jpg" width="240" alt="Coolant"> | **Coolant**<br>The plant has been running by itself for sixty years. Nobody knows what it powers, and nobody dares to switch it off. One flag stands in the middle of the coolant and the other on the highest floor. Mind the green. It is warm, and it is not water. | 16 |
@@ -639,6 +763,7 @@ In Coolant a tube takes you from the highest floor to a balcony above the red fl
 | <img src="docs/arenas/relay.jpg" width="240" alt="Far Relay"> | **Far Relay**<br>A relay station on a mountain that has no name, only a number. Every message to the outer worlds went through here, until one of them was not meant for anybody. The crew left the lights on. The signal is still being sent. | 14 |
 | <img src="docs/arenas/moss.jpg" width="240" alt="Greenvault"> | **Greenvault**<br>Two stepped temples, and the jungle that is winning. The flags stand on top, in plain sight. | 16 |
 | <img src="docs/arenas/mill.jpg" width="240" alt="Gristmoor"> | **Gristmoor**<br>Two windmills glare at each other over a valley of ripe corn. The harvest is ready and nobody has come for it. | 16 |
+| <img src="docs/arenas/wharf.jpg" width="240" alt="High Water"> | **High Water**<br>An old lock house on a canal that nobody uses. Two halls of brick stand on either side of one deep basin. The culvert below was closed after the third inspector, and then somebody opened it again from the inside. | 16 |
 | <img src="docs/arenas/dive.jpg" width="240" alt="Last Dive"> | **Last Dive**<br>She came in under her own power, tied up, and never moved again. The pen was cut into the rock to hide one boat from one war, and it did that so well that nobody came back for either. Both crews still say she is theirs. | 16 |
 | <img src="docs/arenas/lead.jpg" width="240" alt="Leadwater"> | **Leadwater**<br>A listening post on stilts in a marsh. It has rained here since the day it opened, and the men who were sent to listen heard nothing else. | 12 |
 | <img src="docs/arenas/leak.jpg" width="240" alt="Leak Rate"> | **Leak Rate**<br>The reactor was built for thirty years and has now done ninety. The company sent a letter about the leak: it is within the norm. Then they raised the norm. The two shifts still blame each other, and by now they do it with rockets. | 10 |
@@ -680,7 +805,7 @@ You start on any side of your tower, in the hall or on the first floor. Behind e
 
 ### Arenas for Team deathmatch
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Ideal up to |
 |---|---|:---:|
 | <img src="docs/arenas/bilge.jpg" width="240" alt="Bilge Nine"> | **Bilge Nine**<br>The lowest deck of a freighter that has not seen a harbour in eleven years. Whatever leaks out of the eight decks above comes together here, and it has begun to glow. | 14 |
 | <img src="docs/arenas/volt.jpg" width="240" alt="Blackstart"> | **Blackstart**<br>A power station that went dark years ago. Tonight somebody started one of the three machines, and the fire under the boiler is burning again. | 16 |
@@ -699,11 +824,12 @@ You start on any side of your tower, in the hall or on the first floor. Behind e
 
 ### Arenas for Deathmatch
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Ideal up to |
 |---|---|:---:|
 | <img src="docs/arenas/wash.jpg" width="240" alt="Backwash"> | **Backwash**<br>The smallest waterworks in the district, and by now the last one. It cleans the water of nobody in particular. The pump has a cough, the duct is too narrow, and whoever is in charge down there does not like visitors. | 6 |
 | <img src="docs/arenas/bell.jpg" width="240" alt="Bellmaker"> | **Bellmaker**<br>An eight-sided foundry with one bell that is too big for any tower. It still hangs over the pit where it was cast, and the metal below it is still warm. | 8 |
 | <img src="docs/arenas/paddle.jpg" width="240" alt="Black Canvas"> | **Black Canvas**<br>A three-master with black sails and no port on her papers. Nobody has ever seen her crew, only her lanterns. The guns are run out, the captain's table is laid, and somebody keeps the basket to the crow's nest going all night long. | 10 |
+| <img src="docs/arenas/cenote.jpg" width="240" alt="Blue Hole"> | **Blue Hole**<br>The roof of a cave fell in ten thousand years ago. What is left is a round hole in the forest with a beach at the bottom, and water that goes down first and then sideways. The divers left their kettle on. Also for Team deathmatch. | 16 |
 | <img src="docs/arenas/court.jpg" width="240" alt="Buried Court"> | **Buried Court**<br>The diggers were looking for a well and found a palace. They hung up lamps, made a list, and went in with twelve. The list says twelve came out. The lamps are still on, and the list is wrong. | 10 |
 | <img src="docs/arenas/ballast.jpg" width="240" alt="Ceiling Zero"> | **Ceiling Zero**<br>The owner of the highest tower in the city never liked gardens. So the top three floors became this: steel, stairs, and a hole in the middle to look down. Guests come up by lift. The clouds come in by themselves. | 10 |
 | <img src="docs/arenas/garage.jpg" width="240" alt="Closed Sundays"> | **Closed Sundays**<br>Every car in here was brought in for something small. The owner died, the son went to sea, and the receipts were kept by the cat. The shutters are half down, the radio still works, and on Sundays there is always somebody inside. | 8 |
@@ -712,6 +838,7 @@ You start on any side of your tower, in the hall or on the first floor. Behind e
 | <img src="docs/arenas/depth.jpg" width="240" alt="Deep End"> | **Deep End**<br>A tower where divers used to train. Four floors go round one column of water, and the last class went in on a Monday. The instructor still writes down the time, every hour, in very neat letters. | 12 |
 | <img src="docs/arenas/stacks.jpg" width="240" alt="Drowned Stacks"> | **Drowned Stacks**<br>A library that let the lake in. The water comes to your knees and slows you down, so the ones who live longest know the galleries. | 16 |
 | <img src="docs/arenas/ringer.jpg" width="240" alt="Full Circle"> | **Full Circle**<br>Three rings, one inside the other, built for two. The architect wanted a place where nobody could be cornered. Everybody who lost here says the same thing: they were running away, and they were gaining on the other one. | 6 |
+| <img src="docs/arenas/tank.jpg" width="240" alt="Hold Your Breath"> | **Hold Your Breath**<br>A station for the study of deep water. The upper floor stayed dry. The lower one is full to the ceiling, except for one room in the north, where a bubble of old air and a very old sandwich are waiting for the night shift. Also for Domination. | 14 |
 | <img src="docs/arenas/cold.jpg" width="240" alt="Hookline"> | **Hookline**<br>A slaughterhouse on the night shift. Nobody works here any more, but the rail never stopped, and it still brings something round. | 8 |
 | <img src="docs/arenas/brig.jpg" width="240" alt="Lady Marrow"> | **Lady Marrow**<br>She dropped anchor here a hundred years ago and nobody came to fetch her. The lanterns are lit every night, the sails were never taken in, and there is fresh bread in the galley. | 8 |
 | <img src="docs/arenas/cable.jpg" width="240" alt="Last Cable Car"> | **Last Cable Car**<br>Two mountain stations and a restaurant that was famous for its view. The last car left at five. That was in the spring, and the light in the cabin is still on. Do not lean on the railing at the end. | 14 |
@@ -739,7 +866,7 @@ You start on any side of your tower, in the hall or on the first floor. Behind e
 
 You can also choose these for Team deathmatch and Deathmatch.
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Players |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Arena | Ideal up to |
 |---|---|:---:|
 | <img src="docs/arenas/blast.jpg" width="240" alt="Blast Radius"> | **Blast Radius**<br>They test explosions here, in two round rooms with very thick walls. The neighbours were asked, and given a very nice basket of fruit. The neighbours have since moved, some of them quite suddenly. | 12 |
 | <img src="docs/arenas/derrick.jpg" width="240" alt="Cold Derrick"> | **Cold Derrick**<br>They never found any oil. What they did find is why the lights are kept on, all of them, all night. The northern lights come free of charge and nobody on the platform likes them either. | 16 |

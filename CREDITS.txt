@@ -1,11 +1,13 @@
 MUSIC AND ANNOUNCER
 All music was composed for UNR[AI]L TOURNAMENT. It is played on recorded instruments: Versilian Studios, VSCO 2 Community Edition (CC0), with an upright piano recorded by Simon Dalzell of Ivy Audio, and Virtuosity Drums (CC0), played by Austin McMahon and recorded at Virtuosity Musical Instruments in Boston. The electric guitars and basses are the Black And Green Guitars and the Black And Blue Basses (CC0) by Karoryfer Samples; recorded by Brian Wood and Drogomir Smolken. The synthesisers and drum machines were calculated for this game.
+The 103 songs of the arenas (version 1.9) were composed and made for UNR[AI]L TOURNAMENT with synthesisers that we programmed ourselves. They use no recordings of others.
 Killtithe, the announcer, speaks with a voice of the Kokoro speech model (Apache 2.0).
 Killtesthe, the announcer, is a real person: spoken and recorded by Antti Saari, edited by TripleSnail for the game Arkhados, and published as "Announcer kill sounds" (opengameart.org/content/announcer-kill-sounds) under Creative Commons Attribution 3.0 (creativecommons.org/licenses/by/3.0). For this game the lines were made drier, clearer and more even in loudness, and shortened. He did not record "Head shot" and the two lines about the lead: those are spoken by the Kokoro speech model.
 
 SOUND EFFECTS
 The fanfare for a captured flag is played on the brass and drums of VSCO 2 Community Edition (CC0). The other signals for flags, objectives and the lead were made for this game from plain waves.
 The rain, the wind and the thunder of the chosen weather were made for this game from noise.
+The sounds of the pickups, the power-ups, the water and the empty shells of version 1.9 were made for this game from plain waves and noise.
 Every effect was mixed for UNR[AI]L TOURNAMENT from the recordings below. They were cut, layered, filtered and changed in pitch.
 
 Creative Commons Attribution (creativecommons.org/licenses/by/4.0 and creativecommons.org/licenses/by/3.0)
