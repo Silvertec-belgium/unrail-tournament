@@ -4,6 +4,18 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.9.1 (30 December 2026)
+
+**Time of day and weather follow your choice again.**
+
+- After you hosted or joined an online match, **Singleplayer** kept showing the light of that match, whatever you chose. Now it always follows your own choice.
+- When one file of a sky did not arrive, the arena kept its own light for the rest of your visit. The game now tries again by itself.
+- **Night** in Emberline had a bright orange sky. Now it is dark, with only a red glow above the lava.
+
+You can play online together with somebody who has 1.9.
+
+![Emberline in a thunderstorm at night](docs/emberline-night.jpg)
+
 ## 1.9 (30 December 2026)
 
 **Everything we still missed from 1999.** Thirty points on a list of what Unreal Tournament had and this game did not. All thirty are in: from the shield belt to a whole tournament with a champion at the top.

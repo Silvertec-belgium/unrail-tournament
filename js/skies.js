@@ -44,7 +44,7 @@ const HZN = {
   lantern: `{float a=atan(v.x,v.z),b=n3(vec3(floor(a*26.),1.,2.))*.17+.03,in_=step(h,b)*step(-.1,h);vec2 wq=vec2(fract(a*26.)*6.,h*120.);float wl=step(.62,h1(vec3(floor(a*156.),floor(wq.y),3.)))*step(.25,fract(wq.x))*step(.35,fract(wq.y));vec3 bc=mix(fc,col0*.22,.55*(1.-hz*.6))+mix(vec3(1.,.62,.3),vec3(.4,.8,1.),step(.7,h1(vec3(floor(a*156.),2.,floor(wq.y)))))*wl*.55*(1.-mx.x*.85)*(1.-hz*.5);col=mix(col,bc,in_);}`,
   freight: `{float a=atan(v.x,v.z)+t*.004,rg=.05+.07*n3(vec3(a*7.,1.,1.))+.03*n3(vec3(a*21.,2.,1.));col=mix(col,mix(fc,col0*.35,.45*(1.-hz)),smoothstep(rg+.004,rg,h));}`,
   cloudsea: `if(h<=0.){vec2 c=v.xz/(.035-h)*.55;c.x-=t*.012;vec2 q2=normalize(sd.xz)*.16;float a=fbm(vec3(c,2.)+fbm(vec3(c*2.1,5.))*.7),b=fbm(vec3(c+q2,2.)+fbm(vec3((c+q2)*2.1,5.))*.7);float li=clamp((a-b)*4.5+.5,0.,1.);vec3 lo=(vec3(.52,.60,.74)+vec3(.62,.50,.34)*li*sk)*mx.x+(vec3(.36,.27,.40)+vec3(.95,.52,.28)*li*sk)*mx.y+(vec3(.40,.38,.52)+vec3(.85,.50,.36)*li*sk)*mx.w+(vec3(.020,.026,.050)+vec3(.07,.09,.15)*li)*mx.z;lo=mix(lo,vec3(dot(lo,vec3(.33)))*.8,gy)*(.72+.45*a);col=mix(lo,fc,smoothstep(-.13,-.005,h));}`,
-  ember: `col+=vec3(.42,.11,.035)*exp(-max(h,0.)*7.)*(1.-.75*mx.x);` };
+  ember: `col+=vec3(.42,.11,.035)*exp(-max(h,0.)*mix(7.,20.,mx.z))*(1.-.75*mx.x-.88*mx.z);` };
 HZN.ring = HZN.mast = HZN.cloudsea;
 const airSky = `float h=v.y,q=max(dot(v,sd),0.),az=dot(normalize(v.xz+1e-4),normalize(sd.xz))*.5+.5;
 vec3 day=mix(vec3(.62,.76,.92),vec3(.09,.25,.58),smoothstep(-.02,.62,h));
@@ -147,8 +147,8 @@ async function airSet(sc, tod, wx, ren) {
       u.on.value = 1; u.wf.value.set(...fog, sc.fog.density); u.wk.value = (night ? (I.own[0] === 4 ? .8 : .10) : (D.D > .5 ? 1 : .55) * (S ? 1 : .35 + .6 * W.sp) * (I.own[0] === 4 ? 1.6 : 1)); if (sc.wx) { WU.mx.value.set(D.D, D.E + D.W, D.N); WU.rain.value = 0; }
       sc.airNow = { T: +ti, W: +wi, W_: W, night }; sc.airKey = key; if (typeof scene === 'undefined' || scene !== sc) { await feed(sc, ren); await ahead(sc, ren, () => { const c = sc.sun.castShadow, e = sc.environment; sc.sun.castShadow = false; sc.environment = A.own.env; return () => { sc.sun.castShadow = c; sc.environment = e; }; }); } sc.use(); airEnv(sc, ren); if (typeof scene !== 'undefined') shown(sc);
     }
-    if (typeof dressWorld === 'function') dressWorld(sc); KEEP.key = null;
-  } catch (e) { console.warn(e); sc.airKey = key; } finally { sc.airWait = null; done(); }
+    if (typeof dressWorld === 'function') dressWorld(sc); KEEP.key = null; sc.airN = sc.airLate = 0;
+  } catch (e) { console.warn(e); sc.airN = (sc.airN || 0) + 1; if (key && !sc.air && sc.airN < 6) sc.airLate = performance.now() + 3000 * sc.airN; else sc.airKey = key; } /* a piece of the sky did not arrive: the arena still has its own light, so try again a little later */ finally { sc.airWait = null; done(); }
 }
 const AIRFIX = { dam: { night: 1.6 }, rope: { night: 2, ex: 1.12 }, moss: { night: 2, ex: 1.12 }, sluice: { night: 1.6 }, root: { night: 1.6 }, stacks: { night: 1.6 }, tide: { ex: 1.15 }, mast: { night: 1.3 }, ember: { night: 1.5 }, core: { fog: .5 }, dome: { fog: .5 } };
 // Lightning: now and then, never a fast flicker. The thunder follows after it
@@ -156,11 +156,11 @@ function airTick(sc, dt, calm) {
   const n = sc.airNow, A = sc.air; if (!n || !n.W_.storm) return; const a = A.bolt ||= { t: 3, k: 0 }; a.t -= dt; if (a.t <= 0) { a.t = 7 + Math.random() * 9; a.k = 1; a.p = .45 + Math.random() * .55; a.l = 0; const q = Math.random() * TAU; A.u.fd.value.set(Math.cos(q), .3, Math.sin(q)).normalize(); audio.play('thunder', .35 + .5 * a.p, { late: .5 + (1 - a.p) * 3.4, pure: false }); }
   if (a.k > 0) { a.l += dt; const x = a.l, f = (Math.exp(-x * 9) + (x > .22 ? .75 * Math.exp(-(x - .22) * 5) : 0)) * a.p * (calm ? .15 : 1); if (x > 1.4) a.k = 0; const F = a.k ? f : 0; A.u.fl.value = F * 2.2; A.u.cs.value.set(A.cs[0] + F * .40, A.cs[1] + F * .47, A.cs[2] + F * .62); sc.hemi.color.setRGB(A.hs[0] + F * .5, A.hs[1] + F * .58, A.hs[2] + F * .75); }
 }
-// What the sky should be now: the choice for this match, also behind the start and host pages. All other pages show an arena as it was made
-function skyWant(sc) { const c = NET.game?.cfg; if (!inGame() && cur !== 'play' && cur !== 'host' && cur !== 'match' || BN.on) return [0, 0]; return c && (cur === 'host' || c.on) ? [c.tod || 0, c.wx || 0] : [RULE.tod, RULE.wx]; }
+// What the sky should be now: the choice for this match, also behind the start and host pages. The start page always follows its own choice, also while an online match goes on without you. All other pages show an arena as it was made
+function skyWant(sc) { const c = NET.game?.cfg; if (!inGame() && cur !== 'play' && cur !== 'host' && cur !== 'match' || BN.on) return [0, 0]; return c && (cur === 'host' || c.on && cur !== 'play') ? [c.tod || 0, c.wx || 0] : [RULE.tod, RULE.wx]; }
 function skyOk(sc, a, b) { if (a === undefined) [a, b] = skyWant(sc); return (airy(sc.kk) && (a || b) ? airPair(sc.kk, a, b).join() : '') === (sc.airKey || ''); }
 function skyTurn(dt) {
-  const sc = scene; if (sc.airWait) return; if (!skyOk(sc)) { if (!onBack() || inGame() || backdrop.hold) airSet(sc, ...skyWant(sc), ren); else if (!backdrop.busy) backdrop(); return; }
+  const sc = scene; if (sc.airWait) return; if (!skyOk(sc)) { if (performance.now() < (sc.airLate || 0)) return; if (!onBack() || inGame() || backdrop.hold) airSet(sc, ...skyWant(sc), ren); else if (!backdrop.busy) backdrop(); return; }
   const n = sc.airNow, A = sc.air, W = n?.W_, play = cur === 'match' && inGame() && !frozen(); if (n) { A.u.rain.value = GFX.rain ? W.r : 0; airTick(sc, dt, still.matches); }
   let under = 0; if (W && (W.r || W.wind)) { const N = A.hmT.image.width, p = cam.getWorldPosition(EYE), h = A.u.hr.value, i = (p.x - h.x) / h.z * N | 0, j = (p.z - h.y) / h.w * N | 0; under = i >= 0 && j >= 0 && i < N && j < N && A.hmT.image.data[j * N + i] > p.y + .3 ? 1 : 0; }
   audio.air(play && W ? Math.min(1, W.r * .6) : 0, play && W ? W.wind * .8 : 0, under); audio.hum(play ? sc.hum : null);
