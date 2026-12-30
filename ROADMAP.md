@@ -36,3 +36,4 @@ This is a hobby project, so there are no dates and no promises. The order can ch
 ## Extremely long term
 
 - ✨ **[A faster way to draw the picture (WebGPU).](https://github.com/Silvertec-belgium/unrail-tournament/issues/13)** A large part of the graphics has to be built again for this.
+- ✨ **[Real voices for the announcer and the bots.](https://github.com/Silvertec-belgium/unrail-tournament/issues/40)** A countdown, the result of the match, a real female announcer and spoken taunts. There is no voice pack yet that has all of this, so until then the voices stay as they are.
