@@ -22,7 +22,7 @@ A free arena shooter that runs in your browser. Play against bots or online with
 | **Assault** | **Instagib** |
 | ![Two red fighters set the powder keg at the sea wall of Lagoon Fort](docs/match-assault-powder.jpg) | ![Orange instagib shots in the arena Stormcrown](docs/match-instagib.jpg) |
 | **The tournament** | **Four teams** |
-| ![The tournament: the ladders at the top, the matches on the left, and the match you play next](docs/tournament.jpg) | ![Four teams in Team deathmatch: red, blue, green and gold](docs/match-four-teams.jpg) |
+| ![The tournament: the ladders on the left, the matches in the middle, and the match you play next](docs/tournament.jpg) | ![Four teams in Team deathmatch: red, blue, green and gold](docs/match-four-teams.jpg) |
 
 **103 arenas, each built for its own mode**
 
