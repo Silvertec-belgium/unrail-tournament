@@ -1,8 +1,8 @@
 // Fighters, severed parts, blood and beams.
-const FIGHT = ['hallow', 'vane', 'kosk', 'null', 'sable', 'brannoch', 'ixia', 'teodor', 'kate', 'osei'], bank = {}, guns = {};
+const FIGHT = ['hallow', 'vane', 'kosk', 'null', 'sable', 'brannoch', 'ixia', 'teodor', 'kate', 'osei'], bank = {}, guns = {}, BOSS = { boss: { n: 'The Collector', of: 'kosk' } }; // BOSS: waits at the top of the tournament. It wears the armour of another fighter in its own black and gold, and it has no voice
 // Fighters stand a little lighter than the arena around them, in their own colours, so that nobody disappears in a dark corner. No light round their edges
 function lift(m, k) { const f = m.onBeforeCompile; m.onBeforeCompile = s => { f(s); s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*${k.toFixed(3)};`); }; m.customProgramCacheKey = () => 'lift' + k; return m; }
-async function loadFighter(id, lo) { const k = id + (lo ? '_lo' : ''); return bank[k] ||= glb(`pk/${k}.glb`, g => simpler(g, k)); }
+async function loadFighter(id, lo) { const k = id + (lo ? '_lo' : ''); return bank[k] ||= BOSS[id] ? (loadFighter(BOSS[id].of, lo), bank[BOSS[id].of + (lo ? '_lo' : '')]) : glb(`pk/${k}.glb`, g => simpler(g, k)); }
 const LIFT = .2, LIFT_NEAR = .02; // in a match, and on the Fighters page
 async function loadGun(id) { return guns[id] ||= glb(`pk/w_${id}.glb`, g => simpler(g, 'w_' + id)); }
 const matBank = {}; function mats(id, team, r = 0) { return matBank[id + team + r] ||= (() => { const m = fmats(id, team); if (r) for (const k in m) if (!/glow|hot|eye|lens/.test(k)) lift(m[k], r); return m; })(); }
@@ -23,14 +23,14 @@ class Actor {
   // still pictures on the Fighters page
   pose(k, dt) { this.move(dt, { air: k === 'air', f: k === 'run' ? 8 : 0, s: 0 }); }
   // f, s: speed forward and to the right as the body sees it. Feet follow the real direction
-  move(dt, { air, f = 0, s = 0 }) {
-    this.die = null; for (const k of DIE) this.a[k].weight = 0; const sp = Math.hypot(f, s), g = Math.min(1, sp / 2.2), W = { idle: 1 - g, run: 0, runb: 0, runl: 0, runr: 0, air: 0, land: 0 }; if (sp > .05) { const q = 1 / (Math.abs(f) + Math.abs(s)); W[f >= 0 ? 'run' : 'runb'] = Math.abs(f) * q * g; W[s >= 0 ? 'runr' : 'runl'] = Math.abs(s) * q * g; }
+  move(dt, st) {
+    const { air, f = 0, s = 0 } = st; this.undo_(); this.die = null; for (const k of DIE) this.a[k].weight = 0; const sp = Math.hypot(f, s), g = Math.min(1, sp / 2.2), W = { idle: 1 - g, run: 0, runb: 0, runl: 0, runr: 0, air: 0, land: 0 }; if (sp > .05) { const q = 1 / (Math.abs(f) + Math.abs(s)); W[f >= 0 ? 'run' : 'runb'] = Math.abs(f) * q * g; W[s >= 0 ? 'runr' : 'runl'] = Math.abs(s) * q * g; }
     if (this.wasAir && !air) this.lt = 0; this.wasAir = air; this.lt += dt; if (air) { for (const k in W) W[k] = 0; W.air = 1; } else if (this.lt < .34) { const l = (1 - this.lt / .34) * (.85 - g * .4); for (const k in W) W[k] *= 1 - l; W.land = l; }
     const r = Math.min(1, dt * 11); for (const n in this.w) { this.w[n] += (W[n] - this.w[n]) * (n === 'land' ? Math.min(1, dt * 26) : r); this.a[n].weight = this.w[n]; } this.ph = (this.ph + dt * (sp > .05 ? Math.min(2.9, .95 + sp * .145) : .9)) % 1; for (const n of ['run', 'runb', 'runl', 'runr']) this.a[n].time = this.ph * this.a[n].getClip().duration; this.a.air.time = this.ph * this.a.air.getClip().duration; this.a.land.time = Math.min(.98, this.lt / .42) * this.a.land.getClip().duration;
-    this.mx.update(dt);
+    this.mx.update(dt); this.extra(dt, st);
   }
   // knocked down by a hit from the front (falls back) or from behind (falls on the face)
-  fall(dt, front) { if (!this.die) { this.die = front ? 'dieb' : Math.random() < .5 ? 'dief' : 'dies'; this.dt = 0; } this.dt += dt; for (const n in this.w) { this.w[n] = Math.max(0, this.w[n] - dt * 9); this.a[n].weight = this.w[n]; } const a = this.a[this.die], d = a.getClip().duration; a.weight = Math.min(1, this.dt * 9 + .2); a.time = Math.min(.995, this.dt / (d * 1.02)) * d; this.mx.update(dt); }
+  fall(dt, front) { this.undo_(); if (this.gun) this.gun.visible = true; if (!this.die) { this.die = front ? 'dieb' : Math.random() < .5 ? 'dief' : 'dies'; this.dt = 0; } this.dt += dt; for (const n in this.w) { this.w[n] = Math.max(0, this.w[n] - dt * 9); this.a[n].weight = this.w[n]; } const a = this.a[this.die], d = a.getClip().duration; a.weight = Math.min(1, this.dt * 9 + .2); a.time = Math.min(.995, this.dt / (d * 1.02)) * d; this.mx.update(dt); }
 }
 const PART = b => /head|neck/.test(b) ? 'head' : /(uarm|farm|hand).*L/.test(b) ? 'armL' : /(uarm|farm|hand).*R/.test(b) ? 'armR' : /(thigh|shin|foot).*L/.test(b) ? 'legL' : /(thigh|shin|foot).*R/.test(b) ? 'legR' : 'torso';
 // Split a posed fighter into static pieces by the bone that owns each triangle

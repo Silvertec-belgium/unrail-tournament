@@ -1,9 +1,9 @@
 // Voices, straight from computer to computer over the same lines as the game (link.js). Nothing is recorded and no server is involved.
 // In the lobby everybody hears everybody. In a match your voice only goes to the computers of your own team, and nobody else plays it.
 // Your voice leaves your computer only while you speak, or only while you hold a key. In between a line carries silence, which costs next to nothing.
-const TKS = { voice: true, chat: true, asked: false, join: 'on', last: true, how: 'speak', dev: '', gate: 23, vol: 80, soft: true, from: 'all' }, TK = { ...TKS };
+const TKS = { voice: true, chat: true, asked: false, join: 'on', last: true, how: 'speak', dev: '', gate: 23, vol: 80, soft: true, from: 'all', taunt: true }, TK = { ...TKS };
 // Who may hear whom: people with the same word. In the lobby that is everybody. While the match is on it is your team, the spectators among themselves, and nobody in a deathmatch
-const circle = (cfg, p) => !cfg?.on ? 'all' : p.w ?? p.watch ? 'W' : MODES[cfg.m][3] === 'dm' ? '' : (p.tm ?? p.team) === 'B' ? 'B' : 'A';
+const circle = (cfg, p) => !cfg?.on ? 'all' : p.w ?? p.watch ? 'W' : SOLO(MODES[cfg.m][3]) ? '' : SIDES.includes(p.tm ?? p.team) ? p.tm ?? p.team : 'A';
 const thrifty = s => s.replace(/(a=fmtp:\d+ [^\r\n]*useinbandfec=1)/g, '$1;usedtx=1'); // silence is not sent as sound
 const VOX = {
   on: true, state: '', hold: false, open: false, level: 0, meter: false, self: false, R: new Map(), MUTE: new Map(), mics: [], change: () => { }, // state: '' not running, 'ask' waiting for the browser, 'on', or why not: 'deny', 'none', 'busy', 'unsafe'

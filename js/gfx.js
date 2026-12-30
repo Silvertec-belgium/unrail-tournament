@@ -1,6 +1,6 @@
 // Graphics: every setting, which graphics card is at work, and the extra drawing steps that stronger cards get.
 // The upscaler is AMD FidelityFX Super Resolution 1.0, rewritten here for the browser. Copyright (c) 2021 Advanced Micro Devices, Inc., MIT licence (see the credits). It runs on every make of card.
-const GDEF = { scale: 100, up: 1, sharp: 50, aa: 4, tex: 1, shadow: 2, ao: 1, ssr: 0, bloom: 1, rays: 0, lights: 1, fx: 1, rain: 2, water: 1, bright: 100, keep: 60, lim: 0, fps: 0 }, GFX = { ...GDEF };
+const GDEF = { scale: 100, up: 1, sharp: 50, aa: 4, tex: 1, shadow: 2, ao: 1, ssr: 0, bloom: 1, halo: 1, rays: 0, lights: 1, fx: 1, rain: 2, water: 1, bright: 100, keep: 60, lim: 0, fps: 0 }, GFX = { ...GDEF };
 const GP = [ // the ready-made sets. The rest (brightness, limits, counter) is taste and stays as it is
   { n: 'Low', scale: 67, up: 1, sharp: 60, aa: 0, tex: 0, shadow: 0, ao: 0, ssr: 0, bloom: 0, rays: 0, lights: 0, fx: 0, rain: 1, water: 0 },
   { n: 'Medium', scale: 100, up: 1, sharp: 40, aa: 4, tex: 1, shadow: 2, ao: 1, ssr: 0, bloom: 1, rays: 0, lights: 1, fx: 1, rain: 2, water: 1 },
@@ -43,6 +43,7 @@ const GR = [
   ['water', 'Water', [0, 1, 2, 3], ['Low', 'Medium', 'High', 'Ultra'], 'How sharp the mirror image in water is.', 'medium'],
   ['lights', 'Light from shots', [0, 1, 2, 3], ['Off', '3 lights', '6 lights', '10 lights'], 'Shots and explosions really light up the walls and fighters around them.', 'medium'],
   ['bloom', 'Glow', [0, 1, 2], ['Off', 'Normal', 'Strong'], 'Bright lamps and energy shine past their edges.', 'little'],
+  ['halo', 'Halos', [0, 1, 2], ['Off', 'Soft', 'Strong'], 'A glow around every lamp in sight, also from far away. Strong is bigger and brighter.', 'little'],
   ['rays', 'Sun rays', [0, 1], OO, 'Streaks of light round the sun.', 'little'],
   ['bright', 'Brightness', [70, 80, 90, 100, 110, 120, 130, 145, 160], pct, 'Lighter or darker for your screen. The score boards and menus stay the same.', 'nothing'],
   ['Weather and speed'],

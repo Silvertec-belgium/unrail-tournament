@@ -4,6 +4,87 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.9 (30 December 2026)
+
+**Everything we still missed from 1999.** Thirty points on a list of what Unreal Tournament had and this game did not. All thirty are in: from the shield belt to a whole tournament with a champion at the top.
+
+**The tournament**
+- Seven ladders with 49 matches: Deathmatch, Domination, Capture the flag, Assault, Team deathmatch, Last man standing, and the final.
+- Every match you win opens the next one, and the bots get stronger as you climb. The final opens when you have won the ladders of Deathmatch, Domination, Capture the flag and Assault.
+- At the end waits a champion of our own: **The Collector**.
+
+![The tournament: the ladders at the top, the matches on the left, and the match you play next](docs/tournament.jpg)
+
+**New mode: Last man standing**
+- Everybody starts with 10 lives and almost every weapon. Whoever is left wins. No health and no weapons lie in the arena.
+- It is there in every arena for Deathmatch, also online.
+
+**Two, three or four teams**
+- Team deathmatch with red, blue, green and gold. Up to 16 players, so four teams of four.
+
+![Four teams in Team deathmatch: red, blue, green and gold](docs/match-four-teams.jpg)
+
+**Three new arenas with deep water**
+- **High Water** (Capture the flag): an old lock house on a canal. You run to the flag over the bridge, or you dive through the culvert below.
+- **Blue Hole** (Deathmatch and Team deathmatch): a hole in the forest with a beach at the bottom, and water that goes down first and then sideways.
+- **Hold Your Breath** (Deathmatch and Domination): a flooded station, with a bubble of old air in one room under water.
+
+![The three new arenas: High Water, Blue Hole and Hold Your Breath](docs/water-1.9.jpg)
+
+**Swimming, crouching and playing dead**
+- In deep water you swim and dive. You have air for 20 seconds. The bots swim too, and come up in time.
+- **C** crouches, so you are smaller and nobody hears you. **Left Shift** walks without noise. **F** plays dead: you fall down like a real body, and your opponents walk past.
+- Lava and slime no longer kill at once. They take your health bit by bit, so you can still climb out. Bots climb out too.
+
+**Pickups**
+- **Shield belt:** 150 points that stop all damage until they are gone. Whoever wears it glows.
+- **Triple damage** for 30 seconds, **Invisibility** for 45 seconds, and **Jump boots** for three huge jumps.
+- Every arena has a place for each of them. You hear when somebody takes one, and when it comes back.
+- Whoever dies drops the weapon in their hand, and anybody can take it for 15 seconds. A second Magpie works that way too.
+- Every kind of pickup has its own sound.
+
+![The four new pickups, and a fighter who wears the shield belt](docs/power-ups.jpg)
+
+**Your own rules**
+- **Hardcore:** all damage is one and a half times higher.
+- **Mutators:** low gravity, only the Tithe Rail, fat or thin, invisible fighters, and high jumps.
+- **Game speed:** from 50% to 200%. Online it is the same for everybody.
+- **Players for each mode:** every mode remembers its own number, alone and when you host. The standard is 5 against 5 in the team modes and 10 players in Deathmatch. Every arena shows an ideal number, but that is only advice: you can always choose up to 16, as in UT99.
+- **Come back with a click:** in a match against bots you can choose the moment yourself.
+
+![The Rules window for Capture the flag](docs/rules.jpg)
+
+**Bots**
+- Eight levels instead of five: Fair, Skilled and Master are new. Or let the bots follow your own level.
+- Every fighter now plays in their own way. Some rush, some wait with the long rifle, and everybody has favourite weapons.
+- **Orders:** hold **Z** and tell your bots to attack, defend, cover you, hold a place, or do as they like. They answer in the chat.
+- Bots warn their team, and sometimes write a line after a kill. You can turn that off. The voices are the same as before.
+- **Gestures:** wave, taunt and two victory dances, on **U**, **I**, **O** and **P**. Bots use them too.
+
+**The look of 1999, if you want it**
+- **Classic HUD:** in **Options**, **HUD** you choose between the Modern HUD and the Classic HUD, with its own colours.
+- **Halos:** a glow around every lamp, soft or strong, or off. Soft is the standard.
+- **Marks and shells:** bullet holes, black burns after an explosion, and empty shells on the floor.
+- **Solid bodies:** a dead body stops shots, and enough of them take it apart.
+- **The winner in the picture:** at the end of the match the camera turns around the winner.
+- **Who killed whom, in words:** a sentence for every weapon, as a choice next to the pictures.
+
+| Classic HUD | Halos |
+|---|---|
+| ![The Classic HUD in a match](docs/hud-classic.jpg) | ![Halos around the lamps](docs/halos.jpg) |
+
+**Weapons**
+- **Scope:** hold the second fire of the Tithe Rail to zoom in further, up to eight times, and let go to stop there.
+- **Your weapon:** on the right, in the centre, on the left or hidden.
+- **Your order:** put the weapons in your own order, and choose if you take a better one in hand when you pick it up. The new tab **Weapons** in the options has all this.
+
+**Music**
+- 103 new electronic songs, one for every arena, made for this game. In **Options**, **Sound and more** you can go back to the ten songs you know.
+
+**Good to know**
+- The message wheel moved from **C** to **Z**, because **C** is now for crouching. If you gave the wheel a key of your own, nothing changes.
+- Everybody in an online match needs version 1.9.
+
 ## 1.8 (30 December 2026)
 
 **One hundred arenas, and Domination.** The map pack Classics grows from 12 to 50 arenas: for everybody who played Unreal Tournament in 1999 there is now one for every arena on the disc. Domination is back too, as the fifth mode.

@@ -61,6 +61,8 @@ Version 1.7 passes messages between two players on the relay straight on. A serv
 
 Version 1.8 added Domination, with goals up to 300 points. A server from before that still works, but the list of matches then shows a goal above 100 as 100.
 
+Version 1.9 needs nothing new: a server from version 1.8 is fine.
+
 ## How much it can take
 
 The free plan gives [100,000 requests a day](https://developers.cloudflare.com/durable-objects/platform/pricing/). We estimate that this is enough for about 10,000 visits of players a day. If it is used up, links and the list stop until the next day. Matches that are already going on simply continue, and players can still connect by hand.

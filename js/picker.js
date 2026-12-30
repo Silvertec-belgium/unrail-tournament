@@ -10,7 +10,8 @@ const WORDS = {
 const words = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’]/g, '').split(/[^a-z0-9]+/).filter(Boolean), FILL = new Set(['a', 'an', 'the', 'with', 'in', 'of', 'and', 'or', 'on', 'for', 'arena', 'arenas', 'map', 'maps']);
 // How well an arena fits what was typed. 0: not. Its name counts most, then pack and mode, then the words above, then the description
 const finds = (m, q) => { m.find ||= [[4, m.n], [3, PACKS[packOf(m)] + ' ' + m.g.map(g => MNAME[g]).join(' ')], [2, WORDS[m.k] || m.words || ''], [1, m.t + ' ' + m.d.flat().join(' ')]].map(([p, s]) => [p, words(s)]); let l = words(q); const f = l.filter(w => !FILL.has(w)); if (f.length) l = f; let sum = 0; for (const w of l) { const h = m.find.find(([p, a]) => a.some(x => x.startsWith(w) || w.length > 3 && x.length > 2 && w === x + 's')); if (!h) return 0; sum += h[0]; } return sum; };
-const upto = m => `Up to ${m.cap} players`;
+// how many players an arena suits best, as every arena of UT99 told you. Only advice
+const span = m => ({ 6: [4, 6], 8: [6, 8], 10: [6, 10], 12: [8, 12], 14: [8, 14] })[m.cap] || (PLAN[m.k]?.[2] > 9000 ? [12, 16] : [8, 16]), ideal = m => `Ideal for ${span(m).join(' to ')} players`, upto = ideal;
 // box: where it goes. o.modes: also choose a mode. o.pick(i): what to do with the arena that was clicked
 function picker(box, o) {
   let g = -1, now = -1, q = '', pack = ''; const id = box.id;
