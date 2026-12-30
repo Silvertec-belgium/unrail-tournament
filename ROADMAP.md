@@ -8,7 +8,7 @@ This is a hobby project, so there are no dates and no promises. The order can ch
 |---|---|---|
 | 🔴 | [Very short term](#very-short-term) | Fair Assault matches, and testing on real computers |
 | 🟠 | [Middle term](#middle-term) | Bots, objectives and new arenas |
-| 🔵 | [Long term](#long-term) | Phones, tablets, gamepads and a game server for your own network |
+| 🔵 | [Long term](#long-term) | Phones, tablets, gamepads and a game server that you run yourself |
 | ⚪ | [Extremely long term](#extremely-long-term) | Big ideas that may never happen |
 
 🐞 is a problem that has to be solved. ✨ is something new or better.
@@ -31,7 +31,7 @@ This is a hobby project, so there are no dates and no promises. The order can ch
 
 - ✨ **[Play on phones and tablets.](https://github.com/Silvertec-belgium/unrail-tournament/issues/11)** With controls for touch and menus for small screens.
 - ✨ **[Play with a gamepad.](https://github.com/Silvertec-belgium/unrail-tournament/issues/12)**
-- ✨ **[A small game server for your own network.](https://github.com/Silvertec-belgium/unrail-tournament/issues/36)** It could run on a Raspberry Pi, so that everybody finds the matches without internet too. Version 1.6 has matches on your network, but they need internet to find each other.
+- ✨ **[A game server that you run yourself.](https://github.com/Silvertec-belgium/unrail-tournament/issues/36)** For everybody who wants to host online, and for a network without internet, perhaps on a Raspberry Pi. How it will work is not decided yet.
 
 ## Extremely long term
 
