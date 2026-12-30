@@ -13,7 +13,7 @@ A number in two parts, such as 1.0 or 1.1, is a big version with its own page an
 - Every match you win opens the next one, and the bots get stronger as you climb. The final opens when you have won the ladders of Deathmatch, Domination, Capture the flag and Assault.
 - At the end waits a champion of our own: **The Collector**.
 
-![The tournament: the ladders at the top, the matches on the left, and the match you play next](docs/tournament.jpg)
+![The tournament: the ladders on the left, the matches in the middle, and the match you play next](docs/tournament.jpg)
 
 **New mode: Last man standing**
 - Everybody starts with 10 lives and almost every weapon. Whoever is left wins. No health and no weapons lie in the arena.

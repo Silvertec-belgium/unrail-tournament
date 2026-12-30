@@ -264,7 +264,7 @@ After each round of Assault you see a short film of how it ended. Alone, you can
 
 ### The tournament
 
-![The tournament: the ladders at the top, the matches on the left, and the match you play next](docs/tournament.jpg)
+![The tournament: the ladders on the left, the matches in the middle, and the match you play next](docs/tournament.jpg)
 
 Click **Tournament** under **Singleplayer**. You play against bots, one match after the other. Win a match and the next one opens.
 
