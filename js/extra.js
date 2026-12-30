@@ -58,7 +58,7 @@ mixin(Match, {
   eye_(p, dt) { const w = p.fake ? .34 : p.cr ? 1.04 : p.inw ? 1.4 : 1.66; p.ez ??= 1.66; p.ez += (w - p.ez) * (1 - Math.exp(-dt * 13)); return p.ez; },
   // --- playing dead: you fall down, drop what you carry and lie still. Bots that did not see it take you for a body
   lying(p, k) {
-    const press_ = k.feign && !this.fd; this.fd = !!k.feign; if (p.fake) { if (press_ || k.jb > 0 || k.fb > 0) { k.jb = k.fb = 0; this.rise(p); } return p.fake || this.t < (p.up || 0); } if (press_ && p.g && !p.inw && !p.guide && this.phase === 'play') this.sham(p); return this.t < (p.up || 0);
+    const press_ = k.feign && !this.fd; this.fd = !!k.feign; if (p.fake) { if (press_ || k.jb > 0 || k.fb > 0) { k.jb = k.fb = 0; this.rise(p); } return p.fake || this.t < (p.up || 0); } if (press_ && !this.law.feign) { if (this.phase === 'play') this.cb('hint', 'Playing dead is off in this match'); } else if (press_ && p.g && !p.inw && !p.guide && this.phase === 'play') this.sham(p); return this.t < (p.up || 0);
   },
   sham(p) { p.fake = 1; p.fakeT = this.t; p.v.x = p.v.z = 0; p.ld = null; p.act = 0; for (const f of 'AB') if (this.fl[f].by === p) { if (this.host()) this.drop(f); else this.net.ev(p, 'f'); } if (p.me) { audio.play('fall', .7); this.cry(p, 'die', .7); this.cb('fake', 1); } this.sham_(p); },
   sham_(p) { for (const b of this.all) if (b.bot && b.foe === p) b.fooled = Math.random() < .75 - this.lv_(b).smart * .55 ? 1 : 0; },

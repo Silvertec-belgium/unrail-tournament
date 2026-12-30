@@ -4,6 +4,18 @@ What is new in [UNR\[AI\]L TOURNAMENT](https://silvertec-belgium.github.io/unrai
 
 A number in two parts, such as 1.0 or 1.1, is a big version with its own page and download under [Releases](https://github.com/Silvertec-belgium/unrail-tournament/releases). A number in three parts, such as 1.0.1, is a small one.
 
+## 1.9.2 (30 December 2026)
+
+**Play dead is now a rule of the match.** Many people leave it out in a competition, so the choice is yours.
+
+- **Rules** has a new switch, **Play dead**. In Singleplayer it is on by default, and in a match that you host it is off by default. The game remembers both choices apart.
+- Online, the choice of the host counts for everybody. The lobby says so when playing dead is allowed.
+- When it is off, **F** only shows a short message.
+
+Everybody who plays online together should have 1.9.2. With 1.9 or 1.9.1, the game does not know this rule yet.
+
+![The Rules window, with the switch for playing dead at the bottom right](docs/rules.jpg)
+
 ## 1.9.1 (30 December 2026)
 
 **Time of day and weather follow your choice again.**

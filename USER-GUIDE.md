@@ -72,7 +72,7 @@ You can change every key in the [options](#keys), and choose between QWERTY, AZE
 
 - **Crouch:** hold **C**. You are smaller and slower, you fit under low things, and nobody hears you.
 - **Walk:** hold **Left Shift**. You go at half speed and make no noise.
-- **Play dead:** press **F**. You fall down like somebody who was killed. Opponents and bots walk past, but a shot still hurts you. Press **F** again to stand up. That takes a moment, and you cannot shoot while you lie there.
+- **Play dead:** press **F**. You fall down like somebody who was killed. Opponents and bots walk past, but a shot still hurts you. Press **F** again to stand up. That takes a moment, and you cannot shoot while you lie there. In an online match it only works when the host has switched on **Play dead** in **Rules**. In Singleplayer it is on, and you can switch it off there.
 - **Swim:** in deep water you go where you look. **Space** takes you up and **C** takes you down. You have air for 20 seconds, and the screen shows how much is left. After that you lose health until you come up.
 - **Lava and slime:** they take your health bit by bit. Get out as fast as you can: near the edge you can pull yourself up.
 
@@ -133,6 +133,7 @@ Click **Rules** to change them, for a match alone and for a match you host. Each
 | **Gaff** | Capture the flag and Domination, also with instagib | On or off | On |
 | **Weapons stay** | All | On, or a weapon is gone for 30 seconds after somebody took it | On |
 | **Fall damage** | All | On or off | On |
+| **Play dead** | All | On: people can [play dead](#crouch-walk-play-dead-and-swim) with **F** | On in Singleplayer, off when you host |
 
 A match always has a score limit or a time limit. If you switch off both, the other one comes back.
 
